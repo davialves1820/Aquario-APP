@@ -73,7 +73,8 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
       config.onUnauthorized();
     }
     const errorBody = typeof body === "object" && body !== null ? (body as ApiErrorBody) : {};
-    throw new ApiError(response.status, errorBody);
+    const retryAfter = Number(response.headers.get("Retry-After")) || undefined;
+    throw new ApiError(response.status, errorBody, retryAfter);
   }
 
   return body as T;

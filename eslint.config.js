@@ -30,6 +30,11 @@ module.exports = defineConfig([
     },
   },
   {
+    // `jest.mock` exige `require` dentro da factory.
+    files: ["**/__tests__/**", "jest.setup.ts"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
+  {
     plugins: { unicorn },
     rules: {
       "prefer-const": "error",

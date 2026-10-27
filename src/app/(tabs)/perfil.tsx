@@ -1,3 +1,4 @@
+import { Link } from "expo-router";
 import { StyleSheet, View } from "react-native";
 
 import { Button } from "@/components/ui/button";
@@ -22,10 +23,16 @@ export default function PerfilScreen() {
         </View>
       ) : null}
       <Button title="Sair" variant="secondary" onPress={signOut} />
+      <View style={styles.danger}>
+        <Link href="/excluir-conta" asChild>
+          <Button title="Excluir conta" variant="ghost" />
+        </Link>
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   info: { gap: Spacing.one },
+  danger: { marginTop: Spacing.four },
 });

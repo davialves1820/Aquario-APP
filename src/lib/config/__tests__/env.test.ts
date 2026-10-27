@@ -2,8 +2,8 @@ import { resolveApiUrl } from "@/lib/config/env";
 
 describe("resolveApiUrl", () => {
   it("usa a API de produção por padrão", () => {
-    expect(resolveApiUrl(undefined, false)).toBe("https://aquarioufpb.com/api");
-    expect(resolveApiUrl("  ", false)).toBe("https://aquarioufpb.com/api");
+    expect(resolveApiUrl(undefined, false)).toBe("https://www.aquarioufpb.com/api");
+    expect(resolveApiUrl("  ", false)).toBe("https://www.aquarioufpb.com/api");
   });
 
   it("remove barras finais", () => {

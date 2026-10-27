@@ -4,9 +4,9 @@ import { ApiError, ErrorCode } from "@/lib/api/api-error";
 const fetchMock = jest.fn();
 globalThis.fetch = fetchMock;
 
-function respond(status: number, body?: unknown) {
+function respond(status: number, body?: unknown, headers?: Record<string, string>) {
   return Promise.resolve(
-    new Response(body === undefined ? null : JSON.stringify(body), { status })
+    new Response(body === undefined ? null : JSON.stringify(body), { status, headers })
   );
 }
 
@@ -89,6 +89,17 @@ describe("api client", () => {
 
     await expect(api.get("/x")).rejects.toMatchObject({ code: ErrorCode.UNKNOWN });
     expect(onUnauthorized).not.toHaveBeenCalled();
+  });
+
+  it("lê o Retry-After de respostas 429", async () => {
+    fetchMock.mockReturnValueOnce(
+      respond(429, { message: "Muitas tentativas", code: "RATE_LIMITED" }, { "Retry-After": "42" })
+    );
+
+    await expect(api.post("/auth/login", {})).rejects.toMatchObject({
+      status: 429,
+      retryAfter: 42,
+    });
   });
 
   it("sinaliza falhas de rede", async () => {

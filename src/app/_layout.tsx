@@ -8,32 +8,43 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { useColorSchemeName } from "@/hooks/use-theme";
 import { AuthProvider, useAuth } from "@/lib/auth/auth-provider";
+import { OnboardingProvider, useOnboarding } from "@/lib/onboarding/onboarding-provider";
 import { queryClient, setupQueryManagers } from "@/lib/query/query-client";
 
 void SplashScreen.preventAutoHideAsync();
 
 function RootNavigator() {
   const { status } = useAuth();
+  const onboarding = useOnboarding();
+  const isLoading = status === "loading" || onboarding.status === "loading";
 
   useEffect(() => {
-    if (status !== "loading") {
+    if (!isLoading) {
       void SplashScreen.hideAsync();
     }
-  }, [status]);
+  }, [isLoading]);
 
-  if (status === "loading") {
+  if (isLoading) {
     return null;
   }
 
+  const showOnboarding = onboarding.status === "pending";
   const isAuthenticated = status === "authenticated";
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Protected guard={isAuthenticated}>
-        <Stack.Screen name="(tabs)" />
+      <Stack.Protected guard={showOnboarding}>
+        <Stack.Screen name="onboarding" />
       </Stack.Protected>
-      <Stack.Protected guard={!isAuthenticated}>
-        <Stack.Screen name="login" />
+      <Stack.Protected guard={!showOnboarding && isAuthenticated}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen
+          name="excluir-conta"
+          options={{ presentation: "modal", headerShown: true, title: "Excluir conta" }}
+        />
+      </Stack.Protected>
+      <Stack.Protected guard={!showOnboarding && !isAuthenticated}>
+        <Stack.Screen name="(auth)" />
       </Stack.Protected>
     </Stack>
   );
@@ -49,9 +60,11 @@ export default function RootLayout() {
       <SafeAreaProvider>
         <QueryClientProvider client={queryClient}>
           <ThemeProvider value={scheme === "dark" ? DarkTheme : DefaultTheme}>
-            <AuthProvider>
-              <RootNavigator />
-            </AuthProvider>
+            <OnboardingProvider>
+              <AuthProvider>
+                <RootNavigator />
+              </AuthProvider>
+            </OnboardingProvider>
             <StatusBar style="auto" />
           </ThemeProvider>
         </QueryClientProvider>

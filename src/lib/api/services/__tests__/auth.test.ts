@@ -1,8 +1,9 @@
 import { api } from "@/lib/api/api-client";
+import { academicoService } from "@/lib/api/services/academico";
 import { authService } from "@/lib/api/services/auth";
 
 jest.mock("@/lib/api/api-client", () => ({
-  api: { get: jest.fn(), post: jest.fn() },
+  api: { get: jest.fn(), post: jest.fn(), delete: jest.fn() },
 }));
 
 const mockedApi = jest.mocked(api);
@@ -31,5 +32,52 @@ describe("authService", () => {
 
     await expect(authService.me()).resolves.toEqual({ id: "1" });
     expect(mockedApi.get).toHaveBeenCalledWith("/auth/me");
+  });
+
+  it("cadastra, recupera senha e reenvia verificação sem token", async () => {
+    const data = {
+      nome: "Maria",
+      email: "m@ufpb.br",
+      senha: "12345678",
+      centroId: "c",
+      cursoId: "k",
+    };
+    mockedApi.post.mockResolvedValue({ message: "ok" });
+
+    await authService.register(data);
+    await authService.forgotPassword("m@ufpb.br");
+    await authService.resendVerification("m@ufpb.br");
+
+    expect(mockedApi.post).toHaveBeenCalledWith("/auth/register", data, { auth: false });
+    expect(mockedApi.post).toHaveBeenCalledWith(
+      "/auth/esqueci-senha",
+      { email: "m@ufpb.br" },
+      { auth: false }
+    );
+    expect(mockedApi.post).toHaveBeenCalledWith(
+      "/auth/solicitar-reenvio-verificacao",
+      { email: "m@ufpb.br" },
+      { auth: false }
+    );
+  });
+
+  it("exclui a própria conta", async () => {
+    mockedApi.delete.mockResolvedValueOnce({ message: "ok" });
+
+    await authService.deleteAccount();
+
+    expect(mockedApi.delete).toHaveBeenCalledWith("/usuarios/me");
+  });
+});
+
+describe("academicoService", () => {
+  it("lista centros e cursos de um centro (rotas públicas)", async () => {
+    mockedApi.get.mockResolvedValue([]);
+
+    await academicoService.centros();
+    await academicoService.cursos("c1");
+
+    expect(mockedApi.get).toHaveBeenCalledWith("/centros", { auth: false });
+    expect(mockedApi.get).toHaveBeenCalledWith("/centros/c1/cursos", { auth: false });
   });
 });
