@@ -8,6 +8,17 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **M01 — Login e onboarding** (#2): onboarding no primeiro acesso, cadastro com centro e curso,
+  recuperação de senha, verificação de e-mail com reenvio, aviso de rate limit, renovação
+  automática do JWT e exclusão de conta no app (com alternativa por e-mail até o endpoint
+  `DELETE /usuarios/me` existir no backend).
+- Componentes `SelectField` e `FormMessage`; variantes `danger` e `ghost` do `Button`.
+- Validação dos formulários com zod, espelhando as regras do backend.
+
+### Corrigido
+
+- A URL padrão da API passa a usar `www.aquarioufpb.com`, para não perder o token no redirect.
+
 - Ambiente base do app (M3 do TAP): Expo SDK 58 + TypeScript, Expo Router com abas e rota de
   login protegida, cliente da API do Aquário, sessão com token no armazenamento seguro,
   React Query, tema claro/escuro com a identidade do Aquário.

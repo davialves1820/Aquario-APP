@@ -22,9 +22,9 @@ Para testar no celular via Expo Go, escaneie o QR code (mesma rede Wi-Fi, ou `np
 
 ## Variáveis de ambiente
 
-| Variável              | Padrão                        | Descrição                  |
-| --------------------- | ----------------------------- | -------------------------- |
-| `EXPO_PUBLIC_API_URL` | `https://aquarioufpb.com/api` | URL base da API do Aquário |
+| Variável              | Padrão                            | Descrição                  |
+| --------------------- | --------------------------------- | -------------------------- |
+| `EXPO_PUBLIC_API_URL` | `https://www.aquarioufpb.com/api` | URL base da API do Aquário |
 
 - Fora do modo de desenvolvimento a URL **precisa** ser HTTPS (`src/lib/config/env.ts`).
 - Tudo com prefixo `EXPO_PUBLIC_` é embutido no app e, portanto, público.

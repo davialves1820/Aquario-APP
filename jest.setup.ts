@@ -15,6 +15,11 @@ jest.mock("expo-secure-store", () => {
 });
 
 jest.mock("@react-native-async-storage/async-storage", () =>
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   require("@react-native-async-storage/async-storage/jest/async-storage-mock")
 );
+
+// Ícones carregam fontes nativas; nos testes basta um componente vazio.
+jest.mock("@expo/vector-icons/MaterialIcons", () => {
+  const MaterialIcons = () => null;
+  return { __esModule: true, default: MaterialIcons };
+});

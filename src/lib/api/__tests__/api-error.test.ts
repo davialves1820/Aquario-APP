@@ -1,4 +1,4 @@
-import { ApiError, ErrorCode, isApiError } from "@/lib/api/api-error";
+import { ApiError, ErrorCode, getErrorMessage, isApiError } from "@/lib/api/api-error";
 
 describe("ApiError", () => {
   it("preserva mensagem, código e erros de campo da API", () => {
@@ -22,5 +22,22 @@ describe("ApiError", () => {
     expect(error.message).toMatch(/inesperado/);
     expect(error.isUnauthorized).toBe(true);
     expect(isApiError(new Error("x"))).toBe(false);
+  });
+});
+
+describe("getErrorMessage", () => {
+  it("usa a mensagem da API", () => {
+    expect(getErrorMessage(new ApiError(400, { message: "Inválido" }))).toBe("Inválido");
+  });
+
+  it("informa o tempo de espera em rate limit", () => {
+    const error = new ApiError(429, { message: "Muitas tentativas" }, 30);
+    expect(error.isRateLimited).toBe(true);
+    expect(getErrorMessage(error)).toBe("Muitas tentativas. Tente novamente em 30 segundos.");
+  });
+
+  it("usa o fallback para erros desconhecidos", () => {
+    expect(getErrorMessage(new Error("x"), "Falhou")).toBe("Falhou");
+    expect(getErrorMessage("x")).toMatch(/Algo deu errado/);
   });
 });

@@ -1,6 +1,8 @@
 /** Chaves centralizadas do React Query, para invalidação consistente entre módulos. */
 export const queryKeys = {
   me: ["auth", "me"] as const,
+  centros: ["centros"] as const,
+  cursos: (centroId: string) => ["centros", centroId, "cursos"] as const,
   calendarioAcademico: ["calendario-academico"] as const,
   entidades: ["entidades"] as const,
   entidade: (slug: string) => ["entidades", slug] as const,

@@ -42,18 +42,21 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
 
 ## Módulos (E3 do TAP)
 
-| Código | Módulo                                                         | Status         |
-| ------ | -------------------------------------------------------------- | -------------- |
-| M01    | Login com conta Aquário, onboarding, sessão, exclusão de conta | 🟡 base pronta |
-| M02    | Minhas Disciplinas (horário, próxima aula e sala, offline)     | ⚪ a fazer     |
-| M03    | Calendário acadêmico com lembretes                             | ⚪ a fazer     |
-| M04    | Grade curricular e pré-requisitos                              | ⚪ a fazer     |
-| M05    | Entidades e projetos                                           | ⚪ a fazer     |
-| M06    | Mapas do CI                                                    | ⚪ a fazer     |
-| M07    | Guias dos cursos                                               | ⚪ a fazer     |
-| M08    | Vagas                                                          | ⚪ a fazer     |
-| M09    | Busca global                                                   | ⚪ a fazer     |
-| M10    | Notificações push                                              | ⚪ a fazer     |
+| Código | Módulo                                                         | Status     |
+| ------ | -------------------------------------------------------------- | ---------- |
+| M01    | Login com conta Aquário, onboarding, sessão, exclusão de conta | 🟢 pronto¹ |
+| M02    | Minhas Disciplinas (horário, próxima aula e sala, offline)     | ⚪ a fazer |
+| M03    | Calendário acadêmico com lembretes                             | ⚪ a fazer |
+| M04    | Grade curricular e pré-requisitos                              | ⚪ a fazer |
+| M05    | Entidades e projetos                                           | ⚪ a fazer |
+| M06    | Mapas do CI                                                    | ⚪ a fazer |
+| M07    | Guias dos cursos                                               | ⚪ a fazer |
+| M08    | Vagas                                                          | ⚪ a fazer |
+| M09    | Busca global                                                   | ⚪ a fazer |
+| M10    | Notificações push                                              | ⚪ a fazer |
+
+¹ A exclusão de conta automática depende do endpoint `DELETE /usuarios/me` no backend
+([proposta](docs/api/excluir-conta.md)); até lá o app oferece a solicitação por e-mail.
 
 ## Equipe
 

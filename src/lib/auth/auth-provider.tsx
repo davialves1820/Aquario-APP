@@ -1,8 +1,10 @@
 import { createContext, use, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AppState } from "react-native";
 
 import { configureApiClient } from "@/lib/api/api-client";
 import { isApiError } from "@/lib/api/api-error";
 import { authService } from "@/lib/api/services/auth";
+import { shouldRefreshToken } from "@/lib/auth/jwt";
 import { tokenStorage } from "@/lib/auth/token-storage";
 import { queryClient } from "@/lib/query/query-client";
 import type { Usuario } from "@/types/usuario";
@@ -14,6 +16,8 @@ export type AuthContextValue = {
   usuario: Usuario | null;
   signIn: (email: string, senha: string) => Promise<void>;
   signOut: () => Promise<void>;
+  /** Exclui a conta no servidor e encerra a sessão. */
+  deleteAccount: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -23,6 +27,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<AuthStatus>("loading");
   const [usuario, setUsuario] = useState<Usuario | null>(null);
 
+  const saveToken = useCallback(async (token: string) => {
+    tokenRef.current = token;
+    await tokenStorage.set(token);
+  }, []);
+
   const clearSession = useCallback(async () => {
     tokenRef.current = null;
     setUsuario(null);
@@ -30,6 +39,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     queryClient.clear();
     await tokenStorage.clear();
   }, []);
+
+  /** Renova o JWT quando está perto de expirar; falhas de rede são ignoradas. */
+  const refreshIfNeeded = useCallback(async () => {
+    const token = tokenRef.current;
+    if (!token || !shouldRefreshToken(token)) {
+      return;
+    }
+    try {
+      await saveToken(await authService.refresh());
+    } catch (_error) {
+      // 401 já encerra a sessão via onUnauthorized; sem rede, tenta na próxima vez.
+    }
+  }, [saveToken]);
 
   useEffect(() => {
     configureApiClient({
@@ -57,6 +79,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (!cancelled) {
           setUsuario(me);
           setStatus("authenticated");
+          void refreshIfNeeded();
         }
       } catch (error) {
         if (cancelled) {
@@ -75,20 +98,36 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => {
       cancelled = true;
     };
+  }, [clearSession, refreshIfNeeded]);
+
+  // Ao voltar para o app, renova o token se necessário.
+  useEffect(() => {
+    const subscription = AppState.addEventListener("change", state => {
+      if (state === "active") {
+        void refreshIfNeeded();
+      }
+    });
+    return () => subscription.remove();
+  }, [refreshIfNeeded]);
+
+  const signIn = useCallback(
+    async (email: string, senha: string) => {
+      await saveToken(await authService.login(email, senha));
+      const me = await authService.me();
+      setUsuario(me);
+      setStatus("authenticated");
+    },
+    [saveToken]
+  );
+
+  const deleteAccount = useCallback(async () => {
+    await authService.deleteAccount();
+    await clearSession();
   }, [clearSession]);
 
-  const signIn = useCallback(async (email: string, senha: string) => {
-    const token = await authService.login(email, senha);
-    tokenRef.current = token;
-    await tokenStorage.set(token);
-    const me = await authService.me();
-    setUsuario(me);
-    setStatus("authenticated");
-  }, []);
-
   const value = useMemo<AuthContextValue>(
-    () => ({ status, usuario, signIn, signOut: clearSession }),
-    [status, usuario, signIn, clearSession]
+    () => ({ status, usuario, signIn, signOut: clearSession, deleteAccount }),
+    [status, usuario, signIn, clearSession, deleteAccount]
   );
 
   return <AuthContext value={value}>{children}</AuthContext>;

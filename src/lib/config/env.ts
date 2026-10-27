@@ -1,4 +1,6 @@
-const DEFAULT_API_URL = "https://aquarioufpb.com/api";
+// Use o host com "www": `aquarioufpb.com` responde com redirect 307 para ele, e o
+// fetch descarta o cabeçalho Authorization em redirects entre hosts diferentes.
+const DEFAULT_API_URL = "https://www.aquarioufpb.com/api";
 
 /**
  * Resolve a URL base da API.
