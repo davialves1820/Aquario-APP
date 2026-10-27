@@ -1,0 +1,56 @@
+name: EAS Build
+
+# Builds Android na nuvem do Expo (plano gratuito).
+# Requer o secret EXPO_TOKEN no repositório e o projeto vinculado via `eas init`.
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: "Perfil do eas.json"
+        required: true
+        default: "preview"
+        type: choice
+        options: [development, preview, production]
+      submit:
+        description: "Enviar para o Teste interno da Play Store (apenas production)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build Android (${{ inputs.profile }})
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: ".nvmrc"
+          cache: "npm"
+
+      - name: Setup EAS
+        uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        env:
+          PROFILE: ${{ inputs.profile }}
+          SUBMIT: ${{ inputs.submit && inputs.profile == 'production' }}
+        run: |
+          if [ "$SUBMIT" = "true" ]; then
+            eas build --platform android --profile "$PROFILE" --non-interactive --no-wait --auto-submit
+          else
+            eas build --platform android --profile "$PROFILE" --non-interactive --no-wait
+          fi

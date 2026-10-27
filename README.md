@@ -1,1 +1,71 @@
-App
+# Aquário App
+
+Aplicativo Android do [Aquário](https://aquarioufpb.com) — a plataforma open source do
+Centro de Informática (CI) da UFPB que reúne entidades, projetos, vagas, guias, mapas,
+calendário acadêmico e grade curricular.
+
+O app leva o que o site já faz para a palma da mão, consumindo a
+[API existente](https://github.com/aquario-ufpb/aquario) e acrescentando **notificações push**
+e **acesso offline** às informações do semestre.
+
+> Projeto da disciplina Gerência de Projetos de Software (GPS 2026.2 — CI/UFPB).
+> Meta: publicação na Google Play até **18/12/2026**.
+
+## Stack
+
+| Camada       | Tecnologia                                                   |
+| ------------ | ------------------------------------------------------------ |
+| App          | React Native + [Expo](https://expo.dev) (SDK 58), TypeScript |
+| Navegação    | Expo Router (rotas por arquivo em `src/app/`)                |
+| Dados        | TanStack Query + cliente `fetch` tipado                      |
+| Sessão       | JWT da API do Aquário em `expo-secure-store` (Keystore)      |
+| Qualidade    | ESLint, Prettier, Jest + Testing Library, Husky              |
+| Build / loja | EAS Build e EAS Submit (Google Play)                         |
+
+## Começando
+
+Pré-requisitos: Node.js 22 (`.nvmrc`), npm e o app **Expo Go** ou um emulador Android.
+
+```bash
+git clone https://github.com/davialves1820/Aquario-APP.git
+cd Aquario-APP
+npm install
+cp .env.example .env.local   # opcional: por padrão usa a API de produção
+npm start                    # abre o Metro; pressione "a" para Android
+```
+
+Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
+
+- [`docs/DESENVOLVIMENTO.md`](docs/DESENVOLVIMENTO.md) — guia de desenvolvimento
+- [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) — organização do código e decisões
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) — branches, commits e pull requests
+
+## Módulos (E3 do TAP)
+
+| Código | Módulo                                                         | Status         |
+| ------ | -------------------------------------------------------------- | -------------- |
+| M01    | Login com conta Aquário, onboarding, sessão, exclusão de conta | 🟡 base pronta |
+| M02    | Minhas Disciplinas (horário, próxima aula e sala, offline)     | ⚪ a fazer     |
+| M03    | Calendário acadêmico com lembretes                             | ⚪ a fazer     |
+| M04    | Grade curricular e pré-requisitos                              | ⚪ a fazer     |
+| M05    | Entidades e projetos                                           | ⚪ a fazer     |
+| M06    | Mapas do CI                                                    | ⚪ a fazer     |
+| M07    | Guias dos cursos                                               | ⚪ a fazer     |
+| M08    | Vagas                                                          | ⚪ a fazer     |
+| M09    | Busca global                                                   | ⚪ a fazer     |
+| M10    | Notificações push                                              | ⚪ a fazer     |
+
+## Equipe
+
+| Nome               | Papel                        |
+| ------------------ | ---------------------------- |
+| João Vitor Sampaio | Gerente do Projeto e PO      |
+| Davi Alves         | Tech Lead mobile             |
+| Gabriel Barbosa    | Desenvolvimento mobile / API |
+| Miguel Lisboa      | UX/UI e front-end            |
+| Allan Vasconcelos  | QA                           |
+
+## Licença
+
+[MIT](LICENSE). O Aquário App complementa a plataforma web e não substitui os sistemas
+oficiais da UFPB.
