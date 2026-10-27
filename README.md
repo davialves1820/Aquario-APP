@@ -36,7 +36,7 @@ npm start                    # abre o Metro; pressione "a" para Android
 
 Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
 
-- [`docs/DESENVOLVIMENTO.md`](docs/DESENVOLVIMENTO.md) — guia de desenvolvimento
+- [`docs/DESENVOLVIMENTO.md`](docs/DESENVOLVIMENTO.md) — guia de desenvolvimento (inclui como testar com o backend local)
 - [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) — organização do código e decisões
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — branches, commits e pull requests
 

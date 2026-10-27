@@ -30,18 +30,77 @@ Para testar no celular via Expo Go, escaneie o QR code (mesma rede Wi-Fi, ou `np
 - Tudo com prefixo `EXPO_PUBLIC_` é embutido no app e, portanto, público.
 - Nos builds do EAS as variáveis ficam em `eas.json` (por perfil).
 
-### Usando o backend local
+### Testando com dados sem usar a API de produção
 
-Rode o [aquario](https://github.com/aquario-ufpb/aquario) com `npm run dev` e aponte o app para ele:
+Rode o backend do [aquario](https://github.com/aquario-ufpb/aquario) na sua máquina, com um
+Postgres local preenchido com dados de exemplo, e aponte o app para ele. Nada passa pela produção.
+
+#### 1. Subir o backend local
+
+Pré-requisitos: Node.js e Docker.
+
+```bash
+git clone https://github.com/aquario-ufpb/aquario.git
+cd aquario
+npm install
+cp .env.example .env        # o padrão já aponta para o Postgres do Docker
+npm run setup               # submódulos de conteúdo + Postgres no Docker + migrations
+npm run db:seed             # dados de exemplo
+npm run dev -- -H 0.0.0.0   # API em http://<sua-maquina>:3000/api
+```
+
+O `-H 0.0.0.0` libera o acesso pela rede, para o emulador ou o celular alcançarem o servidor.
+
+O modo de desenvolvimento do backend ajuda nos testes:
+
+| Comportamento         | Detalhe                                                                                                                                |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| E-mails falsos        | Com `RESEND_API_KEY` vazio nada é enviado; o conteúdo (links de verificação e de redefinição de senha) aparece no terminal do backend. |
+| Contas já verificadas | O cadastro responde `verificado: true` e o app entra direto, sem a tela de verificação.                                                |
+| Dados do seed         | Centros e cursos (CI, Ciência da Computação...), calendário acadêmico, entidades e guias. Não cria usuários: cadastre-se pelo app.     |
+| Conta de admin        | Coloque seu e-mail em `MASTER_ADMIN_EMAILS` no `.env` do backend.                                                                      |
+
+A documentação OpenAPI fica em `http://localhost:3000/api/openapi`.
+
+#### 2. Apontar o app para o backend local
+
+No `Aquario-APP`, crie o `.env.local`:
 
 ```bash
 # emulador Android (10.0.2.2 = localhost da sua máquina)
 EXPO_PUBLIC_API_URL=http://10.0.2.2:3000/api
-# aparelho físico na mesma rede
-EXPO_PUBLIC_API_URL=http://<ip-da-sua-maquina>:3000/api
+
+# aparelho físico na mesma rede Wi-Fi (veja o IP com `ipconfig` ou `ip addr`)
+EXPO_PUBLIC_API_URL=http://192.168.0.10:3000/api
 ```
 
-A documentação OpenAPI da API fica em `/api/openapi` do backend.
+Reinicie o Metro limpando o cache, porque a variável é embutida no bundle:
+
+```bash
+npx expo start -c
+```
+
+O app aceita HTTP só em modo de desenvolvimento (`src/lib/config/env.ts`); em builds de release exige
+HTTPS.
+
+#### 3. Roteiro de teste do M01
+
+1. **Cadastro:** crie uma conta com qualquer e-mail `@academico.ufpb.br`. Ele não precisa existir,
+   porque nada é enviado.
+2. **Sessão:** saia e entre de novo; feche e reabra o app para conferir que a sessão foi mantida.
+3. **Rate limit:** erre a senha 6 vezes seguidas; deve aparecer "tente novamente em X segundos".
+4. **Esqueci a senha:** o link de redefinição aparece no terminal do backend.
+5. **Excluir conta:** enquanto `DELETE /usuarios/me` não existir no backend
+   ([proposta](api/excluir-conta.md)), deve aparecer a opção de solicitar por e-mail.
+
+#### Problemas comuns
+
+- **O app não conecta:** confira se o aparelho está na mesma rede e se o firewall libera a porta 3000.
+  No navegador do celular, `http://<ip>:3000/api/health` deve responder `{"status":"ok"}`.
+- **Prefere não rodar o backend:** fluxos só de leitura (centros, cursos, entidades) funcionam com a
+  API de produção. Não use a produção para cadastro, porque cria contas reais.
+- **Pré-visualização web:** a API não envia cabeçalhos CORS para outras origens, então `npm run web`
+  mostra as telas mas não carrega dados. Use o emulador ou o aparelho.
 
 ## Scripts
 
