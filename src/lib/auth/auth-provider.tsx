@@ -121,9 +121,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   );
 
   const deleteAccount = useCallback(async () => {
-    await authService.deleteAccount();
+    if (!usuario) {
+      throw new Error("Nenhum usuário autenticado para excluir.");
+    }
+    await authService.deleteAccount(usuario.id);
     await clearSession();
-  }, [clearSession]);
+  }, [usuario, clearSession]);
 
   const value = useMemo<AuthContextValue>(
     () => ({ status, usuario, signIn, signOut: clearSession, deleteAccount }),

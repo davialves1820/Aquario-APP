@@ -67,6 +67,22 @@ describe("LoginScreen", () => {
     expect(await screen.findByText(/Tente novamente em 20 segundos/)).toBeTruthy();
   });
 
+  it("avisa quando não há conexão", async () => {
+    mockSignIn.mockRejectedValueOnce(
+      new ApiError(0, {
+        code: "NETWORK_ERROR",
+        message: "Sem conexão com o servidor. Verifique sua internet.",
+      })
+    );
+    await render(<LoginScreen />);
+
+    await fillAndSubmit("maria@ci.ufpb.br", "senha");
+
+    expect(
+      await screen.findByText("Sem conexão com o servidor. Verifique sua internet.")
+    ).toBeTruthy();
+  });
+
   it("leva à verificação quando o e-mail não foi confirmado", async () => {
     mockSignIn.mockRejectedValueOnce(new ApiError(401, { code: "EMAIL_NOT_VERIFIED" }));
     await render(<LoginScreen />);

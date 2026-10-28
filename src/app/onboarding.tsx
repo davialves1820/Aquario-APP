@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { ThemedText } from "@/components/ui/themed-text";
 import { Radius, Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
+import { requestNotificationPermission } from "@/lib/notifications/permissions";
 import { useOnboarding } from "@/lib/onboarding/onboarding-provider";
 
 type Slide = {
@@ -50,7 +51,7 @@ const SLIDES: Slide[] = [
     icon: "notifications-active",
     title: "Não perca prazos",
     description:
-      "Em breve você poderá receber lembretes de matrícula, trancamento e novas vagas. Tudo opcional.",
+      "Receba lembretes de matrícula, trancamento e novas vagas. Tudo opcional: você pode ativar agora ou depois.",
   },
 ];
 
@@ -74,6 +75,11 @@ export default function OnboardingScreen() {
     const next = index + 1;
     listRef.current?.scrollToIndex({ index: next, animated: true });
     setIndex(next);
+  }
+
+  async function handleEnableNotifications() {
+    await requestNotificationPermission();
+    void complete();
   }
 
   return (
@@ -124,6 +130,13 @@ export default function OnboardingScreen() {
             />
           ))}
         </View>
+        {isLast ? (
+          <Button
+            title="Ativar notificações"
+            variant="secondary"
+            onPress={() => void handleEnableNotifications()}
+          />
+        ) : null}
         <Button title={isLast ? "Começar" : "Próximo"} onPress={handleNext} />
       </View>
     </SafeAreaView>

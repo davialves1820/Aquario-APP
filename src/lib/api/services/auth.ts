@@ -46,5 +46,6 @@ export const authService = {
   resendVerification: (email: string): Promise<MessageResponse> =>
     api.post<MessageResponse>(ENDPOINTS.RESEND_VERIFICATION, { email }, { auth: false }),
 
-  deleteAccount: (): Promise<MessageResponse> => api.delete<MessageResponse>(ENDPOINTS.USUARIO_ME),
+  deleteAccount: (usuarioId: string): Promise<MessageResponse> =>
+    api.delete<MessageResponse>(ENDPOINTS.USUARIO(usuarioId)),
 };

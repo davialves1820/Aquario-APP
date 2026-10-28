@@ -136,6 +136,19 @@ describe("AuthProvider", () => {
     await waitFor(() => expect(mockedAuth.refresh).toHaveBeenCalledTimes(1));
   });
 
+  it("não cria sessão no login sem internet", async () => {
+    mockedAuth.login.mockRejectedValueOnce(new ApiError(0, { code: "NETWORK_ERROR" }));
+    const { result } = await renderAuth();
+    await waitFor(() => expect(result.current.status).toBe("unauthenticated"));
+
+    await act(() =>
+      expect(result.current.signIn("maria@ufpb.br", "senha")).rejects.toBeInstanceOf(ApiError)
+    );
+
+    expect(result.current.status).toBe("unauthenticated");
+    await expect(tokenStorage.get()).resolves.toBeNull();
+  });
+
   it("exclui a conta e encerra a sessão", async () => {
     await tokenStorage.set("salvo");
     mockedAuth.me.mockResolvedValueOnce(usuario);
@@ -145,7 +158,7 @@ describe("AuthProvider", () => {
 
     await act(() => result.current.deleteAccount());
 
-    expect(mockedAuth.deleteAccount).toHaveBeenCalledTimes(1);
+    expect(mockedAuth.deleteAccount).toHaveBeenCalledWith("u1");
     expect(result.current.status).toBe("unauthenticated");
     await expect(tokenStorage.get()).resolves.toBeNull();
   });
