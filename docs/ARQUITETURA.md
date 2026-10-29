@@ -117,8 +117,11 @@ não consegue chamar a API. Para testar fluxos com dados, use Android.
 ## Offline
 
 Base já pronta: `onlineManager` do React Query ligado ao NetInfo e `focusManager` ao `AppState`.
-Próximo passo (M02/M03): persistir o cache de queries no AsyncStorage
-(`@tanstack/query-async-storage-persister`) para horário e calendário abrirem sem internet.
+O cache de queries é persistido no AsyncStorage (`src/lib/query/persister.ts`, via
+`PersistQueryClientProvider`) por até 7 dias, então o horário abre sem internet. Só queries cuja chave
+começa com `usuarios` são gravadas no disco (dados pessoais; o AsyncStorage não é criptografado), e o
+cache em disco é apagado no logout. A oferta de salas do SACI (chave `saci`, pública) também é
+persistida, para a sala aparecer offline; `useSalas` a cruza com as disciplinas (`src/lib/schedule/salas.ts`). `useMinhasDisciplinas` expõe `isOffline` e `lastUpdated` para a UI.
 
 ## Acessibilidade
 

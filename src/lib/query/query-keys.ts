@@ -9,5 +9,8 @@ export const queryKeys = {
   guias: ["guias"] as const,
   vagas: ["vagas"] as const,
   search: (query: string) => ["search", query] as const,
+  saciAlocacao: (centroSigla: string) => ["saci", "alocacao", centroSigla] as const,
   minhasDisciplinas: ["usuarios", "me", "disciplinas"] as const,
+  /** Último perfil conhecido, guardado no disco para a sala aparecer offline. */
+  perfil: ["usuarios", "me", "perfil"] as const,
 };

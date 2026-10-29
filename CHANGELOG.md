@@ -8,6 +8,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **M02 — Minhas Disciplinas** (#3): horário semanal por dia, card "Próxima aula" (também no Início),
+  cache persistido no AsyncStorage para uso offline e aviso de dados em cache com a hora da última
+  atualização. A sala vem da oferta publicada do SACI (`sa.ci.ufpb.br`), cruzada por código,
+  turma e horário; fica oculta quando não há uma única turma correspondente.
 - **M01 — Login e onboarding** (#2): onboarding no primeiro acesso, cadastro com centro e curso,
   recuperação de senha, verificação de e-mail com reenvio, aviso de rate limit, renovação
   automática do JWT e exclusão de conta no app (com alternativa por e-mail até o endpoint
