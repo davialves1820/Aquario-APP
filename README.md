@@ -45,8 +45,8 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
 | Código | Módulo                                                         | Status     |
 | ------ | -------------------------------------------------------------- | ---------- |
 | M01    | Login com conta Aquário, onboarding, sessão, exclusão de conta | 🟢 pronto¹ |
-| M02    | Minhas Disciplinas (horário, próxima aula e sala, offline)     | ⚪ a fazer |
-| M03    | Calendário acadêmico com lembretes                             | ⚪ a fazer |
+| M02    | Minhas Disciplinas (horário, próxima aula e sala, offline)     | 🟢 pronto  |
+| M03    | Calendário acadêmico com lembretes (offline, filtro, avisos)   | 🟢 pronto  |
 | M04    | Grade curricular e pré-requisitos                              | ⚪ a fazer |
 | M05    | Entidades e projetos                                           | ⚪ a fazer |
 | M06    | Mapas do CI                                                    | ⚪ a fazer |
@@ -54,6 +54,16 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
 | M08    | Vagas                                                          | ⚪ a fazer |
 | M09    | Busca global                                                   | ⚪ a fazer |
 | M10    | Notificações push                                              | ⚪ a fazer |
+
+**Etapas concluídas (Incremento 1):**
+
+1. **M01 — Login e onboarding:** onboarding no primeiro acesso, cadastro, recuperação de senha,
+   verificação de e-mail, sessão segura (Keystore), renovação do JWT e exclusão de conta.
+2. **M02 — Minhas Disciplinas:** horário semanal, card "Próxima aula" (também no Início), sala
+   pela oferta do SACI e cache offline com aviso da última atualização.
+3. **M03 — Calendário acadêmico:** eventos do semestre agrupados por mês, destaque das próximas
+   datas, filtro por categoria, lembretes locais (no dia, 1 ou 3 dias antes, às 8h) que disparam
+   com o app fechado e podem ser cancelados, e abertura offline pelo mesmo cache do M02.
 
 ¹ A exclusão de conta automática depende do endpoint `DELETE /usuarios/me` no backend
 ([proposta](docs/api/excluir-conta.md)); até lá o app oferece a solicitação por e-mail.

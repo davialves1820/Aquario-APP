@@ -15,6 +15,7 @@ export const ENDPOINTS = {
   // Exclusão de conta. Hoje o backend bloqueia a autoexclusão nesta rota (docs/api/excluir-conta.md).
   USUARIO: (id: string) => `/usuarios/${id}`,
   CALENDARIO_ACADEMICO: "/calendario-academico",
+  CALENDARIO_ACADEMICO_SEMESTRE: (id: string) => `/calendario-academico/${id}`,
   CURRICULOS: "/curriculos",
   ENTIDADES: "/entidades",
   GUIAS: "/guias",

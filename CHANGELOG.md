@@ -8,6 +8,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **M03 — Calendário acadêmico** (#4): eventos do semestre em curso agrupados por mês, destaque
+  das próximas datas, filtro por categoria e lembretes locais (`expo-notifications`, agendamento
+  do sistema) às 8h, no dia ou 1/3 dias antes, com cancelamento. O calendário é público e entra no
+  cache em disco, então abre offline.
 - **M02 — Minhas Disciplinas** (#3): horário semanal por dia, card "Próxima aula" (também no Início),
   cache persistido no AsyncStorage para uso offline e aviso de dados em cache com a hora da última
   atualização. A sala vem da oferta publicada do SACI (`sa.ci.ufpb.br`), cruzada por código,
