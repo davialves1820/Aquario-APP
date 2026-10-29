@@ -15,7 +15,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 - **M01 — Login e onboarding** (#2): onboarding no primeiro acesso, cadastro com centro e curso,
   recuperação de senha, verificação de e-mail com reenvio, aviso de rate limit, renovação
   automática do JWT e exclusão de conta no app (com alternativa por e-mail até o endpoint
-  `DELETE /usuarios/me` existir no backend).
+  o backend liberar a autoexclusão em `DELETE /usuarios/{id}`).
+- Pedido opcional de permissão de notificações no último slide do onboarding (`expo-notifications`).
 - Componentes `SelectField` e `FormMessage`; variantes `danger` e `ghost` do `Button`.
 - Validação dos formulários com zod, espelhando as regras do backend.
 

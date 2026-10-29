@@ -64,9 +64,9 @@ describe("authService", () => {
   it("exclui a própria conta", async () => {
     mockedApi.delete.mockResolvedValueOnce({ message: "ok" });
 
-    await authService.deleteAccount();
+    await authService.deleteAccount("u1");
 
-    expect(mockedApi.delete).toHaveBeenCalledWith("/usuarios/me");
+    expect(mockedApi.delete).toHaveBeenCalledWith("/usuarios/u1");
   });
 });
 

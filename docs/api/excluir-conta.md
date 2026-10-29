@@ -1,9 +1,9 @@
-# Proposta E4: `DELETE /api/usuarios/me` (autoexclusão de conta)
+# Proposta E4: autoexclusão de conta (`DELETE /api/usuarios/me`)
 
 **Status:** pendente, precisa de PR no repositório [`aquario-ufpb/aquario`](https://github.com/aquario-ufpb/aquario).
 **Motivo:** a Google Play exige que o app permita excluir a conta por dentro do app
 ([política de exclusão de conta](https://support.google.com/googleplay/android-developer/answer/13327111)).
-**Usado por:** `authService.deleteAccount()` → tela `src/app/excluir-conta.tsx` (M01, issue #2).
+**Usado por:** `authService.deleteAccount(usuarioId)` (hoje chama `DELETE /usuarios/{id}`, que o backend recusa com 403 para não admins; trocar por `/usuarios/me` quando o contrato abaixo existir) → tela `src/app/excluir-conta.tsx` (M01, issue #2).
 
 ## Situação atual da API
 

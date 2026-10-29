@@ -47,5 +47,5 @@ coverage/
 # env
 .env
 
-# graphify (generated)
+# graphify
 graphify-out/

@@ -32,6 +32,7 @@
       "expo-image",
       "expo-secure-store",
       "expo-web-browser",
+      "expo-notifications",
       [
         "expo-splash-screen",
         {
