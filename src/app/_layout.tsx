@@ -1,4 +1,4 @@
-import { QueryClientProvider } from "@tanstack/react-query";
+import { PersistQueryClientProvider } from "@tanstack/react-query-persist-client";
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
@@ -9,6 +9,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useColorSchemeName } from "@/hooks/use-theme";
 import { AuthProvider, useAuth } from "@/lib/auth/auth-provider";
 import { OnboardingProvider, useOnboarding } from "@/lib/onboarding/onboarding-provider";
+import { persistOptions } from "@/lib/query/persister";
 import { queryClient, setupQueryManagers } from "@/lib/query/query-client";
 
 void SplashScreen.preventAutoHideAsync();
@@ -58,7 +59,7 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <QueryClientProvider client={queryClient}>
+        <PersistQueryClientProvider client={queryClient} persistOptions={persistOptions}>
           <ThemeProvider value={scheme === "dark" ? DarkTheme : DefaultTheme}>
             <OnboardingProvider>
               <AuthProvider>
@@ -67,7 +68,7 @@ export default function RootLayout() {
             </OnboardingProvider>
             <StatusBar style="auto" />
           </ThemeProvider>
-        </QueryClientProvider>
+        </PersistQueryClientProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

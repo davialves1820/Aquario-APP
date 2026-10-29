@@ -6,7 +6,9 @@ import { isApiError } from "@/lib/api/api-error";
 import { authService } from "@/lib/api/services/auth";
 import { shouldRefreshToken } from "@/lib/auth/jwt";
 import { tokenStorage } from "@/lib/auth/token-storage";
+import { persister } from "@/lib/query/persister";
 import { queryClient } from "@/lib/query/query-client";
+import { queryKeys } from "@/lib/query/query-keys";
 import type { Usuario } from "@/types/usuario";
 
 export type AuthStatus = "loading" | "authenticated" | "unauthenticated";
@@ -37,6 +39,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUsuario(null);
     setStatus("unauthenticated");
     queryClient.clear();
+    // O cache em disco tem dados pessoais (horário): apaga junto com a sessão.
+    void persister.removeClient();
     await tokenStorage.clear();
   }, []);
 
@@ -77,6 +81,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       try {
         const me = await authService.me();
         if (!cancelled) {
+          queryClient.setQueryData(queryKeys.perfil, me);
           setUsuario(me);
           setStatus("authenticated");
           void refreshIfNeeded();
@@ -114,6 +119,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     async (email: string, senha: string) => {
       await saveToken(await authService.login(email, senha));
       const me = await authService.me();
+      queryClient.setQueryData(queryKeys.perfil, me);
       setUsuario(me);
       setStatus("authenticated");
     },

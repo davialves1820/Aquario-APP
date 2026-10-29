@@ -21,5 +21,8 @@ export const ENDPOINTS = {
   VAGAS: "/vagas",
   SEARCH: "/search",
   USUARIO_DISCIPLINAS_ME: "/usuarios/me/disciplinas",
+  /** `semestreId` pode ser um UUID ou `"ativo"`. */
+  USUARIO_SEMESTRE_DISCIPLINAS: (semestreId: string) =>
+    `/usuarios/me/semestres/${semestreId}/disciplinas`,
   USUARIO_ACADEMICO_ME: "/usuarios/me/academico",
 } as const;

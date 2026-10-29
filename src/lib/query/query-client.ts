@@ -4,11 +4,14 @@ import { AppState, Platform, type AppStateStatus } from "react-native";
 
 import { isApiError } from "@/lib/api/api-error";
 
+/** Quanto tempo o cache fica no aparelho. `gcTime` precisa ser >= ao `maxAge` do persister. */
+export const PERSIST_MAX_AGE = 7 * 24 * 60 * 60 * 1000;
+
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: 5 * 60 * 1000,
-      gcTime: 24 * 60 * 60 * 1000,
+      gcTime: PERSIST_MAX_AGE,
       retry: (failureCount, error) => {
         // Erros 4xx não melhoram com nova tentativa.
         if (isApiError(error) && error.status >= 400 && error.status < 500) {
