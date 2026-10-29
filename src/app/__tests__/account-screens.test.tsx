@@ -5,6 +5,7 @@ import ExcluirContaScreen from "@/app/excluir-conta";
 import OnboardingScreen from "@/app/onboarding";
 import PerfilScreen from "@/app/(tabs)/perfil";
 import { ApiError } from "@/lib/api/api-error";
+import { requestNotificationPermission } from "@/lib/notifications/permissions";
 import { mockRouter } from "@/test-utils/expo-router-mock";
 import type { Usuario } from "@/types/usuario";
 
@@ -21,6 +22,10 @@ const usuario = {
 
 jest.mock("@/lib/auth/auth-provider", () => ({
   useAuth: () => ({ usuario, deleteAccount: mockDeleteAccount, signOut: mockSignOut }),
+}));
+
+jest.mock("@/lib/notifications/permissions", () => ({
+  requestNotificationPermission: jest.fn(),
 }));
 
 const mockComplete = jest.fn();
@@ -121,6 +126,20 @@ describe("OnboardingScreen", () => {
     await fireEvent.press(screen.getByRole("button", { name: "Começar" }));
 
     expect(mockComplete).toHaveBeenCalledTimes(1);
+  });
+
+  it("pede permissão de notificações no último slide e conclui", async () => {
+    jest.mocked(requestNotificationPermission).mockResolvedValueOnce(true);
+    await render(<OnboardingScreen />);
+    expect(screen.queryByRole("button", { name: "Ativar notificações" })).toBeNull();
+
+    for (let i = 0; i < 3; i++) {
+      await fireEvent.press(screen.getByRole("button", { name: "Próximo" }));
+    }
+    await fireEvent.press(screen.getByRole("button", { name: "Ativar notificações" }));
+
+    await waitFor(() => expect(mockComplete).toHaveBeenCalledTimes(1));
+    expect(requestNotificationPermission).toHaveBeenCalledTimes(1);
   });
 
   it("permite pular", async () => {

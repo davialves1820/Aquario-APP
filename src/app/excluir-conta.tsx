@@ -12,8 +12,8 @@ import { useAuth } from "@/lib/auth/auth-provider";
 
 /**
  * Exclusão de conta dentro do app (exigência da Google Play).
- * Usa `DELETE /usuarios/me`; enquanto o endpoint não estiver no backend,
- * oferece a solicitação por e-mail como alternativa.
+ * Usa `DELETE /usuarios/{id}`; enquanto o backend bloquear a autoexclusão (403) ou não
+ * tiver a rota, oferece a solicitação por e-mail como alternativa.
  */
 export default function ExcluirContaScreen() {
   const { usuario, deleteAccount } = useAuth();
@@ -27,7 +27,7 @@ export default function ExcluirContaScreen() {
     try {
       await deleteAccount();
     } catch (err) {
-      // 404/405: rota ainda não existe. 403: `/usuarios/me` caiu na rota de admin `/usuarios/[id]`.
+      // 403: a rota `/usuarios/{id}` é de admin e bloqueia a autoexclusão. 404/405: rota inexistente.
       if (isApiError(err) && [403, 404, 405].includes(err.status)) {
         setUnavailable(true);
       } else {
