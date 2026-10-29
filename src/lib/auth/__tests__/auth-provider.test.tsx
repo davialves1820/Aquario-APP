@@ -5,6 +5,7 @@ import { ApiError } from "@/lib/api/api-error";
 import { authService } from "@/lib/api/services/auth";
 import { AuthProvider, useAuth } from "@/lib/auth/auth-provider";
 import { tokenStorage } from "@/lib/auth/token-storage";
+import { queryClient } from "@/lib/query/query-client";
 import { makeToken } from "@/test-utils/jwt";
 import type { Usuario } from "@/types/usuario";
 
@@ -25,6 +26,11 @@ function renderAuth() {
 }
 
 describe("AuthProvider", () => {
+  afterEach(() => {
+    // Sem isso, os timers de gc das queries mantêm o processo do Jest vivo.
+    queryClient.clear();
+  });
+
   beforeEach(async () => {
     jest.restoreAllMocks();
     jest.clearAllMocks();

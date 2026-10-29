@@ -15,8 +15,10 @@ const alocacao = {
   turmas: [{ id: 1, codigo: "CI001", turma: "01", horario: "35T23", bloco: "CI", sala: "106" }],
 };
 
+let client: QueryClient;
+
 function setup(items = disciplinas) {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={client}>{children}</QueryClientProvider>
   );
@@ -26,7 +28,11 @@ function setup(items = disciplinas) {
 beforeEach(() => {
   jest.mocked(useAuth).mockReturnValue({ usuario: { centro: { sigla: "CI" } } } as never);
 });
-afterEach(() => jest.clearAllMocks());
+afterEach(() => {
+  // Sem isso, os timers de gc das queries mantêm o processo do Jest vivo.
+  client.clear();
+  jest.clearAllMocks();
+});
 
 describe("useSalas", () => {
   it("resolve as salas pela oferta do centro do usuário", async () => {

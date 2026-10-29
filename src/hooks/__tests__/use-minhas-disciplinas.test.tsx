@@ -14,16 +14,22 @@ jest.mock("@/lib/api/services/minhas-disciplinas", () => ({
 const mocked = jest.mocked(minhasDisciplinasService);
 const response = { semestreLetivoId: "s1", disciplinas: [makeDisciplina()] };
 
+const clients: QueryClient[] = [];
+
 async function setup(client = new QueryClient({ defaultOptions: { queries: { retry: false } } })) {
+  clients.push(client);
   const wrapper = ({ children }: { children: React.ReactNode }) => (
     <QueryClientProvider client={client}>{children}</QueryClientProvider>
   );
   return { client, ...(await renderHook(() => useMinhasDisciplinas(), { wrapper })) };
 }
 
-afterEach(() => {
-  jest.clearAllMocks();
+afterEach(async () => {
+  // Fetches pausados (sem rede) e timers de gc mantêm o processo do Jest vivo se ficarem pendentes.
+  await Promise.all(clients.map(client => client.cancelQueries()));
+  clients.splice(0).forEach(client => client.clear());
   onlineManager.setOnline(true);
+  jest.clearAllMocks();
 });
 
 describe("useMinhasDisciplinas", () => {
@@ -56,6 +62,7 @@ describe("useMinhasDisciplinas", () => {
     const { result } = await setup(client);
 
     await waitFor(() => expect(result.current.isOffline).toBe(true));
+    expect(result.current.fetchStatus).toBe("paused");
     expect(mocked.doSemestreAtivo).not.toHaveBeenCalled();
     expect(result.current.disciplinas).toHaveLength(1);
   });
