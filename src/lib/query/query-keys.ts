@@ -4,6 +4,9 @@ export const queryKeys = {
   centros: ["centros"] as const,
   cursos: (centroId: string) => ["centros", centroId, "cursos"] as const,
   calendarioAcademico: ["calendario-academico"] as const,
+  calendarioSemestre: (id: string) => ["calendario-academico", id] as const,
+  /** Lembretes agendados no aparelho (fonte: notificações locais, não a API). */
+  lembretes: ["lembretes"] as const,
   entidades: ["entidades"] as const,
   entidade: (slug: string) => ["entidades", slug] as const,
   guias: ["guias"] as const,

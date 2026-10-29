@@ -121,7 +121,7 @@ O cache de queries é persistido no AsyncStorage (`src/lib/query/persister.ts`, 
 `PersistQueryClientProvider`) por até 7 dias, então o horário abre sem internet. Só queries cuja chave
 começa com `usuarios` são gravadas no disco (dados pessoais; o AsyncStorage não é criptografado), e o
 cache em disco é apagado no logout. A oferta de salas do SACI (chave `saci`, pública) também é
-persistida, para a sala aparecer offline; `useSalas` a cruza com as disciplinas (`src/lib/schedule/salas.ts`). `useMinhasDisciplinas` expõe `isOffline` e `lastUpdated` para a UI.
+persistida, para a sala aparecer offline, e o calendário acadêmico (chave `calendario-academico`, público) também, para abrir sem internet; `useSalas` a cruza com as disciplinas (`src/lib/schedule/salas.ts`). `useMinhasDisciplinas` expõe `isOffline` e `lastUpdated` para a UI.
 
 ## Acessibilidade
 
@@ -129,3 +129,12 @@ persistida, para a sala aparecer offline; `useSalas` a cruza com as disciplinas 
 - `accessibilityRole`/`accessibilityLabel` nos primitivos; títulos marcados como `header`.
 - Mensagens de erro com `accessibilityLiveRegion` para leitores de tela.
 - Tamanhos de fonte respeitam a fonte dinâmica do sistema (não desabilite `allowFontScaling`).
+
+## Lembretes do calendário (M03)
+
+Os lembretes são notificações **locais** agendadas com `expo-notifications` (gatilho `DATE`), então
+o sistema as dispara com o app fechado, sem servidor de push. O identificador é
+`calendario-<id do evento>`: reagendar substitui o anterior e cancelar é idempotente. A lista de
+lembretes ativos vem do próprio agendador (`getAllScheduledNotificationsAsync`), sem estado
+duplicado. O horário é 8h local, no dia ou 1/3 dias antes do início; horários passados ficam
+indisponíveis. Em `src/lib/notifications/reminders.ts`.

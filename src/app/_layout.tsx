@@ -9,6 +9,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useColorSchemeName } from "@/hooks/use-theme";
 import { AuthProvider, useAuth } from "@/lib/auth/auth-provider";
 import { OnboardingProvider, useOnboarding } from "@/lib/onboarding/onboarding-provider";
+import { configureNotificationHandler } from "@/lib/notifications/reminders";
 import { persistOptions } from "@/lib/query/persister";
 import { queryClient, setupQueryManagers } from "@/lib/query/query-client";
 
@@ -55,6 +56,7 @@ export default function RootLayout() {
   const scheme = useColorSchemeName();
 
   useEffect(() => setupQueryManagers(), []);
+  useEffect(() => configureNotificationHandler(), []);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
