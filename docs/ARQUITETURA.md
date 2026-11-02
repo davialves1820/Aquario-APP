@@ -28,7 +28,8 @@ src/
 │   │   ├── index.tsx       # Grade por período, busca, filtro e progresso
 │   │   └── [codigo].tsx    # Detalhe, pré-requisitos e marcação
 │   ├── entidades/          # M05 — lista e perfil (deep link aquario://entidades/<slug>)
-│   └── projetos/[slug].tsx # M05 — detalhe do projeto
+│   ├── projetos/[slug].tsx # M05 — detalhe do projeto
+│   └── mapas/index.tsx     # M06 — plantas, busca e sala (?sala=CI 106 ou ?room=<id>)
 │   ├── (auth)/             # M01 — acessível só sem sessão
 │   │   ├── index.tsx       # Redireciona para /login (destino do guard)
 │   │   ├── login.tsx
@@ -187,3 +188,26 @@ indisponíveis. Em `src/lib/notifications/reminders.ts`.
   Router. As rotas ficam na área autenticada, como o resto do app; sem sessão, o guard leva ao login.
 - **Cache:** entidades e projetos não vão para o disco (os perfis trazem dados de outras pessoas e a
   issue não pede uso offline).
+
+## Mapas do CI (M06)
+
+- **Fonte:** o repositório `aquario-ufpb/aquario-mapas` (submódulo do site), não a API. O script
+  `scripts/sync-mapas.mjs` carrega os `.ts` dele (só `import type` e `export const`) com
+  `--experimental-strip-types`, mescla planta e metadados de cada andar como o
+  `loadFloorData`/`LocalFileMapasProvider` do site e grava `src/content/mapas.json` (≈ 77 KB, com o
+  commit de origem). O JSON é importado no bundle: os mapas abrem sem internet e sem requisição.
+  Fotos dos professores (19 MB) ficam de fora.
+- **Desenho:** cada forma é um `View` posicionado em pixels da planta × escala de ajuste à tela
+  (`FloorPlan`), sem dependência de SVG. Corredores e escadas não são selecionáveis; só a maior
+  forma de cada sala tem rótulo e entra no leitor de tela.
+- **Zoom:** `Zoomable` usa a API de hooks do Gesture Handler 3 (`usePinchGesture`,
+  `usePanGesture`, `useTapGesture`, `useSimultaneousGestures`; o builder `Gesture.*` está
+  deprecated) com shared values do Reanimated via `.get()`/`.set()` (exigência da regra do React
+  Compiler). Pinça mantém fixo o ponto entre os dedos, arrasto respeita as bordas, toque duplo
+  volta ao tamanho original. A matemática fica em `src/lib/mapas/viewport.ts`, testada à parte.
+- **Busca** (`searchRooms`): nome da sala (ignorando espaços/hífens/acentos, exato primeiro),
+  descrição, professores e laboratórios. Escolher um resultado troca prédio/andar, seleciona e
+  centraliza a sala (`focusOn`).
+- **Integração com o M02:** "Ver no mapa" no card de próxima aula e nas aulas da grade semanal abre
+  `/mapas?sala=<sala do SACI>`. `findRoomByName` casa `CI 106` exato e completa o bloco omitido
+  (`T 07` → `CI T07`); salas fora do mapa (ex.: `LIEPE 04`) abrem com a busca preenchida e um aviso.

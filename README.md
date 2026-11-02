@@ -49,7 +49,7 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
 | M03    | Calendário acadêmico com lembretes (offline, filtro, avisos)   | 🟢 pronto  |
 | M04    | Grade curricular e pré-requisitos                              | 🟢 pronto  |
 | M05    | Entidades e projetos                                           | 🟢 pronto  |
-| M06    | Mapas do CI                                                    | ⚪ a fazer |
+| M06    | Mapas do CI                                                    | 🟢 pronto  |
 | M07    | Guias dos cursos                                               | ⚪ a fazer |
 | M08    | Vagas                                                          | ⚪ a fazer |
 | M09    | Busca global                                                   | ⚪ a fazer |
@@ -73,6 +73,10 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
    e filtro por tipo; perfil com descrição, links, projetos e membros atuais/antigos; detalhe do
    projeto com capa, autores, links e texto. Imagens com cache em disco (`expo-image`) e deep link
    `aquario://entidades/<slug>`.
+6. **M06 — Mapas do CI:** plantas do CI e do LASER com seletor de prédio e andar, zoom por pinça e
+   arrasto, busca de sala, laboratório ou professor que destaca e centraliza o local, detalhes da
+   sala (professores, laboratórios) e "Ver no mapa" a partir das aulas do M02. Os dados vêm do
+   aquario-mapas, empacotados no app (`npm run sync:mapas`), então funcionam sem internet.
 
 ¹ A exclusão de conta automática depende do endpoint `DELETE /usuarios/me` no backend
 ([proposta](docs/api/excluir-conta.md)); até lá o app oferece a solicitação por e-mail.

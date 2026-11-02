@@ -29,7 +29,12 @@ const ITEMS: Item[] = [
     icon: "groups",
     href: "/entidades",
   },
-  { title: "Mapas do CI", description: "Prédios e salas do centro.", icon: "map", href: null },
+  {
+    title: "Mapas do CI",
+    description: "Encontre salas, laboratórios e professores. Funciona sem internet.",
+    icon: "map",
+    href: "/mapas",
+  },
   { title: "Guias", description: "Guias dos cursos.", icon: "menu-book", href: null },
   { title: "Vagas", description: "Estágios, pesquisa e monitoria.", icon: "work", href: null },
 ];

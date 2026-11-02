@@ -115,6 +115,23 @@ HTTPS.
 | `npm test`              | Testes unitários (Jest)                           |
 | `npm run test:coverage` | Testes com relatório e mínimo de 70% de cobertura |
 | `npm run doctor`        | `expo-doctor`: valida dependências e configuração |
+| `npm run sync:mapas`    | Regera `src/content/mapas.json` do aquario-mapas  |
+
+### Atualizar os mapas (M06)
+
+Os mapas não vêm da API: são o conteúdo do repositório
+[`aquario-ufpb/aquario-mapas`](https://github.com/aquario-ufpb/aquario-mapas), o mesmo submódulo do
+site, empacotado no app como `src/content/mapas.json` (por isso funcionam offline). Quando o
+aquario-mapas mudar:
+
+```bash
+npm run sync:mapas                               # clona a branch padrão
+npm run sync:mapas -- --source ../aquario-mapas  # ou usa um clone local
+npm run sync:mapas -- --ref <commit>             # ou fixa um commit
+```
+
+O commit de origem fica gravado em `source.commit` no JSON. Faça commit do arquivo gerado e rode os
+testes: `src/lib/mapas/__tests__` confere a estrutura dos dados empacotados.
 
 Para adicionar dependências use **`npx expo install <pacote>`** — ele escolhe a versão
 compatível com o SDK do Expo.

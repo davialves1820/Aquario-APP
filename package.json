@@ -20,7 +20,8 @@
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
     "doctor": "npx expo-doctor",
-    "prepare": "husky"
+    "prepare": "husky",
+    "sync:mapas": "node --experimental-strip-types scripts/sync-mapas.mjs"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",
