@@ -46,6 +46,12 @@ export function resolveLink(url: string): ResolvedLink {
     if (parts[0] === "grades-curriculares") {
       return { kind: "internal", href: "/grade" };
     }
+    if (parts[0] === "vagas" && parts.length <= 2 && parts[1] !== "novo") {
+      return {
+        kind: "internal",
+        href: parts[1] ? { pathname: "/vagas/[id]", params: { id: parts[1] } } : "/vagas",
+      };
+    }
     // Outras páginas do site abrem no navegador.
     return { kind: "external", url: `https://www.aquarioufpb.com${path}` };
   }

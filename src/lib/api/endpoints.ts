@@ -24,6 +24,7 @@ export const ENDPOINTS = {
   PROJETO: (slug: string) => `/projetos/${encodeURIComponent(slug)}`,
   GUIAS: "/guias",
   VAGAS: "/vagas",
+  VAGA: (id: string) => `/vagas/${encodeURIComponent(id)}`,
   SEARCH: "/search",
   USUARIO_DISCIPLINAS_ME: "/usuarios/me/disciplinas",
   USUARIO_DISCIPLINAS_MARCAR: "/usuarios/me/disciplinas/marcar",

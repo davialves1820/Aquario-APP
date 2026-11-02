@@ -30,7 +30,8 @@ src/
 │   ├── entidades/          # M05 — lista e perfil (deep link aquario://entidades/<slug>)
 │   ├── projetos/[slug].tsx # M05 — detalhe do projeto
 │   ├── mapas/index.tsx     # M06 — plantas, busca e sala (?sala=CI 106 ou ?room=<id>)
-│   └── guias/              # M07 — lista e [...partes] (mesmas URLs do site: guia/seção/subseção)
+│   ├── guias/              # M07 — lista e [...partes] (mesmas URLs do site: guia/seção/subseção)
+│   └── vagas/              # M08 — lista e [id] (deep link aquario://vagas/<id>)
 │   ├── (auth)/             # M01 — acessível só sem sessão
 │   │   ├── index.tsx       # Redireciona para /login (destino do guard)
 │   │   ├── login.tsx
@@ -235,3 +236,19 @@ indisponíveis. Em `src/lib/notifications/reminders.ts`.
 - **Rotas:** `/guias` destaca o guia do curso do usuário (slug do nome do curso = slug da pasta) e
   `/guias/[...partes]` mostra o índice (1 parte) ou a página (2–3 partes), com próxima/anterior.
   Deep link `aquario://guias/<guia>/<seção>`. Links quebrados mostram aviso e voltam à lista.
+
+## Vagas (M08)
+
+- **Dados (públicos):** a página `/vagas` do site usa `GET /vagas`, que já devolve só vagas ativas
+  (`dataFinalizacao >= agora`), ordenadas por criação e **sem paginação**; `GET /vagas/[id]` devolve
+  também `expirada`. Não foi preciso mudança na API (E4).
+- **Filtros** (`src/lib/vagas/vagas.ts`): tipo de vaga e categoria da entidade, com o mesmo
+  mapeamento do site (`ENTIDADE_TIPO_MAP`: laboratórios, grupos, ligas, UFPB, externo). Feitos no
+  aparelho sobre a lista completa; a lista também descarta vagas vencidas que estejam no cache.
+- **Detalhe:** prazo em dias de calendário, inscrição só para `http(s)` e só com a vaga aberta
+  (abre com `expo-web-browser`), atalho para o perfil da entidade (M05), descrição em Markdown.
+  Vaga encerrada aberta por link mostra "Inscrições encerradas" como alerta, sem botão de inscrição.
+- **Compartilhar:** `Share` do React Native com título, entidade e o link do site
+  (`https://www.aquarioufpb.com/vagas/<id>`), que funciona para quem não tem o app; no app,
+  `resolveLink` leva `/vagas` e `/vagas/<id>` para as telas nativas (deep link
+  `aquario://vagas/<id>`).

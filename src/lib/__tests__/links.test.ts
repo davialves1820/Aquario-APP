@@ -22,10 +22,22 @@ describe("resolveLink", () => {
     expect(resolveLink("/grades-curriculares")).toEqual({ kind: "internal", href: "/grade" });
   });
 
-  it("manda para o navegador o resto do site e links externos", () => {
-    expect(resolveLink("/vagas")).toEqual({
+  it("abre vagas no app, menos a criação de vaga", () => {
+    expect(resolveLink("/vagas")).toEqual({ kind: "internal", href: "/vagas" });
+    expect(resolveLink("https://www.aquarioufpb.com/vagas/v1")).toEqual({
+      kind: "internal",
+      href: { pathname: "/vagas/[id]", params: { id: "v1" } },
+    });
+    expect(resolveLink("/vagas/novo")).toEqual({
       kind: "external",
-      url: "https://www.aquarioufpb.com/vagas",
+      url: "https://www.aquarioufpb.com/vagas/novo",
+    });
+  });
+
+  it("manda para o navegador o resto do site e links externos", () => {
+    expect(resolveLink("/projetos")).toEqual({
+      kind: "external",
+      url: "https://www.aquarioufpb.com/projetos",
     });
     expect(resolveLink("https://www.petccufpb.com.br/")).toEqual({
       kind: "external",

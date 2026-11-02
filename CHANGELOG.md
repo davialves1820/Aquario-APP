@@ -8,6 +8,13 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **M08 — Vagas** (#9): vagas abertas publicadas pelas entidades (`GET /vagas`) em lista
+  virtualizada, ordenada pelo prazo mais próximo, com filtros acessíveis por tipo e por categoria
+  da entidade (mesmo mapeamento do site). Detalhe (`GET /vagas/[id]`) com prazo, salário, áreas,
+  responsabilidades, requisitos, etapas, inscrição pelo navegador e atalho para o perfil da
+  entidade. Compartilhamento com o link do site; links do site para vagas abrem as telas do app
+  (`aquario://vagas/<id>`). Vagas encerradas não aparecem e, abertas por link, ficam sinalizadas.
+
 - **M07 — Guias** (#8): os mesmos guias que o site mostra (Bem-vindo, Grupos, Informações e um por
   curso), lidos do repositório aquario-guias por `npm run sync:guias` com as regras do provider do
   site (o `GET /guias` da API não é o que a página usa). Guia do curso do aluno em destaque, índice
