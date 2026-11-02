@@ -51,7 +51,7 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
 | M05    | Entidades e projetos                                           | 🟢 pronto  |
 | M06    | Mapas do CI                                                    | 🟢 pronto  |
 | M07    | Guias dos cursos                                               | 🟢 pronto  |
-| M08    | Vagas                                                          | ⚪ a fazer |
+| M08    | Vagas                                                          | 🟢 pronto  |
 | M09    | Busca global                                                   | ⚪ a fazer |
 | M10    | Notificações push                                              | ⚪ a fazer |
 
@@ -81,6 +81,10 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
    o guia do curso do aluno em destaque, índice por seção, leitura com Markdown nativo (títulos,
    listas, links e imagens), próxima/anterior e links do site abrindo as telas do app. Texto
    empacotado do aquario-guias (`npm run sync:guias`), imagens com cache em disco.
+8. **M08 — Vagas:** vagas abertas das entidades (`GET /vagas`), com filtros por tipo e por
+   categoria da entidade (os mesmos do site), prazo em dias, detalhe com inscrição, requisitos e
+   etapas, atalho para o perfil da entidade e compartilhamento com o link do site. Vagas
+   encerradas não aparecem na lista e ficam sinalizadas, sem inscrição, quando abertas por link.
 
 ¹ A exclusão de conta automática depende do endpoint `DELETE /usuarios/me` no backend
 ([proposta](docs/api/excluir-conta.md)); até lá o app oferece a solicitação por e-mail.

@@ -13,6 +13,7 @@ export const queryKeys = {
   projeto: (slug: string) => ["projetos", slug] as const,
   guias: ["guias"] as const,
   vagas: ["vagas"] as const,
+  vaga: (id: string) => ["vagas", id] as const,
   search: (query: string) => ["search", query] as const,
   saciAlocacao: (centroSigla: string) => ["saci", "alocacao", centroSigla] as const,
   minhasDisciplinas: ["usuarios", "me", "disciplinas"] as const,

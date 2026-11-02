@@ -41,7 +41,12 @@ const ITEMS: Item[] = [
     icon: "menu-book",
     href: "/guias",
   },
-  { title: "Vagas", description: "Estágios, pesquisa e monitoria.", icon: "work", href: null },
+  {
+    title: "Vagas",
+    description: "Estágio, pesquisa, voluntariado e emprego publicados pelas entidades.",
+    icon: "work",
+    href: "/vagas",
+  },
 ];
 
 export default function ExplorarScreen() {
