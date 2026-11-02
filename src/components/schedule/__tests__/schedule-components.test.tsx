@@ -1,10 +1,15 @@
-import { render, screen } from "@testing-library/react-native";
+import { fireEvent, render, screen } from "@testing-library/react-native";
 
 import { NextClassCard } from "@/components/schedule/next-class-card";
 import { OfflineNotice } from "@/components/schedule/offline-notice";
 import { WeeklySchedule } from "@/components/schedule/weekly-schedule";
 import { buildWeeklySchedule } from "@/lib/schedule/horario";
 import { makeDisciplina } from "@/test-utils/disciplinas";
+import { mockRouter } from "@/test-utils/expo-router-mock";
+
+jest.mock("expo-router", () => require("@/test-utils/expo-router-mock").expoRouterMock);
+
+beforeEach(() => jest.clearAllMocks());
 
 describe("NextClassCard", () => {
   it("mostra disciplina, dia e horário", async () => {
@@ -72,6 +77,27 @@ describe("WeeklySchedule", () => {
     await render(<WeeklySchedule dias={dias} salas={{ ds1: "CI 106" }} />);
 
     expect(screen.getAllByLabelText("Cálculo I, das 14:00 às 16:00, sala CI 106")).toHaveLength(2);
+  });
+
+  it("abre a sala da aula no mapa", async () => {
+    const dias = buildWeeklySchedule([makeDisciplina()]);
+    await render(<WeeklySchedule dias={dias} salas={{ ds1: "CI 106" }} />);
+
+    const [aula] = screen.getAllByRole("button", { name: /sala CI 106/ });
+    if (aula) {
+      await fireEvent.press(aula);
+    }
+    expect(mockRouter.push).toHaveBeenCalledWith({
+      pathname: "/mapas",
+      params: { sala: "CI 106" },
+    });
+  });
+
+  it("aulas sem sala não são botões", async () => {
+    const dias = buildWeeklySchedule([makeDisciplina()]);
+    await render(<WeeklySchedule dias={dias} />);
+
+    expect(screen.queryAllByRole("button")).toHaveLength(0);
   });
 
   it("explica quando não há horários", async () => {

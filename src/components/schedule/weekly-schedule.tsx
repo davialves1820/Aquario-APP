@@ -1,4 +1,5 @@
-import { StyleSheet, View } from "react-native";
+import { router } from "expo-router";
+import { Pressable, StyleSheet, View } from "react-native";
 
 import { ThemedText } from "@/components/ui/themed-text";
 import { Radius, Spacing } from "@/constants/theme";
@@ -31,13 +32,18 @@ export function WeeklySchedule({ dias, salas = {} }: WeeklyScheduleProps) {
           {dia.aulas.map(aula => {
             const sala = salas[aula.disciplina.id];
             return (
-              <View
+              <Pressable
                 key={`${aula.disciplina.id}-${aula.start}`}
                 accessible
                 accessibilityLabel={`${aula.disciplina.disciplinaNome}, das ${aula.start} às ${aula.end}${sala ? `, sala ${sala}` : ""}`}
-                style={[
+                accessibilityRole={sala ? "button" : undefined}
+                accessibilityHint={sala ? "Abre a sala no mapa" : undefined}
+                disabled={!sala}
+                onPress={() => sala && router.push({ pathname: "/mapas", params: { sala } })}
+                style={({ pressed }) => [
                   styles.item,
                   { borderColor: theme.border, backgroundColor: theme.backgroundElement },
+                  pressed && styles.pressed,
                 ]}
               >
                 <ThemedText type="smallBold" themeColor="accent">
@@ -50,7 +56,7 @@ export function WeeklySchedule({ dias, salas = {} }: WeeklyScheduleProps) {
                     .filter(Boolean)
                     .join(" · ")}
                 </ThemedText>
-              </View>
+              </Pressable>
             );
           })}
         </View>
@@ -63,4 +69,5 @@ const styles = StyleSheet.create({
   list: { gap: Spacing.four },
   day: { gap: Spacing.two },
   item: { borderWidth: 1, borderRadius: Radius.md, padding: Spacing.three, gap: Spacing.half },
+  pressed: { opacity: 0.7 },
 });

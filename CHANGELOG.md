@@ -8,6 +8,14 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **M06 — Mapas do CI** (#7): plantas do CI (subsolo ao 3º andar) e do LASER com seletor de prédio
+  e andar, zoom por pinça, arrasto e toque duplo para voltar (Gesture Handler 3, API de hooks, e
+  Reanimated). Busca por sala, laboratório ou professor que troca de andar, destaca e centraliza o
+  local; detalhes com tipo, capacidade, professores (perfil no SIGAA) e laboratórios (abrem o perfil
+  da entidade). "Ver no mapa" na próxima aula e na grade semanal do M02, casando a sala do SACI com o
+  mapa (`T 07` → `CI T07`). Os dados vêm do repositório aquario-mapas, empacotados no app por
+  `npm run sync:mapas` (`src/content/mapas.json`), e funcionam sem internet.
+
 - **M05 — Entidades e projetos** (#6): diretório das entidades do CI (`GET /entidades`) em lista
   virtualizada, com busca sem acento e filtro por tipo; perfil (`GET /entidades/slug/[slug]`) com
   descrição, local, links (só `http(s)`/`mailto`), projetos publicados e membros atuais e antigos;

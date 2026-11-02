@@ -1,0 +1,2586 @@
+{
+  "source": {
+    "repository": "aquario-ufpb/aquario-mapas",
+    "commit": "e146c0606b020be40b2cd7d16eac1b4b56f5ca79"
+  },
+  "professors": {
+    "adriana-carla-damasceno": {
+      "id": "adriana-carla-damasceno",
+      "name": "Adriana Carla Damasceno",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1542344"
+    },
+    "alan-kelon-oliveira-de-moraes": {
+      "id": "alan-kelon-oliveira-de-moraes",
+      "name": "Alan Kelon Oliveira de Moraes",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=2580083"
+    },
+    "alisson-vasconcelos-de-brito": {
+      "id": "alisson-vasconcelos-de-brito",
+      "name": "Alisson Vasconcelos de Brito",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=2579537"
+    },
+    "alvaro-francisco-de-castro-medeiros": {
+      "id": "alvaro-francisco-de-castro-medeiros",
+      "name": "Alvaro Francisco de Castro Medeiros",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1121076"
+    },
+    "ana-paula-pintado-wyse": {
+      "id": "ana-paula-pintado-wyse",
+      "name": "Ana Paula Pintado Wyse",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1545785"
+    },
+    "anand-subramanian": {
+      "id": "anand-subramanian",
+      "name": "Anand Subramanian",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1859144"
+    },
+    "andrea-vanessa-rocha": {
+      "id": "andrea-vanessa-rocha",
+      "name": "Andrea Vanessa Rocha",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1455894"
+    },
+    "andrei-de-araujo-formiga": {
+      "id": "andrei-de-araujo-formiga",
+      "name": "Andrei de Araujo Formiga",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=2798885"
+    },
+    "antonio-jose-boness-dos-santos": {
+      "id": "antonio-jose-boness-dos-santos",
+      "name": "Antonio Jose Boness dos Santos",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1765608"
+    },
+    "luciano-sales-barros": {
+      "id": "luciano-sales-barros",
+      "name": "Luciano Sales Barros",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1597497"
+    },
+    "aparecido-jesuino-de-souza": {
+      "id": "aparecido-jesuino-de-souza",
+      "name": "Aparecido Jesuino de Souza",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=6335045"
+    },
+    "bruno-jefferson-de-sousa-pessoa": {
+      "id": "bruno-jefferson-de-sousa-pessoa",
+      "name": "Bruno Jefferson de Sousa Pessoa",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1893777"
+    },
+    "bruno-petrato-bruck": {
+      "id": "bruno-petrato-bruck",
+      "name": "Bruno Petrato Bruck",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=3048216"
+    },
+    "camila-mara-vital-barros": {
+      "id": "camila-mara-vital-barros",
+      "name": "Camila Mara Vital Barros",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1652514"
+    },
+    "carlos-alberto-nunes-machado": {
+      "id": "carlos-alberto-nunes-machado",
+      "name": "Carlos Alberto Nunes Machado",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=6333096"
+    },
+    "carlos-eduardo-coelho-freire-batista": {
+      "id": "carlos-eduardo-coelho-freire-batista",
+      "name": "Carlos Eduardo Coelho Freire Batista",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1545948"
+    },
+    "christian-azambuja-pagot": {
+      "id": "christian-azambuja-pagot",
+      "name": "Christian Azambuja Pagot",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1931204"
+    },
+    "clauirton-de-albuquerque-siebra": {
+      "id": "clauirton-de-albuquerque-siebra",
+      "name": "Clauirton de Albuquerque Siebra",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1723491"
+    },
+    "daniela-coelho-batista-guedes-pereira": {
+      "id": "daniela-coelho-batista-guedes-pereira",
+      "name": "Daniela Coelho Batista Guedes Pereira",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=2300797"
+    },
+    "danielle-rousy-dias-ricarte": {
+      "id": "danielle-rousy-dias-ricarte",
+      "name": "Danielle Rousy Dias Ricarte",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1095991"
+    },
+    "derzu-omaia": {
+      "id": "derzu-omaia",
+      "name": "Derzu Omaia",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1934723"
+    },
+    "ed-porto-bezerra": {
+      "id": "ed-porto-bezerra",
+      "name": "Ed Porto Bezerra",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=401182"
+    },
+    "elizabet-maria-spohr-de-medeiros": {
+      "id": "elizabet-maria-spohr-de-medeiros",
+      "name": "Elizabet Maria Spohr de Medeiros",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=2115810"
+    },
+    "eudisley-gomes-dos-anjos": {
+      "id": "eudisley-gomes-dos-anjos",
+      "name": "Eudisley Gomes dos Anjos",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1971919"
+    },
+    "ewerton-monteiro-salvador": {
+      "id": "ewerton-monteiro-salvador",
+      "name": "Ewerton Monteiro Salvador",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1417704"
+    },
+    "felipe-antonio-garcia-moreno": {
+      "id": "felipe-antonio-garcia-moreno",
+      "name": "Felipe Antonio Garcia Moreno",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1973710"
+    },
+    "fernando-menezes-matos": {
+      "id": "fernando-menezes-matos",
+      "name": "Fernando Menezes Matos",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1887274"
+    },
+    "francisco-de-assis-coutinho-souto": {
+      "id": "francisco-de-assis-coutinho-souto",
+      "name": "Francisco de Assis Coutinho Souto",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=337432"
+    },
+    "gilberto-farias-de-sousa-filho": {
+      "id": "gilberto-farias-de-sousa-filho",
+      "name": "Gilberto Farias de Sousa Filho",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=2551745"
+    },
+    "giorgia-de-oliveira-mattos": {
+      "id": "giorgia-de-oliveira-mattos",
+      "name": "Giorgia de Oliveira Mattos",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1192539"
+    },
+    "gledson-elias-da-silveira": {
+      "id": "gledson-elias-da-silveira",
+      "name": "Gledson Elias da Silveira",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1170572"
+    },
+    "guido-lemos-de-souza-filho": {
+      "id": "guido-lemos-de-souza-filho",
+      "name": "Guido Lemos de Souza Filho",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1149359"
+    },
+    "gustavo-charles-peixoto-de-oliveira": {
+      "id": "gustavo-charles-peixoto-de-oliveira",
+      "name": "Gustavo Charles Peixoto de Oliveira",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=2344244"
+    },
+    "gustavo-henrique-matos-bezerra-motta": {
+      "id": "gustavo-henrique-matos-bezerra-motta",
+      "name": "Gustavo Henrique Matos Bezerra Motta",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=2126491"
+    },
+    "henrique": {
+      "id": "henrique",
+      "name": "Henrique"
+    },
+    "hamilton-soares-da-silva": {
+      "id": "hamilton-soares-da-silva",
+      "name": "Hamilton Soares da Silva",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=336727"
+    },
+    "hugo-leonardo-davi-de-souza-cavalcante": {
+      "id": "hugo-leonardo-davi-de-souza-cavalcante",
+      "name": "Hugo Leonardo Davi de Souza Cavalcante",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1298679"
+    },
+    "iguatemi-eduardo-da-fonseca": {
+      "id": "iguatemi-eduardo-da-fonseca",
+      "name": "Iguatemi Eduardo da Fonseca",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1545175"
+    },
+    "jairo-rocha-de-faria": {
+      "id": "jairo-rocha-de-faria",
+      "name": "Jairo Rocha de Faria",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1565613"
+    },
+    "jan-sokolowski": {
+      "id": "jan-sokolowski",
+      "name": "Jan Sokolowski",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=3080519"
+    },
+    "jose-antonio-gomes-de-lima": {
+      "id": "jose-antonio-gomes-de-lima",
+      "name": "Jose Antonio Gomes de Lima",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=337324"
+    },
+    "jose-miguel-aroztegui-massera": {
+      "id": "jose-miguel-aroztegui-massera",
+      "name": "Jose Miguel Aroztegui Massera",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1936480"
+    },
+    "josilene-aires-moreira": {
+      "id": "josilene-aires-moreira",
+      "name": "Josilene Aires Moreira",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1448867"
+    },
+    "kely-diana-villacorta-villacorta": {
+      "id": "kely-diana-villacorta-villacorta",
+      "name": "Kely Diana Villacorta Villacorta",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1939266"
+    },
+    "leandro-carlos-de-souza": {
+      "id": "leandro-carlos-de-souza",
+      "name": "Leandro Carlos de Souza",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1140339"
+    },
+    "leonardo-vidal-batista": {
+      "id": "leonardo-vidal-batista",
+      "name": "Leonardo Vidal Batista",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1167863"
+    },
+    "liliane-dos-santos-machado": {
+      "id": "liliane-dos-santos-machado",
+      "name": "Liliane dos Santos Machado",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=2379027"
+    },
+    "lincoln-david-nery-e-silva": {
+      "id": "lincoln-david-nery-e-silva",
+      "name": "Lincoln David Nery e Silva",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=2476422"
+    },
+    "lucidio-dos-anjos-formiga-cabral": {
+      "id": "lucidio-dos-anjos-formiga-cabral",
+      "name": "Lucidio dos Anjos Formiga Cabral",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1175878"
+    },
+    "marcelo-yuri": {
+      "id": "marcelo-yuri",
+      "name": "Marcelo Yuri"
+    },
+    "mardson-freitas-de-amorim": {
+      "id": "mardson-freitas-de-amorim",
+      "name": "Mardson Freitas de Amorim",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1122252"
+    },
+    "moises-dantas-dos-santos": {
+      "id": "moises-dantas-dos-santos",
+      "name": "Moises Dantas dos Santos",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1559497"
+    },
+    "natasha-correia-queiroz-lino": {
+      "id": "natasha-correia-queiroz-lino",
+      "name": "Natasha Correia Queiroz Lino",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=2636257"
+    },
+    "raimundo": {
+      "id": "raimundo",
+      "name": "Raimundo"
+    },
+    "raoni-kulesza": {
+      "id": "raoni-kulesza",
+      "name": "Raoni Kulesza",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=2777570"
+    },
+    "roberto-quirino-do-nascimento": {
+      "id": "roberto-quirino-do-nascimento",
+      "name": "Roberto Quirino do Nascimento",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=337293"
+    },
+    "rostand": {
+      "id": "rostand",
+      "name": "Rostand"
+    },
+    "ruy-alberto-pisani-altafim": {
+      "id": "ruy-alberto-pisani-altafim",
+      "name": "Ruy Alberto Pisani Altafim",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1971934"
+    },
+    "sergio-de-carvalho-bezerra": {
+      "id": "sergio-de-carvalho-bezerra",
+      "name": "Sergio de Carvalho Bezerra",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1363532"
+    },
+    "tatiana-araujo-simoes": {
+      "id": "tatiana-araujo-simoes",
+      "name": "Tatiana Araujo Simoes",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=2486912"
+    },
+    "teobaldo-leite-bulhoes-junior": {
+      "id": "teobaldo-leite-bulhoes-junior",
+      "name": "Teobaldo Leite Bulhões Junior",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1058696"
+    },
+    "tiago-pereira-do-nascimento": {
+      "id": "tiago-pereira-do-nascimento",
+      "name": "Tiago Pereira do Nascimento",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=2042972"
+    },
+    "thais-gaudencio-do-rego": {
+      "id": "thais-gaudencio-do-rego",
+      "name": "Thais Gaudencio do Rego",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1743917"
+    },
+    "tiago-maritan-ugulino-de-araujo": {
+      "id": "tiago-maritan-ugulino-de-araujo",
+      "name": "Tiago Maritan Ugulino de Araujo",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=2813926"
+    },
+    "valdecir-becker": {
+      "id": "valdecir-becker",
+      "name": "Valdecir Becker",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1456438"
+    },
+    "vivek-nigam": {
+      "id": "vivek-nigam",
+      "name": "Vivek Nigam",
+      "department": "Departamento de Sistemas de Computação",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1971457"
+    },
+    "vitor-meneghetti-ugulino-de-araujo": {
+      "id": "vitor-meneghetti-ugulino-de-araujo",
+      "name": "Vitor Meneghetti Ugulino de Araujo",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1981734"
+    },
+    "yuska-paola-costa-aguiar": {
+      "id": "yuska-paola-costa-aguiar",
+      "name": "Yuska Paola Costa Aguiar",
+      "department": "Departamento de Informática",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=2023253"
+    },
+    "yuri-de-almeida-malheiros-barbosa": {
+      "id": "yuri-de-almeida-malheiros-barbosa",
+      "name": "Yuri de Almeida Malheiros Barbosa",
+      "department": "Departamento de Computação Científica",
+      "sigaa": "https://sigaa.ufpb.br/sigaa/public/docente/portal.jsf?siape=1827772"
+    },
+    "mcc-meninas-na-ciencia-da-computacao": {
+      "id": "mcc-meninas-na-ciencia-da-computacao",
+      "name": "MCC - Meninas na Ciência da Computação",
+      "department": "Projeto de Extensão"
+    }
+  },
+  "buildings": [
+    {
+      "id": "centro-de-informatica",
+      "name": "CI",
+      "code": "CI",
+      "floors": [
+        {
+          "id": "basement-floor",
+          "name": "Subsolo",
+          "level": -1,
+          "blueprint": {
+            "width": 500,
+            "height": 355
+          },
+          "rooms": [
+            {
+              "id": "sb-01",
+              "location": "SB 01",
+              "type": "classroom",
+              "description": "SB 01",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 190,
+                    "height": 135
+                  }
+                }
+              ]
+            },
+            {
+              "id": "sb-02",
+              "location": "SB 02",
+              "type": "institutional-office",
+              "description": "CAs",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 190,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 80,
+                    "height": 135
+                  }
+                }
+              ]
+            },
+            {
+              "id": "almoxarifado-sb-02",
+              "location": "Almoxarifado",
+              "type": "other",
+              "description": "Almoxarifado",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 270,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 75,
+                    "height": 135
+                  }
+                }
+              ]
+            },
+            {
+              "id": "almoxarifado-sb-01",
+              "location": "Almoxarifado",
+              "type": "other",
+              "description": "Almoxarifado",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 220
+                  },
+                  "size": {
+                    "width": 280,
+                    "height": 135
+                  }
+                }
+              ]
+            },
+            {
+              "id": "corredor",
+              "location": "Corredor",
+              "type": "corridor",
+              "description": "Corredor",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 135
+                  },
+                  "size": {
+                    "width": 345,
+                    "height": 85
+                  }
+                },
+                {
+                  "position": {
+                    "x": 280,
+                    "y": 220
+                  },
+                  "size": {
+                    "width": 65,
+                    "height": 135
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ground-floor",
+          "name": "Térreo",
+          "level": 0,
+          "blueprint": {
+            "width": 500,
+            "height": 355
+          },
+          "rooms": [
+            {
+              "id": "biblioteca-t05",
+              "location": "CI T05",
+              "type": "library",
+              "description": "Biblioteca T05",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 170,
+                    "height": 135
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-t06",
+              "location": "CI T06",
+              "type": "classroom",
+              "description": "Sala de aula CI T06",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 170,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 110,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "laboratorio-07",
+              "location": "CI T07",
+              "type": "lab-class",
+              "description": "Laboratório 07",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 280,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 220,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "banheiro-feminino",
+              "location": "Banheiro Feminino",
+              "type": "bathroom",
+              "description": "Banheiro Feminino",
+              "gender": "female",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 390,
+                    "y": 135
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 42
+                  }
+                }
+              ]
+            },
+            {
+              "id": "banheiro-masculino",
+              "location": "Banheiro Masculino",
+              "type": "bathroom",
+              "description": "Banheiro Masculino",
+              "gender": "male",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 390,
+                    "y": 177
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 43
+                  }
+                }
+              ]
+            },
+            {
+              "id": "aquario",
+              "location": "Aquário",
+              "type": "shared-space",
+              "description": "Aquário",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 390,
+                    "y": 220
+                  },
+                  "size": {
+                    "width": 110,
+                    "height": 135
+                  }
+                }
+              ]
+            },
+            {
+              "id": "assessoria-administracao-t03",
+              "location": "CI T03",
+              "type": "institutional-office",
+              "description": "Assessoria de administração T03",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 105,
+                    "height": 115
+                  }
+                },
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 220
+                  },
+                  "size": {
+                    "width": 150,
+                    "height": 20
+                  }
+                }
+              ]
+            },
+            {
+              "id": "corredor",
+              "location": "Corredor",
+              "type": "corridor",
+              "description": "Corredor",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 170,
+                    "y": 115
+                  },
+                  "size": {
+                    "width": 340,
+                    "height": 20
+                  }
+                },
+                {
+                  "position": {
+                    "x": 150,
+                    "y": 220
+                  },
+                  "size": {
+                    "width": 240,
+                    "height": 20
+                  }
+                },
+                {
+                  "position": {
+                    "x": 210,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 180,
+                    "height": 115
+                  }
+                },
+                {
+                  "position": {
+                    "x": 345,
+                    "y": 135
+                  },
+                  "size": {
+                    "width": 45,
+                    "height": 85
+                  }
+                }
+              ]
+            },
+            {
+              "id": "auditorio-t02",
+              "location": "CI T02",
+              "type": "classroom",
+              "description": "Auditório T02",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 105,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 105,
+                    "height": 115
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "1st-floor",
+          "name": "1º Andar",
+          "level": 1,
+          "blueprint": {
+            "width": 500,
+            "height": 355
+          },
+          "rooms": [
+            {
+              "id": "ci-106",
+              "location": "CI 106",
+              "type": "lab-class",
+              "description": "Sala de aula CI 106",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 115,
+                    "height": 115
+                  }
+                },
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 115
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 20
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-107",
+              "location": "CI 107",
+              "type": "classroom",
+              "description": "Sala de aula CI 107",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 115,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-108",
+              "location": "CI 108",
+              "type": "shared-space",
+              "description": "Copa Interna",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 170,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-109",
+              "location": "CI 109",
+              "type": "institutional-office",
+              "description": "Coordenações de Graduação",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 225,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-110",
+              "location": "CI 110",
+              "type": "institutional-office",
+              "description": "Assessoria de Projetos Estratégicos e Assessoria de Tecnologia",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 280,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-111",
+              "location": "CI 111",
+              "type": "institutional-office",
+              "description": "Coordenação de Pós-Graduação e Assessoria de Gestão de Pessoas",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 335,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "assesoria",
+              "location": "Assesoria",
+              "type": "institutional-office",
+              "description": "Assessoria",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 390,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 110,
+                    "height": 70
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-112",
+              "location": "CI 112",
+              "type": "institutional-office",
+              "description": "Departamentos (DSC, DI, DCC) e Assessorias (Adm, Fin, Planej)",
+              "department": "DSC, DI, DCC",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 390,
+                    "y": 70
+                  },
+                  "size": {
+                    "width": 110,
+                    "height": 65
+                  }
+                }
+              ]
+            },
+            {
+              "id": "corredor",
+              "location": "Corredor",
+              "type": "corridor",
+              "description": "Corredor",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 55,
+                    "y": 115
+                  },
+                  "size": {
+                    "width": 290,
+                    "height": 20
+                  }
+                },
+                {
+                  "position": {
+                    "x": 55,
+                    "y": 220
+                  },
+                  "size": {
+                    "width": 445,
+                    "height": 20
+                  }
+                },
+                {
+                  "position": {
+                    "x": 345,
+                    "y": 115
+                  },
+                  "size": {
+                    "width": 45,
+                    "height": 105
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-105",
+              "location": "CI 105",
+              "type": "lab-class",
+              "description": "Sala de aula CI 105",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 110,
+                    "height": 115
+                  }
+                },
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 220
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 20
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-104",
+              "location": "CI 104",
+              "type": "classroom",
+              "description": "Sala de aula CI 104",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 110,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-103",
+              "location": "CI 103",
+              "type": "classroom",
+              "description": "Sala de aula CI 103",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 165,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 110,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-102",
+              "location": "CI 102",
+              "type": "classroom",
+              "description": "Sala de aula CI 102",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 275,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 115,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-101",
+              "location": "CI 101",
+              "type": "classroom",
+              "description": "Sala de aula CI 101",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 390,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 110,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "banheiro-feminino",
+              "location": "Banheiro Feminino",
+              "type": "bathroom",
+              "description": "Banheiro Feminino",
+              "gender": "female",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 390,
+                    "y": 135
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 42
+                  }
+                }
+              ]
+            },
+            {
+              "id": "banheiro-masculino",
+              "location": "Banheiro Masculino",
+              "type": "bathroom",
+              "description": "Banheiro Masculino",
+              "gender": "male",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 390,
+                    "y": 177
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 43
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "2nd-floor",
+          "name": "2º Andar",
+          "level": 2,
+          "blueprint": {
+            "width": 500,
+            "height": 355
+          },
+          "rooms": [
+            {
+              "id": "ci-219",
+              "location": "CI 219",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "ruy-alberto-pisani-altafim",
+                "mardson-freitas-de-amorim",
+                "henrique"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 135
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-220",
+              "location": "CI 220",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "gledson-elias-da-silveira",
+                "gustavo-henrique-matos-bezerra-motta",
+                "natasha-correia-queiroz-lino"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 55,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-221",
+              "location": "CI 221",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "jose-antonio-gomes-de-lima",
+                "vitor-meneghetti-ugulino-de-araujo",
+                "alan-kelon-oliveira-de-moraes"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 110,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-222",
+              "location": "CI 222",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "roberto-quirino-do-nascimento",
+                "moises-dantas-dos-santos",
+                "aparecido-jesuino-de-souza"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 165,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-223",
+              "location": "CI 223",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "lucidio-dos-anjos-formiga-cabral",
+                "bruno-jefferson-de-sousa-pessoa",
+                "gilberto-farias-de-sousa-filho"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 220,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-224",
+              "location": "CI 224",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "derzu-omaia",
+                "leonardo-vidal-batista",
+                "hugo-leonardo-davi-de-souza-cavalcante"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 275,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-225",
+              "location": "CI 225",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "carlos-eduardo-coelho-freire-batista",
+                "leandro-carlos-de-souza",
+                "valdecir-becker"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 330,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-226",
+              "location": "CI 226",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "danielle-rousy-dias-ricarte",
+                "fernando-menezes-matos",
+                "marcelo-yuri"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 385,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-227",
+              "location": "CI 227",
+              "type": "professor-office",
+              "description": "Sala de Professor. Também pertence ao MCC (Meninas na Ciência da Computação)",
+              "professors": [
+                "mcc-meninas-na-ciencia-da-computacao",
+                "josilene-aires-moreira",
+                "giorgia-de-oliveira-mattos"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 440,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 60,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "corredor",
+              "location": "Corredor",
+              "type": "corridor",
+              "description": "Corredor",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 55,
+                    "y": 115
+                  },
+                  "size": {
+                    "width": 450,
+                    "height": 20
+                  }
+                },
+                {
+                  "position": {
+                    "x": 55,
+                    "y": 220
+                  },
+                  "size": {
+                    "width": 445,
+                    "height": 20
+                  }
+                },
+                {
+                  "position": {
+                    "x": 345,
+                    "y": 135
+                  },
+                  "size": {
+                    "width": 45,
+                    "height": 85
+                  }
+                },
+                {
+                  "position": {
+                    "x": 255,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 20,
+                    "height": 100
+                  }
+                },
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 340
+                  },
+                  "size": {
+                    "width": 500,
+                    "height": 15
+                  }
+                }
+              ]
+            },
+            {
+              "id": "banheiro-feminino",
+              "location": "Banheiro Feminino",
+              "type": "bathroom",
+              "description": "Banheiro Feminino",
+              "gender": "female",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 390,
+                    "y": 135
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 42
+                  }
+                }
+              ]
+            },
+            {
+              "id": "banheiro-masculino",
+              "location": "Banheiro Masculino",
+              "type": "bathroom",
+              "description": "Banheiro Masculino",
+              "gender": "male",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 390,
+                    "y": 177
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 43
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-209",
+              "location": "CI 209",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "raimundo"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 220
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 70
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-210",
+              "location": "CI 210",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 290
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-208",
+              "location": "CI 208",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "gustavo-charles-peixoto-de-oliveira",
+                "tatiana-araujo-simoes"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 55,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-211",
+              "location": "CI 211",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "yuska-paola-costa-aguiar",
+                "lincoln-david-nery-e-silva"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 55,
+                    "y": 290
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-207",
+              "location": "CI 207",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "jairo-rocha-de-faria",
+                "sergio-de-carvalho-bezerra"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 110,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-212",
+              "location": "CI 212",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "rostand",
+                "raoni-kulesza"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 110,
+                    "y": 290
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-206",
+              "location": "CI 206",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "clauirton-de-albuquerque-siebra",
+                "francisco-de-assis-coutinho-souto"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 165,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-213",
+              "location": "CI 213",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "ed-porto-bezerra",
+                "liliane-dos-santos-machado"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 165,
+                    "y": 290
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-205",
+              "location": "CI 205",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "teobaldo-leite-bulhoes-junior"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 220,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 35,
+                    "height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-214",
+              "location": "CI 214",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "bruno-petrato-bruck"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 220,
+                    "y": 290
+                  },
+                  "size": {
+                    "width": 35,
+                    "height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-204",
+              "location": "CI 204",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "andrei-de-araujo-formiga"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 275,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-215",
+              "location": "CI 215",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "elizabet-maria-spohr-de-medeiros",
+                "alvaro-francisco-de-castro-medeiros"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 275,
+                    "y": 290
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-203",
+              "location": "CI 203",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "antonio-jose-boness-dos-santos",
+                "ana-paula-pintado-wyse"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 330,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-216",
+              "location": "CI 216",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "jose-miguel-aroztegui-massera"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 330,
+                    "y": 290
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-202",
+              "location": "CI 202",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "daniela-coelho-batista-guedes-pereira",
+                "thais-gaudencio-do-rego"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 385,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-217",
+              "location": "CI 217",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "iguatemi-eduardo-da-fonseca",
+                "anand-subramanian"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 385,
+                    "y": 290
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-201",
+              "location": "CI 201",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "camila-mara-vital-barros",
+                "luciano-sales-barros"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 440,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 60,
+                    "height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-218",
+              "location": "CI 218",
+              "type": "professor-office",
+              "description": "Sala de Professor",
+              "professors": [
+                "kely-diana-villacorta-villacorta",
+                "felipe-antonio-garcia-moreno"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 440,
+                    "y": 290
+                  },
+                  "size": {
+                    "width": 60,
+                    "height": 50
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "3rd-floor",
+          "name": "3º Andar",
+          "level": 3,
+          "blueprint": {
+            "width": 500,
+            "height": 355
+          },
+          "rooms": [
+            {
+              "id": "ci-312",
+              "location": "CI 312",
+              "type": "lab-research",
+              "description": "Laboratório de Pesquisa",
+              "labs": [
+                "lmi"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 135
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-313",
+              "location": "CI 313",
+              "type": "lab-research",
+              "description": "Laboratório de Pesquisa",
+              "labs": [
+                "compose",
+                "lia",
+                "datavis",
+                "laqss"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 55,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-314",
+              "location": "CI 314",
+              "type": "lab-research",
+              "description": "Laboratório de Pesquisa",
+              "labs": [
+                "zoox-smart-data"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 110,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-315",
+              "location": "CI 315",
+              "type": "lab-research",
+              "description": "Laboratório de Pesquisa",
+              "labs": [
+                "tril"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 165,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-316",
+              "location": "CI 316",
+              "type": "lab-research",
+              "description": "Laboratório de Pesquisa",
+              "labs": [
+                "laporte"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 220,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-317",
+              "location": "CI 317",
+              "type": "lab-research",
+              "description": "Laboratório de Pesquisa",
+              "labs": [
+                "lar"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 275,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-318",
+              "location": "CI 318",
+              "type": "lab-research",
+              "description": "Laboratório de Pesquisa",
+              "labs": [
+                "lumo"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 330,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-319",
+              "location": "CI 319",
+              "type": "lab-research",
+              "description": "Laboratório de Pesquisa",
+              "labs": [
+                "lim"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 385,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-320",
+              "location": "CI 320",
+              "type": "lab-research",
+              "description": "Laboratório de Pesquisa",
+              "labs": [
+                "lasid"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 440,
+                    "y": 0
+                  },
+                  "size": {
+                    "width": 60,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "corredor",
+              "location": "Corredor",
+              "type": "corridor",
+              "description": "Corredor",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 55,
+                    "y": 115
+                  },
+                  "size": {
+                    "width": 445,
+                    "height": 20
+                  }
+                },
+                {
+                  "position": {
+                    "x": 55,
+                    "y": 220
+                  },
+                  "size": {
+                    "width": 335,
+                    "height": 20
+                  }
+                },
+                {
+                  "position": {
+                    "x": 345,
+                    "y": 135
+                  },
+                  "size": {
+                    "width": 45,
+                    "height": 85
+                  }
+                }
+              ]
+            },
+            {
+              "id": "banheiro-feminino",
+              "location": "Banheiro Feminino",
+              "type": "bathroom",
+              "description": "Banheiro Feminino",
+              "gender": "female",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 390,
+                    "y": 135
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 42
+                  }
+                }
+              ]
+            },
+            {
+              "id": "banheiro-masculino",
+              "location": "Banheiro Masculino",
+              "type": "bathroom",
+              "description": "Banheiro Masculino",
+              "gender": "male",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 390,
+                    "y": 177
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 43
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-311",
+              "location": "CI 311",
+              "type": "classroom",
+              "description": "Sala de aula CI 311",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 220
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 135
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-310",
+              "location": "CI 310",
+              "type": "classroom",
+              "description": "Sala de aula CI 310",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 55,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-309",
+              "location": "CI 309",
+              "type": "classroom",
+              "description": "Sala de aula CI 309",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 110,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-308",
+              "location": "CI 308",
+              "type": "classroom",
+              "description": "Sala de aula CI 308",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 165,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-307",
+              "location": "CI 307",
+              "type": "classroom",
+              "description": "Sala de aula CI 307",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 220,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-306",
+              "location": "CI 306",
+              "type": "classroom",
+              "description": "Sala de aula CI 306",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 275,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 55,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-305",
+              "location": "CI 305",
+              "type": "lab-research",
+              "description": "Laboratório de Pesquisa",
+              "labs": [
+                "pet"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 330,
+                    "y": 240
+                  },
+                  "size": {
+                    "width": 60,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ci-304",
+              "location": "CI 304",
+              "type": "classroom",
+              "description": "Sala de aula CI 304",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 390,
+                    "y": 220
+                  },
+                  "size": {
+                    "width": 110,
+                    "height": 135
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laser",
+      "name": "LASER",
+      "code": "LASER",
+      "floors": [
+        {
+          "id": "laser-ground-floor",
+          "name": "Térreo",
+          "level": 0,
+          "blueprint": {
+            "width": 400,
+            "height": 400
+          },
+          "rooms": [
+            {
+              "id": "corredor",
+              "location": "Corredor",
+              "type": "corridor",
+              "description": "Corredor",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 120
+                  },
+                  "size": {
+                    "width": 140,
+                    "height": 180
+                  }
+                },
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 300
+                  },
+                  "size": {
+                    "width": 40,
+                    "height": 100
+                  }
+                },
+                {
+                  "position": {
+                    "x": 140,
+                    "y": 120
+                  },
+                  "size": {
+                    "width": 195,
+                    "height": 50
+                  }
+                }
+              ]
+            },
+            {
+              "id": "banheiro-feminino",
+              "location": "Banheiro Feminino",
+              "type": "bathroom",
+              "description": "Banheiro Feminino",
+              "gender": "female",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 40,
+                    "y": 300
+                  },
+                  "size": {
+                    "width": 50,
+                    "height": 100
+                  }
+                }
+              ]
+            },
+            {
+              "id": "banheiro-masculino",
+              "location": "Banheiro Masculino",
+              "type": "bathroom",
+              "description": "Banheiro Masculino",
+              "gender": "male",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 90,
+                    "y": 300
+                  },
+                  "size": {
+                    "width": 50,
+                    "height": 100
+                  }
+                }
+              ]
+            },
+            {
+              "id": "cebraspe",
+              "location": "Cebraspe",
+              "type": "lab-research",
+              "description": "Laboratório de Pesquisa",
+              "labs": [
+                "cebraspe"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 140,
+                    "y": 170
+                  },
+                  "size": {
+                    "width": 65,
+                    "height": 230
+                  }
+                }
+              ]
+            },
+            {
+              "id": "tns",
+              "location": "TNS",
+              "type": "lab-research",
+              "description": "TNS",
+              "labs": [
+                "tns-latam"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 205,
+                    "y": 170
+                  },
+                  "size": {
+                    "width": 65,
+                    "height": 230
+                  }
+                }
+              ]
+            },
+            {
+              "id": "syncro",
+              "location": "SYNCRO",
+              "type": "lab-research",
+              "description": "Laboratório de Pesquisa",
+              "labs": [
+                "synchro"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 270,
+                    "y": 170
+                  },
+                  "size": {
+                    "width": 65,
+                    "height": 230
+                  }
+                }
+              ]
+            },
+            {
+              "id": "vsoft",
+              "location": "Vsoft",
+              "type": "lab-research",
+              "description": "Vsoft",
+              "labs": [
+                "vsoft"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 335,
+                    "y": 120
+                  },
+                  "size": {
+                    "width": 65,
+                    "height": 280
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "laser-1st-floor",
+          "name": "1º Andar",
+          "level": 1,
+          "blueprint": {
+            "width": 400,
+            "height": 400
+          },
+          "rooms": [
+            {
+              "id": "corredor",
+              "location": "Corredor",
+              "type": "corridor",
+              "description": "Corredor",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 300
+                  },
+                  "size": {
+                    "width": 40,
+                    "height": 100
+                  }
+                },
+                {
+                  "position": {
+                    "x": 140,
+                    "y": 120
+                  },
+                  "size": {
+                    "width": 260,
+                    "height": 50
+                  }
+                },
+                {
+                  "position": {
+                    "x": 40,
+                    "y": 300
+                  },
+                  "size": {
+                    "width": 50,
+                    "height": 100
+                  }
+                }
+              ]
+            },
+            {
+              "id": "area-lazer",
+              "location": "Área de Lazer",
+              "type": "shared-space",
+              "description": "Área de Lazer",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 0,
+                    "y": 120
+                  },
+                  "size": {
+                    "width": 140,
+                    "height": 180
+                  }
+                }
+              ]
+            },
+            {
+              "id": "sala-copa",
+              "location": "Copa",
+              "type": "shared-space",
+              "description": "Copa",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 90,
+                    "y": 300
+                  },
+                  "size": {
+                    "width": 50,
+                    "height": 100
+                  }
+                }
+              ]
+            },
+            {
+              "id": "sala-espera",
+              "location": "Sala de Espera",
+              "type": "shared-space",
+              "description": "Sala de Espera",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 140,
+                    "y": 170
+                  },
+                  "size": {
+                    "width": 65,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "sala-reuniao",
+              "location": "Sala de Reunião",
+              "type": "shared-space",
+              "description": "Sala de Reunião",
+              "shapes": [
+                {
+                  "position": {
+                    "x": 140,
+                    "y": 285
+                  },
+                  "size": {
+                    "width": 65,
+                    "height": 115
+                  }
+                }
+              ]
+            },
+            {
+              "id": "sala-log",
+              "location": "LOG",
+              "type": "lab-research",
+              "description": "Log",
+              "labs": [
+                "log"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 205,
+                    "y": 170
+                  },
+                  "size": {
+                    "width": 65,
+                    "height": 230
+                  }
+                }
+              ]
+            },
+            {
+              "id": "sala-robotica",
+              "location": "Laboratório de Robótica",
+              "type": "lab-research",
+              "description": "Laboratório de Robótica",
+              "labs": [
+                "robotica"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 270,
+                    "y": 170
+                  },
+                  "size": {
+                    "width": 65,
+                    "height": 230
+                  }
+                }
+              ]
+            },
+            {
+              "id": "sala-embarcados",
+              "location": "Laboratório de Embarcados",
+              "type": "lab-research",
+              "description": "Laboratório de Embarcados",
+              "labs": [
+                "embarcados"
+              ],
+              "shapes": [
+                {
+                  "position": {
+                    "x": 335,
+                    "y": 170
+                  },
+                  "size": {
+                    "width": 65,
+                    "height": 230
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
