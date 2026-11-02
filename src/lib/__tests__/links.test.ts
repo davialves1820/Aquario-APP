@@ -20,6 +20,7 @@ describe("resolveLink", () => {
     });
     expect(resolveLink("/mapas?sala=1")).toEqual({ kind: "internal", href: "/mapas" });
     expect(resolveLink("/grades-curriculares")).toEqual({ kind: "internal", href: "/grade" });
+    expect(resolveLink("/calendario-academico")).toEqual({ kind: "internal", href: "/calendario" });
   });
 
   it("abre vagas no app, menos a criação de vaga", () => {

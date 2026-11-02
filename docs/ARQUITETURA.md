@@ -31,7 +31,8 @@ src/
 │   ├── projetos/[slug].tsx # M05 — detalhe do projeto
 │   ├── mapas/index.tsx     # M06 — plantas, busca e sala (?sala=CI 106 ou ?room=<id>)
 │   ├── guias/              # M07 — lista e [...partes] (mesmas URLs do site: guia/seção/subseção)
-│   └── vagas/              # M08 — lista e [id] (deep link aquario://vagas/<id>)
+│   ├── vagas/              # M08 — lista e [id] (deep link aquario://vagas/<id>)
+│   └── busca.tsx           # M09 — busca global (aberta pelo Início e pelo Explorar)
 │   ├── (auth)/             # M01 — acessível só sem sessão
 │   │   ├── index.tsx       # Redireciona para /login (destino do guard)
 │   │   ├── login.tsx
@@ -252,3 +253,19 @@ indisponíveis. Em `src/lib/notifications/reminders.ts`.
   (`https://www.aquarioufpb.com/vagas/<id>`), que funciona para quem não tem o app; no app,
   `resolveLink` leva `/vagas` e `/vagas/<id>` para as telas nativas (deep link
   `aquario://vagas/<id>`).
+
+## Busca global (M09)
+
+- **Duas fontes** (`src/lib/busca/busca.ts`, `useBusca`):
+  - **Aparelho**, a cada tecla a partir de 2 caracteres: páginas dos guias empacotados (M07) e salas
+    dos mapas (M06). Funcionam offline e respondem na hora.
+  - **API** `GET /search?q=&limit=5`, a partir de 3 caracteres (abaixo disso a API responde vazio),
+    com debounce de 300 ms, cancelamento da requisição anterior (`signal`) e `keepPreviousData` para
+    a lista não piscar enquanto o usuário digita.
+- **Categorias da API usadas:** páginas (via `resolveLink`: telas do app ou navegador), entidades,
+  projetos, vagas e disciplinas (abre `/grade/[codigo]`). **Ignoradas:** `guias` (vêm do banco, os
+  guias de exemplo que o site não mostra — o app busca os guias reais no aparelho), `cursos` (sem
+  tela) e `usuarios` (o app não tem perfis públicos).
+- **Offline/erro:** se não há rede ou a API falha, um aviso diz que só guias e salas aparecem.
+- **Buscas recentes:** até 8 termos no AsyncStorage (`aquario.buscas-recentes.v1`), gravados ao
+  abrir um resultado ou confirmar a busca; o logout apaga junto com o cache.

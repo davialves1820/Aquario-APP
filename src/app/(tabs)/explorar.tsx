@@ -3,6 +3,7 @@ import { router, type Href } from "expo-router";
 import type { ComponentProps } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
+import { SearchEntry } from "@/components/busca/search-entry";
 import { Screen } from "@/components/ui/screen";
 import { ThemedText } from "@/components/ui/themed-text";
 import { MinTouchTarget, Radius, Spacing } from "@/constants/theme";
@@ -55,6 +56,7 @@ export default function ExplorarScreen() {
   return (
     <Screen>
       <ThemedText type="title">Explorar</ThemedText>
+      <SearchEntry />
       {ITEMS.map(item => {
         const disabled = item.href === null;
         return (

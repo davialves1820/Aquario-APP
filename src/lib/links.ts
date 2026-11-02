@@ -46,6 +46,9 @@ export function resolveLink(url: string): ResolvedLink {
     if (parts[0] === "grades-curriculares") {
       return { kind: "internal", href: "/grade" };
     }
+    if (parts[0] === "calendario-academico" || parts[0] === "calendario") {
+      return { kind: "internal", href: "/calendario" };
+    }
     if (parts[0] === "vagas" && parts.length <= 2 && parts[1] !== "novo") {
       return {
         kind: "internal",

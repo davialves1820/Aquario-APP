@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 
+import { SearchEntry } from "@/components/busca/search-entry";
 import { NextClassCard } from "@/components/schedule/next-class-card";
 import { OfflineNotice } from "@/components/schedule/offline-notice";
 import { Screen } from "@/components/ui/screen";
@@ -19,6 +20,7 @@ export default function HomeScreen() {
   return (
     <Screen>
       <ThemedText type="title">{primeiroNome ? `Olá, ${primeiroNome}!` : "Olá!"}</ThemedText>
+      <SearchEntry />
       <OfflineNotice isOffline={isOffline} lastUpdated={lastUpdated} />
       {data ? (
         <NextClassCard aula={proxima} sala={proxima ? salas[proxima.disciplina.id] : null} />

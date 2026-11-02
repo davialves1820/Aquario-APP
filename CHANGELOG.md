@@ -8,6 +8,13 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **M09 — Busca global** (#10): busca única aberta pelo Início e pelo Explorar. Guias e salas são
+  buscados no aparelho a cada tecla (e funcionam offline); entidades, projetos, vagas, disciplinas
+  e páginas vêm de `GET /search` com debounce, cancelamento e sem piscar a lista. Resultados
+  agrupados por tipo levam à tela de cada módulo (páginas do site que o app não tem abrem no
+  navegador). Buscas recentes no aparelho, apagadas no logout. Os guias de exemplo da API,
+  cursos e usuários não entram, por não terem tela no app.
+
 - **M08 — Vagas** (#9): vagas abertas publicadas pelas entidades (`GET /vagas`) em lista
   virtualizada, ordenada pelo prazo mais próximo, com filtros acessíveis por tipo e por categoria
   da entidade (mesmo mapeamento do site). Detalhe (`GET /vagas/[id]`) com prazo, salário, áreas,
