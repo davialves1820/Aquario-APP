@@ -25,9 +25,9 @@ const ITEMS: Item[] = [
   },
   {
     title: "Entidades e projetos",
-    description: "Laboratórios, grupos e projetos do CI.",
+    description: "Laboratórios, grupos, ligas, empresas juniores e seus projetos.",
     icon: "groups",
-    href: null,
+    href: "/entidades",
   },
   { title: "Mapas do CI", description: "Prédios e salas do centro.", icon: "map", href: null },
   { title: "Guias", description: "Guias dos cursos.", icon: "menu-book", href: null },

@@ -9,6 +9,8 @@ export const queryKeys = {
   lembretes: ["lembretes"] as const,
   entidades: ["entidades"] as const,
   entidade: (slug: string) => ["entidades", slug] as const,
+  entidadeProjetos: (entidadeId: string) => ["entidades", entidadeId, "projetos"] as const,
+  projeto: (slug: string) => ["projetos", slug] as const,
   guias: ["guias"] as const,
   vagas: ["vagas"] as const,
   search: (query: string) => ["search", query] as const,
