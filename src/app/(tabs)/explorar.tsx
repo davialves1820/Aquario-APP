@@ -1,11 +1,85 @@
-import { ModulePlaceholder } from "@/components/module-placeholder";
+import MaterialIcons from "@expo/vector-icons/MaterialIcons";
+import { router, type Href } from "expo-router";
+import type { ComponentProps } from "react";
+import { Pressable, StyleSheet, View } from "react-native";
+
+import { Screen } from "@/components/ui/screen";
+import { ThemedText } from "@/components/ui/themed-text";
+import { MinTouchTarget, Radius, Spacing } from "@/constants/theme";
+import { useTheme } from "@/hooks/use-theme";
+
+type Item = {
+  title: string;
+  description: string;
+  icon: ComponentProps<typeof MaterialIcons>["name"];
+  /** `null` enquanto o módulo não foi implementado. */
+  href: Href | null;
+};
+
+const ITEMS: Item[] = [
+  {
+    title: "Grade curricular",
+    description: "Disciplinas por período, pré-requisitos e o que já está liberado.",
+    icon: "account-tree",
+    href: "/grade",
+  },
+  {
+    title: "Entidades e projetos",
+    description: "Laboratórios, grupos e projetos do CI.",
+    icon: "groups",
+    href: null,
+  },
+  { title: "Mapas do CI", description: "Prédios e salas do centro.", icon: "map", href: null },
+  { title: "Guias", description: "Guias dos cursos.", icon: "menu-book", href: null },
+  { title: "Vagas", description: "Estágios, pesquisa e monitoria.", icon: "work", href: null },
+];
 
 export default function ExplorarScreen() {
+  const theme = useTheme();
+
   return (
-    <ModulePlaceholder
-      code="M04–M09"
-      title="Explorar"
-      description="Grade curricular, entidades e projetos, mapas do CI, guias, vagas e busca."
-    />
+    <Screen>
+      <ThemedText type="title">Explorar</ThemedText>
+      {ITEMS.map(item => {
+        const disabled = item.href === null;
+        return (
+          <Pressable
+            key={item.title}
+            accessibilityRole="button"
+            accessibilityLabel={disabled ? `${item.title}, em breve` : item.title}
+            accessibilityState={{ disabled }}
+            disabled={disabled}
+            onPress={() => item.href && router.push(item.href)}
+            style={({ pressed }) => [
+              styles.card,
+              { borderColor: theme.border, backgroundColor: theme.backgroundElement },
+              (pressed || disabled) && styles.dimmed,
+            ]}
+          >
+            <MaterialIcons name={item.icon} size={28} color={theme.primary} />
+            <View style={styles.text}>
+              <ThemedText type="smallBold">{item.title}</ThemedText>
+              <ThemedText type="small" themeColor="textSecondary">
+                {disabled ? "Em breve" : item.description}
+              </ThemedText>
+            </View>
+          </Pressable>
+        );
+      })}
+    </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  card: {
+    minHeight: MinTouchTarget,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.three,
+    padding: Spacing.three,
+    borderWidth: 1,
+    borderRadius: Radius.md,
+  },
+  text: { flex: 1, gap: Spacing.half },
+  dimmed: { opacity: 0.6 },
+});

@@ -16,12 +16,13 @@ export const ENDPOINTS = {
   USUARIO: (id: string) => `/usuarios/${id}`,
   CALENDARIO_ACADEMICO: "/calendario-academico",
   CALENDARIO_ACADEMICO_SEMESTRE: (id: string) => `/calendario-academico/${id}`,
-  CURRICULOS: "/curriculos",
+  GRADE_CURRICULAR: (cursoId: string) => `/curriculos/grade?cursoId=${encodeURIComponent(cursoId)}`,
   ENTIDADES: "/entidades",
   GUIAS: "/guias",
   VAGAS: "/vagas",
   SEARCH: "/search",
   USUARIO_DISCIPLINAS_ME: "/usuarios/me/disciplinas",
+  USUARIO_DISCIPLINAS_MARCAR: "/usuarios/me/disciplinas/marcar",
   /** `semestreId` pode ser um UUID ou `"ativo"`. */
   USUARIO_SEMESTRE_DISCIPLINAS: (semestreId: string) =>
     `/usuarios/me/semestres/${semestreId}/disciplinas`,

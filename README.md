@@ -47,7 +47,7 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
 | M01    | Login com conta Aquário, onboarding, sessão, exclusão de conta | 🟢 pronto¹ |
 | M02    | Minhas Disciplinas (horário, próxima aula e sala, offline)     | 🟢 pronto  |
 | M03    | Calendário acadêmico com lembretes (offline, filtro, avisos)   | 🟢 pronto  |
-| M04    | Grade curricular e pré-requisitos                              | ⚪ a fazer |
+| M04    | Grade curricular e pré-requisitos                              | 🟢 pronto  |
 | M05    | Entidades e projetos                                           | ⚪ a fazer |
 | M06    | Mapas do CI                                                    | ⚪ a fazer |
 | M07    | Guias dos cursos                                               | ⚪ a fazer |
@@ -64,6 +64,11 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
 3. **M03 — Calendário acadêmico:** eventos do semestre agrupados por mês, destaque das próximas
    datas, filtro por categoria, lembretes locais (no dia, 1 ou 3 dias antes, às 8h) que disparam
    com o app fechado e podem ser cancelados, e abertura offline pelo mesmo cache do M02.
+4. **M04 — Grade curricular:** grade ativa do curso por período, com busca e filtro por estado
+   (concluída, cursando, disponível, bloqueada), progresso nas obrigatórias, detalhe com
+   pré-requisitos e o que a disciplina desbloqueia, e marcação de concluída/cursando sincronizada
+   com o site (atualização otimista). O status combina as marcações manuais e o SIGAA com a mesma
+   precedência do site; a grade abre offline.
 
 ¹ A exclusão de conta automática depende do endpoint `DELETE /usuarios/me` no backend
 ([proposta](docs/api/excluir-conta.md)); até lá o app oferece a solicitação por e-mail.

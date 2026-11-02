@@ -8,6 +8,14 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **M04 — Grade curricular** (#5): grade ativa do curso do usuário (`GET /curriculos/grade`) por
+  período, com busca por nome/código, filtro por estado (concluída, cursando, disponível,
+  bloqueada, sempre escrito além da cor), progresso nas obrigatórias e detalhe com carga, ementa,
+  equivalências, pré-requisitos e as disciplinas que ela desbloqueia. Marcação de concluída/cursando
+  em `POST /usuarios/me/disciplinas/marcar`, com curso e currículo esperados e atualização otimista.
+  O status segue a precedência do site (SIGAA conhecido vence a marcação manual); do snapshot do
+  SIGAA só código e status vão para o cache. A grade, pública, entra no cache em disco e abre
+  offline. Itens da aba Explorar viram atalhos, com os módulos futuros como "em breve".
 - **M03 — Calendário acadêmico** (#4): eventos do semestre em curso agrupados por mês, destaque
   das próximas datas, filtro por categoria e lembretes locais (`expo-notifications`, agendamento
   do sistema) às 8h, no dia ou 1/3 dias antes, com cancelamento. O calendário é público e entra no

@@ -24,6 +24,9 @@ src/
 │   ├── _layout.tsx         # Providers globais e proteção de rotas (onboarding/sessão)
 │   ├── onboarding.tsx      # M01 — só no primeiro acesso
 │   ├── excluir-conta.tsx   # M01 — modal, só com sessão
+│   ├── grade/              # M04 — aberto pela aba Explorar
+│   │   ├── index.tsx       # Grade por período, busca, filtro e progresso
+│   │   └── [codigo].tsx    # Detalhe, pré-requisitos e marcação
 │   ├── (auth)/             # M01 — acessível só sem sessão
 │   │   ├── index.tsx       # Redireciona para /login (destino do guard)
 │   │   ├── login.tsx
@@ -122,6 +125,9 @@ O cache de queries é persistido no AsyncStorage (`src/lib/query/persister.ts`, 
 começa com `usuarios` são gravadas no disco (dados pessoais; o AsyncStorage não é criptografado), e o
 cache em disco é apagado no logout. A oferta de salas do SACI (chave `saci`, pública) também é
 persistida, para a sala aparecer offline, e o calendário acadêmico (chave `calendario-academico`, público) também, para abrir sem internet; `useSalas` a cruza com as disciplinas (`src/lib/schedule/salas.ts`). `useMinhasDisciplinas` expõe `isOffline` e `lastUpdated` para a UI.
+A grade curricular (chave `curriculos`, pública) também é persistida. Do snapshot do SIGAA
+(`usuarios/me/academico`) o service guarda só o código do currículo e o par código/status de cada
+componente: notas e identidade não chegam ao cache.
 
 ## Acessibilidade
 
@@ -138,3 +144,23 @@ o sistema as dispara com o app fechado, sem servidor de push. O identificador é
 lembretes ativos vem do próprio agendador (`getAllScheduledNotificationsAsync`), sem estado
 duplicado. O horário é 8h local, no dia ou 1/3 dias antes do início; horários passados ficam
 indisponíveis. Em `src/lib/notifications/reminders.ts`.
+
+## Grade curricular (M04)
+
+- **Dados:** `GET /curriculos/grade?cursoId=` (pública) traz a grade ativa do curso do usuário com
+  `preRequisitos` e `equivalencias` como códigos do mesmo currículo. As dependências ("desbloqueia")
+  são calculadas a partir da própria grade; `GET /disciplinas/[codigo]/relacoes` não é usado porque
+  junta todos os currículos.
+- **Status** (`src/lib/curriculo/status.ts`), com a mesma precedência da página web de grades
+  (`curriculumStatus`/`combineAcademicDisplay`): status do SIGAA conhecido (inclusive pendente)
+  vence; `unknown` preserva a marcação manual; concluída manual (`GET /usuarios/me/disciplinas`)
+  vence cursando manual (disciplinas do semestre ativo, mesma query do M02). Códigos são comparados
+  normalizados. Falha ao buscar marcações ou SIGAA não bloqueia a grade.
+- **Estados exibidos:** concluída, cursando, disponível (pendente com todos os pré-requisitos
+  concluídos) e bloqueada. Pré-requisito cursando ou fora da grade não conta como atendido. Os
+  pré-requisitos são uma lista simples (todos obrigatórios), como na API da grade.
+- **Marcação:** `POST /usuarios/me/disciplinas/marcar` com `expectedCursoId` e
+  `expectedCurriculoId`, para o backend recusar se o curso mudou. A atualização é otimista: as
+  mutações pendentes (`useMutationState`, chave `marcar-disciplina`) são aplicadas sobre as
+  marcações manuais antes do cálculo, então nada falso entra no cache do M02 e a precedência do
+  SIGAA continua valendo. O `onSuccess` aguarda o refetch, evitando que o status pisque.
