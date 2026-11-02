@@ -44,6 +44,11 @@ function RootNavigator() {
           name="excluir-conta"
           options={{ presentation: "modal", headerShown: true, title: "Excluir conta" }}
         />
+        <Stack.Screen
+          name="grade/index"
+          options={{ headerShown: true, title: "Grade curricular" }}
+        />
+        <Stack.Screen name="grade/[codigo]" options={{ headerShown: true, title: "Disciplina" }} />
       </Stack.Protected>
       <Stack.Protected guard={!showOnboarding && !isAuthenticated}>
         <Stack.Screen name="(auth)" />

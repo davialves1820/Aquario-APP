@@ -4,7 +4,7 @@ import type { PersistQueryClientProviderProps } from "@tanstack/react-query-pers
 
 import { PERSIST_MAX_AGE } from "@/lib/query/query-client";
 
-const PERSISTED_ROOTS = new Set(["usuarios", "saci", "calendario-academico"]);
+const PERSISTED_ROOTS = new Set(["usuarios", "saci", "calendario-academico", "curriculos"]);
 
 export const persister = createAsyncStoragePersister({
   storage: AsyncStorage,
@@ -15,7 +15,8 @@ export const persister = createAsyncStoragePersister({
 /**
  * Vão para o disco os dados do próprio usuário (`usuarios/me/...`), a oferta de salas do SACI
  * (`saci`, pública, necessária para exibir a sala offline) e o calendário acadêmico
- * (`calendario-academico`, público, para abrir sem internet). O AsyncStorage não é criptografado e o
+ * (`calendario-academico`, público, para abrir sem internet) e a grade curricular (`curriculos`,
+ * pública). O AsyncStorage não é criptografado e o
  * resto (centros, busca) é barato de buscar de novo.
  */
 export const persistOptions: PersistQueryClientProviderProps["persistOptions"] = {
