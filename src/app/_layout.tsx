@@ -49,6 +49,9 @@ function RootNavigator() {
           options={{ headerShown: true, title: "Grade curricular" }}
         />
         <Stack.Screen name="grade/[codigo]" options={{ headerShown: true, title: "Disciplina" }} />
+        <Stack.Screen name="entidades/index" options={{ headerShown: true, title: "Entidades" }} />
+        <Stack.Screen name="entidades/[slug]" options={{ headerShown: true, title: "Entidade" }} />
+        <Stack.Screen name="projetos/[slug]" options={{ headerShown: true, title: "Projeto" }} />
       </Stack.Protected>
       <Stack.Protected guard={!showOnboarding && !isAuthenticated}>
         <Stack.Screen name="(auth)" />

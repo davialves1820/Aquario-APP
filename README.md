@@ -48,7 +48,7 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
 | M02    | Minhas Disciplinas (horário, próxima aula e sala, offline)     | 🟢 pronto  |
 | M03    | Calendário acadêmico com lembretes (offline, filtro, avisos)   | 🟢 pronto  |
 | M04    | Grade curricular e pré-requisitos                              | 🟢 pronto  |
-| M05    | Entidades e projetos                                           | ⚪ a fazer |
+| M05    | Entidades e projetos                                           | 🟢 pronto  |
 | M06    | Mapas do CI                                                    | ⚪ a fazer |
 | M07    | Guias dos cursos                                               | ⚪ a fazer |
 | M08    | Vagas                                                          | ⚪ a fazer |
@@ -69,6 +69,10 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
    pré-requisitos e o que a disciplina desbloqueia, e marcação de concluída/cursando sincronizada
    com o site (atualização otimista). O status combina as marcações manuais e o SIGAA com a mesma
    precedência do site; a grade abre offline.
+5. **M05 — Entidades e projetos:** diretório das entidades do CI em lista virtualizada, com busca
+   e filtro por tipo; perfil com descrição, links, projetos e membros atuais/antigos; detalhe do
+   projeto com capa, autores, links e texto. Imagens com cache em disco (`expo-image`) e deep link
+   `aquario://entidades/<slug>`.
 
 ¹ A exclusão de conta automática depende do endpoint `DELETE /usuarios/me` no backend
 ([proposta](docs/api/excluir-conta.md)); até lá o app oferece a solicitação por e-mail.

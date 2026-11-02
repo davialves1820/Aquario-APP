@@ -8,6 +8,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **M05 — Entidades e projetos** (#6): diretório das entidades do CI (`GET /entidades`) em lista
+  virtualizada, com busca sem acento e filtro por tipo; perfil (`GET /entidades/slug/[slug]`) com
+  descrição, local, links (só `http(s)`/`mailto`), projetos publicados e membros atuais e antigos;
+  detalhe do projeto (`GET /projetos/[slug]`) com capa, período, tags, autores (entidades abrem o
+  perfil), links e o texto em Markdown simples. Imagens com cache em disco via `expo-image`, com
+  iniciais como alternativa, e caminhos relativos da API resolvidos para URL absoluta. Deep links
+  `aquario://entidades/<slug>` e `aquario://projetos/<slug>`. Novos componentes `FilterChips` e
+  `MarkdownText`.
+
 - **M04 — Grade curricular** (#5): grade ativa do curso do usuário (`GET /curriculos/grade`) por
   período, com busca por nome/código, filtro por estado (concluída, cursando, disponível,
   bloqueada, sempre escrito além da cor), progresso nas obrigatórias e detalhe com carga, ementa,

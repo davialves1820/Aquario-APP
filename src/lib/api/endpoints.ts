@@ -18,6 +18,10 @@ export const ENDPOINTS = {
   CALENDARIO_ACADEMICO_SEMESTRE: (id: string) => `/calendario-academico/${id}`,
   GRADE_CURRICULAR: (cursoId: string) => `/curriculos/grade?cursoId=${encodeURIComponent(cursoId)}`,
   ENTIDADES: "/entidades",
+  ENTIDADE_BY_SLUG: (slug: string) => `/entidades/slug/${encodeURIComponent(slug)}`,
+  PROJETOS: (params: { entidadeId: string; limit: number }) =>
+    `/projetos?entidadeId=${encodeURIComponent(params.entidadeId)}&limit=${params.limit}`,
+  PROJETO: (slug: string) => `/projetos/${encodeURIComponent(slug)}`,
   GUIAS: "/guias",
   VAGAS: "/vagas",
   SEARCH: "/search",

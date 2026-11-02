@@ -27,6 +27,8 @@ src/
 │   ├── grade/              # M04 — aberto pela aba Explorar
 │   │   ├── index.tsx       # Grade por período, busca, filtro e progresso
 │   │   └── [codigo].tsx    # Detalhe, pré-requisitos e marcação
+│   ├── entidades/          # M05 — lista e perfil (deep link aquario://entidades/<slug>)
+│   └── projetos/[slug].tsx # M05 — detalhe do projeto
 │   ├── (auth)/             # M01 — acessível só sem sessão
 │   │   ├── index.tsx       # Redireciona para /login (destino do guard)
 │   │   ├── login.tsx
@@ -164,3 +166,24 @@ indisponíveis. Em `src/lib/notifications/reminders.ts`.
   mutações pendentes (`useMutationState`, chave `marcar-disciplina`) são aplicadas sobre as
   marcações manuais antes do cálculo, então nada falso entra no cache do M02 e a precedência do
   SIGAA continua valendo. O `onSuccess` aguarda o refetch, evitando que o status pisque.
+
+## Entidades e projetos (M05)
+
+- **Dados (públicos, sem token):** `GET /entidades` (lista), `GET /entidades/slug/[slug]` (perfil com
+  membros; o backend já remove e-mail e hash de senha), `GET /projetos?entidadeId=&limit=100`
+  (projetos publicados da entidade; 100 é o máximo da API) e `GET /projetos/[slug]`.
+- **Imagens:** logos chegam com caminho relativo (`/api/content-images/...`) e são resolvidos contra
+  a origem de `env.apiUrl` (`src/lib/media.ts`). `expo-image` com `cachePolicy="memory-disk"`; o
+  `Avatar` mostra as iniciais quando não há imagem ou ela falha.
+- **Lista:** `FlatList` (virtualizada) com busca sem acento por nome/subtítulo/slug e filtro pelos
+  tipos presentes. Busca e filtros são feitos no aparelho: a API devolve as entidades de uma vez.
+- **Membros:** atuais (sem `endedAt` ou com fim no futuro) e ex-membros; quem tem vários vínculos
+  aparece uma vez.
+- **Links externos:** só `http(s)` e `mailto:` válidos são abertos (`safeUrl`), já que
+  `Linking.openURL` aceita qualquer esquema vindo da API.
+- **Texto do projeto:** `textContent` é Markdown simples; `parseMarkdown` (`src/lib/text`) trata
+  títulos, listas, parágrafos e negrito, e transforma links/imagens em texto.
+- **Deep link:** `aquario://entidades/<slug>` e `aquario://projetos/<slug>` abrem pelas rotas do Expo
+  Router. As rotas ficam na área autenticada, como o resto do app; sem sessão, o guard leva ao login.
+- **Cache:** entidades e projetos não vão para o disco (os perfis trazem dados de outras pessoas e a
+  issue não pede uso offline).
