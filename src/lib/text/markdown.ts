@@ -12,8 +12,24 @@ export type Block =
 const INLINE = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g;
 const LINK = /^\[([^\]]+)\]\(([^)\s]+)\)$/;
 const IMAGE = /!\[([^\]]*)\]\(([^)\s]+)\)/g;
+/** URL solta no texto; pontuação no fim (`.`, `,`, `;`...) fica fora do link. */
+const BARE_URL = /(https?:\/\/[^\s<>()]*[^\s<>().,;:!?'"])/g;
 
-/** Negrito `**x**` e links `[texto](url)` dentro de uma linha. Marcadores sem par ficam como texto. */
+function textSpans(text: string, bold: boolean): Span[] {
+  return text
+    .split(BARE_URL)
+    .filter(Boolean)
+    .map(part =>
+      /^https?:\/\//.test(part)
+        ? { type: "link", text: part, url: part, bold }
+        : { type: "text", text: part, bold }
+    );
+}
+
+/**
+ * Negrito `**x**`, links `[texto](url)` e URLs soltas dentro de uma linha.
+ * Marcadores sem par ficam como texto.
+ */
 export function parseSpans(line: string, bold = false): Span[] {
   const spans: Span[] = [];
   for (const part of line.split(INLINE)) {
@@ -26,7 +42,7 @@ export function parseSpans(line: string, bold = false): Span[] {
     } else if (/^\*\*[^*]+\*\*$/.test(part)) {
       spans.push(...parseSpans(part.slice(2, -2), true));
     } else {
-      spans.push({ type: "text", text: part, bold });
+      spans.push(...textSpans(part, bold));
     }
   }
   return spans;

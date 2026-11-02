@@ -26,6 +26,15 @@ describe("parseSpans", () => {
   it("mantém marcadores sem par como texto", () => {
     expect(parseSpans("2 ** 3 [sem link]")).toEqual([text("2 ** 3 [sem link]")]);
   });
+
+  it("torna clicáveis as URLs soltas, sem a pontuação final", () => {
+    const url = "https://sa.ci.ufpb.br/salas/ci";
+    expect(parseSpans(`Acesse: ${url}.`)).toEqual([
+      text("Acesse: "),
+      { type: "link", text: url, url, bold: false },
+      text("."),
+    ]);
+  });
 });
 
 describe("parseMarkdown", () => {
