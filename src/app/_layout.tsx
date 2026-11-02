@@ -53,6 +53,8 @@ function RootNavigator() {
         <Stack.Screen name="entidades/[slug]" options={{ headerShown: true, title: "Entidade" }} />
         <Stack.Screen name="projetos/[slug]" options={{ headerShown: true, title: "Projeto" }} />
         <Stack.Screen name="mapas/index" options={{ headerShown: true, title: "Mapas do CI" }} />
+        <Stack.Screen name="guias/index" options={{ headerShown: true, title: "Guias" }} />
+        <Stack.Screen name="guias/[...partes]" options={{ headerShown: true, title: "Guia" }} />
       </Stack.Protected>
       <Stack.Protected guard={!showOnboarding && !isAuthenticated}>
         <Stack.Screen name="(auth)" />

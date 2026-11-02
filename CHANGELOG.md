@@ -8,6 +8,18 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **M07 — Guias** (#8): os mesmos guias que o site mostra (Bem-vindo, Grupos, Informações e um por
+  curso), lidos do repositório aquario-guias por `npm run sync:guias` com as regras do provider do
+  site (o `GET /guias` da API não é o que a página usa). Guia do curso do aluno em destaque, índice
+  por seção e subseção, leitura com próxima/anterior e deep link `aquario://guias/...`. Texto
+  empacotado (abre offline); imagens pela rota `/api/content-images` com cache em disco e tela cheia
+  no toque. Links do site abrem as telas do app; externos, o navegador (`expo-web-browser`).
+
+### Alterado
+
+- **Markdown** (guias e projetos): títulos com nível, listas numeradas, links clicáveis e imagens;
+  antes links e imagens viravam texto.
+
 - **M06 — Mapas do CI** (#7): plantas do CI (subsolo ao 3º andar) e do LASER com seletor de prédio
   e andar, zoom por pinça, arrasto e toque duplo para voltar (Gesture Handler 3, API de hooks, e
   Reanimated). Busca por sala, laboratório ou professor que troca de andar, destaca e centraliza o

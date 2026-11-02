@@ -21,7 +21,8 @@
     "test:coverage": "jest --coverage",
     "doctor": "npx expo-doctor",
     "prepare": "husky",
-    "sync:mapas": "node --experimental-strip-types scripts/sync-mapas.mjs"
+    "sync:mapas": "node --experimental-strip-types scripts/sync-mapas.mjs",
+    "sync:guias": "node scripts/sync-guias.mjs"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",

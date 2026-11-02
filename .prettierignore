@@ -9,3 +9,4 @@ package-lock.json
 
 # Gerado por npm run sync:mapas
 src/content/mapas.json
+src/content/guias.json

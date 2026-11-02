@@ -35,7 +35,12 @@ const ITEMS: Item[] = [
     icon: "map",
     href: "/mapas",
   },
-  { title: "Guias", description: "Guias dos cursos.", icon: "menu-book", href: null },
+  {
+    title: "Guias",
+    description: "O curso, grupos, bolsas, salas e transporte. Funciona sem internet.",
+    icon: "menu-book",
+    href: "/guias",
+  },
   { title: "Vagas", description: "Estágios, pesquisa e monitoria.", icon: "work", href: null },
 ];
 

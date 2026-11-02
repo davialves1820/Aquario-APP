@@ -50,7 +50,7 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
 | M04    | Grade curricular e pré-requisitos                              | 🟢 pronto  |
 | M05    | Entidades e projetos                                           | 🟢 pronto  |
 | M06    | Mapas do CI                                                    | 🟢 pronto  |
-| M07    | Guias dos cursos                                               | ⚪ a fazer |
+| M07    | Guias dos cursos                                               | 🟢 pronto  |
 | M08    | Vagas                                                          | ⚪ a fazer |
 | M09    | Busca global                                                   | ⚪ a fazer |
 | M10    | Notificações push                                              | ⚪ a fazer |
@@ -77,6 +77,10 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
    arrasto, busca de sala, laboratório ou professor que destaca e centraliza o local, detalhes da
    sala (professores, laboratórios) e "Ver no mapa" a partir das aulas do M02. Os dados vêm do
    aquario-mapas, empacotados no app (`npm run sync:mapas`), então funcionam sem internet.
+7. **M07 — Guias:** os mesmos guias do site (Bem-vindo, Grupos, Informações e um por curso), com
+   o guia do curso do aluno em destaque, índice por seção, leitura com Markdown nativo (títulos,
+   listas, links e imagens), próxima/anterior e links do site abrindo as telas do app. Texto
+   empacotado do aquario-guias (`npm run sync:guias`), imagens com cache em disco.
 
 ¹ A exclusão de conta automática depende do endpoint `DELETE /usuarios/me` no backend
 ([proposta](docs/api/excluir-conta.md)); até lá o app oferece a solicitação por e-mail.
