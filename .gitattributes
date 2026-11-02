@@ -1,0 +1,11 @@
+# Keep LF in every checkout (Prettier uses endOfLine: lf; Windows autocrlf would break format:check).
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.ttf binary
+*.otf binary
