@@ -116,6 +116,21 @@ HTTPS.
 | `npm run test:coverage` | Testes com relatório e mínimo de 70% de cobertura |
 | `npm run doctor`        | `expo-doctor`: valida dependências e configuração |
 | `npm run sync:mapas`    | Regera `src/content/mapas.json` do aquario-mapas  |
+| `npm run sync:guias`    | Regera `src/content/guias.json` do aquario-guias  |
+
+### Atualizar os guias (M07)
+
+Mesma ideia dos mapas: o site em produção lê os guias do submódulo
+[`aquario-ufpb/aquario-guias`](https://github.com/aquario-ufpb/aquario-guias) (o `GET /guias` da API
+tem só guias de exemplo e não é usado pela página). Quando o conteúdo mudar:
+
+```bash
+npm run sync:guias -- --source ../aquario-guias  # ou sem --source para clonar, ou --ref <commit>
+```
+
+O script avisa se algum `.md` aponta para uma imagem que não existe. Os testes em
+`src/lib/guias/__tests__` conferem que os guias batem com o índice do site e que todo link interno
+leva a uma página existente.
 
 ### Atualizar os mapas (M06)
 

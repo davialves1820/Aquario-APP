@@ -29,7 +29,8 @@ src/
 │   │   └── [codigo].tsx    # Detalhe, pré-requisitos e marcação
 │   ├── entidades/          # M05 — lista e perfil (deep link aquario://entidades/<slug>)
 │   ├── projetos/[slug].tsx # M05 — detalhe do projeto
-│   └── mapas/index.tsx     # M06 — plantas, busca e sala (?sala=CI 106 ou ?room=<id>)
+│   ├── mapas/index.tsx     # M06 — plantas, busca e sala (?sala=CI 106 ou ?room=<id>)
+│   └── guias/              # M07 — lista e [...partes] (mesmas URLs do site: guia/seção/subseção)
 │   ├── (auth)/             # M01 — acessível só sem sessão
 │   │   ├── index.tsx       # Redireciona para /login (destino do guard)
 │   │   ├── login.tsx
@@ -211,3 +212,26 @@ indisponíveis. Em `src/lib/notifications/reminders.ts`.
 - **Integração com o M02:** "Ver no mapa" no card de próxima aula e nas aulas da grade semanal abre
   `/mapas?sala=<sala do SACI>`. `findRoomByName` casa `CI 106` exato e completa o bloco omitido
   (`T 07` → `CI T07`); salas fora do mapa (ex.: `LIEPE 04`) abrem com a busca preenchida e um aviso.
+
+## Guias (M07)
+
+- **Fonte:** a página `/guias` do site em produção lê o submódulo `aquario-ufpb/aquario-guias`
+  (provider local); `GET /guias` da API devolve só 3 guias de exemplo que o site não mostra. Para o
+  app exibir o mesmo conteúdo, `scripts/sync-guias.mjs` lê o repositório com as regras do
+  `local-file-guias-provider.ts` (pasta raiz = guia; `.md` ou pasta = seção; `.md` na pasta =
+  subseção; prefixo `N - ` ordena e sai do título; mesmos slugs) e grava `src/content/guias.json`
+  (≈ 52 KB). O texto abre sem internet.
+- **Imagens e anexos:** caminhos relativos (`./assets/x.png`) são resolvidos pelo arquivo real e
+  trocados por `/api/content-images/<pastas em slug>/<arquivo>`, a rota do site que serve o conteúdo
+  dos submódulos. No app, `expo-image` guarda as imagens em disco depois da primeira abertura.
+- **Markdown:** `src/lib/text/markdown.ts` (também usado nos projetos do M05) cobre o que os guias
+  usam: títulos com nível, listas com marcador e numeradas, negrito, links e imagens. Não há
+  tabelas, código nem HTML no conteúdo, então não foi preciso uma biblioteca de Markdown.
+  `MarkdownText` usa `ThemedText` (tema claro/escuro e fonte dinâmica); imagens ajustam a proporção
+  ao carregar e abrem em tela cheia no toque.
+- **Links** (`resolveLink`/`openLink`): páginas do site que o app tem (`/guias/...`, `/entidades`,
+  `/entidade/<slug>`, `/mapas`, `/grades-curriculares`) abrem a tela do app; outros `http(s)` abrem
+  com `expo-web-browser`; `mailto:` abre o e-mail; demais esquemas são ignorados.
+- **Rotas:** `/guias` destaca o guia do curso do usuário (slug do nome do curso = slug da pasta) e
+  `/guias/[...partes]` mostra o índice (1 parte) ou a página (2–3 partes), com próxima/anterior.
+  Deep link `aquario://guias/<guia>/<seção>`. Links quebrados mostram aviso e voltam à lista.
