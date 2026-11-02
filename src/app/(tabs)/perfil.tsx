@@ -22,7 +22,10 @@ export default function PerfilScreen() {
           </ThemedText>
         </View>
       ) : null}
-      <Button title="Sair" variant="secondary" onPress={signOut} />
+      <Link href="/notificacoes" asChild>
+        <Button title="Notificações" variant="secondary" />
+      </Link>
+      <Button title="Sair" variant="secondary" onPress={() => void signOut()} />
       <View style={styles.danger}>
         <Link href="/excluir-conta" asChild>
           <Button title="Excluir conta" variant="ghost" />

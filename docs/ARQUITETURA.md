@@ -32,7 +32,8 @@ src/
 │   ├── mapas/index.tsx     # M06 — plantas, busca e sala (?sala=CI 106 ou ?room=<id>)
 │   ├── guias/              # M07 — lista e [...partes] (mesmas URLs do site: guia/seção/subseção)
 │   ├── vagas/              # M08 — lista e [id] (deep link aquario://vagas/<id>)
-│   └── busca.tsx           # M09 — busca global (aberta pelo Início e pelo Explorar)
+│   ├── busca.tsx           # M09 — busca global (aberta pelo Início e pelo Explorar)
+│   └── notificacoes.tsx    # M10 — preferências de push (aberta pelo Perfil)
 │   ├── (auth)/             # M01 — acessível só sem sessão
 │   │   ├── index.tsx       # Redireciona para /login (destino do guard)
 │   │   ├── login.tsx
@@ -269,3 +270,21 @@ indisponíveis. Em `src/lib/notifications/reminders.ts`.
 - **Offline/erro:** se não há rede ou a API falha, um aviso diz que só guias e salas aparecem.
 - **Buscas recentes:** até 8 termos no AsyncStorage (`aquario.buscas-recentes.v1`), gravados ao
   abrir um resultado ou confirmar a busca; o logout apaga junto com o cache.
+
+## Notificações push (M10)
+
+- **Consentimento:** as três categorias (prazos, vagas, entidades) começam desligadas; a permissão
+  do sistema (Android 13+) só é pedida quando o usuário liga a primeira. Desligar tudo remove o
+  aparelho da conta (`DELETE`), então nada é enviado sem opção ligada.
+- **Token:** `getExpoPushTokenAsync({ projectId })` com o `projectId` do EAS
+  (`src/lib/notifications/push.ts`). Sem `projectId` (ou na web) a tela avisa que push não está
+  disponível e não pede permissão. O token fica no AsyncStorage só para o logout saber qual
+  aparelho remover.
+- **Sessão:** `signOut` chama `desregistrarAparelho` antes de apagar a sessão (melhor esforço: sem
+  rede, o backend remove o token quando o Expo o invalidar); a exclusão de conta apaga os
+  aparelhos em cascata no backend.
+- **Abertura:** `useNotificationLinks` (no layout raiz, só com sessão e onboarding concluído) lê
+  `useLastNotificationResponse` — cobre o app aberto pela notificação — e navega para `data.url`
+  se `resolveLink` a reconhecer como rota interna.
+- **Backend e configuração:** contrato, gatilhos de envio e o que falta (EAS, FCM, development
+  build) em [`docs/api/notificacoes-push.md`](api/notificacoes-push.md).

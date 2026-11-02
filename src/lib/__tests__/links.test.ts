@@ -35,6 +35,17 @@ describe("resolveLink", () => {
     });
   });
 
+  it("abre o detalhe de projeto no app (usado pelas notificações)", () => {
+    expect(resolveLink("/projetos/robo")).toEqual({
+      kind: "internal",
+      href: { pathname: "/projetos/[slug]", params: { slug: "robo" } },
+    });
+    expect(resolveLink("/projetos/novo")).toEqual({
+      kind: "external",
+      url: "https://www.aquarioufpb.com/projetos/novo",
+    });
+  });
+
   it("manda para o navegador o resto do site e links externos", () => {
     expect(resolveLink("/projetos")).toEqual({
       kind: "external",
