@@ -52,7 +52,7 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
 | M06    | Mapas do CI                                                    | 🟢 pronto  |
 | M07    | Guias dos cursos                                               | 🟢 pronto  |
 | M08    | Vagas                                                          | 🟢 pronto  |
-| M09    | Busca global                                                   | ⚪ a fazer |
+| M09    | Busca global                                                   | 🟢 pronto  |
 | M10    | Notificações push                                              | ⚪ a fazer |
 
 **Etapas concluídas (Incremento 1):**
@@ -85,6 +85,10 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
    categoria da entidade (os mesmos do site), prazo em dias, detalhe com inscrição, requisitos e
    etapas, atalho para o perfil da entidade e compartilhamento com o link do site. Vagas
    encerradas não aparecem na lista e ficam sinalizadas, sem inscrição, quando abertas por link.
+9. **M09 — Busca global:** um campo no Início e no Explorar que busca entidades, projetos, vagas,
+   disciplinas e páginas (`GET /search`, com debounce) e, no aparelho, guias e salas — que
+   continuam aparecendo sem internet. Resultados por tipo levam à tela de cada módulo; buscas
+   recentes ficam no aparelho e são apagadas ao sair da conta.
 
 ¹ A exclusão de conta automática depende do endpoint `DELETE /usuarios/me` no backend
 ([proposta](docs/api/excluir-conta.md)); até lá o app oferece a solicitação por e-mail.

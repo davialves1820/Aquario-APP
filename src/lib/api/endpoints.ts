@@ -25,7 +25,8 @@ export const ENDPOINTS = {
   GUIAS: "/guias",
   VAGAS: "/vagas",
   VAGA: (id: string) => `/vagas/${encodeURIComponent(id)}`,
-  SEARCH: "/search",
+  SEARCH_QUERY: (query: string, limit: number) =>
+    `/search?q=${encodeURIComponent(query)}&limit=${limit}`,
   USUARIO_DISCIPLINAS_ME: "/usuarios/me/disciplinas",
   USUARIO_DISCIPLINAS_MARCAR: "/usuarios/me/disciplinas/marcar",
   /** `semestreId` pode ser um UUID ou `"ativo"`. */

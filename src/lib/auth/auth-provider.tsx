@@ -6,6 +6,7 @@ import { isApiError } from "@/lib/api/api-error";
 import { authService } from "@/lib/api/services/auth";
 import { shouldRefreshToken } from "@/lib/auth/jwt";
 import { tokenStorage } from "@/lib/auth/token-storage";
+import { saveRecentes } from "@/lib/busca/recentes";
 import { persister } from "@/lib/query/persister";
 import { queryClient } from "@/lib/query/query-client";
 import { queryKeys } from "@/lib/query/query-keys";
@@ -41,6 +42,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     queryClient.clear();
     // O cache em disco tem dados pessoais (horário): apaga junto com a sessão.
     void persister.removeClient();
+    void saveRecentes([]);
     await tokenStorage.clear();
   }, []);
 
