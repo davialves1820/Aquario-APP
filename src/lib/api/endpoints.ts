@@ -33,4 +33,9 @@ export const ENDPOINTS = {
   USUARIO_SEMESTRE_DISCIPLINAS: (semestreId: string) =>
     `/usuarios/me/semestres/${semestreId}/disciplinas`,
   USUARIO_ACADEMICO_ME: "/usuarios/me/academico",
+  /** Sem token: rota de registro (`PUT`); com token: leitura e remoção. */
+  PUSH_DISPOSITIVOS: (token?: string) =>
+    token
+      ? `/usuarios/me/push-dispositivos?token=${encodeURIComponent(token)}`
+      : "/usuarios/me/push-dispositivos",
 } as const;

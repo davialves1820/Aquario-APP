@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { useNotificationLinks } from "@/hooks/use-notification-links";
 import { useColorSchemeName } from "@/hooks/use-theme";
 import { AuthProvider, useAuth } from "@/lib/auth/auth-provider";
 import { OnboardingProvider, useOnboarding } from "@/lib/onboarding/onboarding-provider";
@@ -19,6 +20,7 @@ function RootNavigator() {
   const { status } = useAuth();
   const onboarding = useOnboarding();
   const isLoading = status === "loading" || onboarding.status === "loading";
+  useNotificationLinks(!isLoading && status === "authenticated" && onboarding.status !== "pending");
 
   useEffect(() => {
     if (!isLoading) {
@@ -58,6 +60,7 @@ function RootNavigator() {
         <Stack.Screen name="vagas/index" options={{ headerShown: true, title: "Vagas" }} />
         <Stack.Screen name="vagas/[id]" options={{ headerShown: true, title: "Vaga" }} />
         <Stack.Screen name="busca" options={{ headerShown: true, title: "Buscar" }} />
+        <Stack.Screen name="notificacoes" options={{ headerShown: true, title: "Notificações" }} />
       </Stack.Protected>
       <Stack.Protected guard={!showOnboarding && !isAuthenticated}>
         <Stack.Screen name="(auth)" />

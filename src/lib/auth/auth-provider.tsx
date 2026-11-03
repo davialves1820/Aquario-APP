@@ -7,6 +7,7 @@ import { authService } from "@/lib/api/services/auth";
 import { shouldRefreshToken } from "@/lib/auth/jwt";
 import { tokenStorage } from "@/lib/auth/token-storage";
 import { saveRecentes } from "@/lib/busca/recentes";
+import { desregistrarAparelho, salvarToken } from "@/lib/notifications/push";
 import { persister } from "@/lib/query/persister";
 import { queryClient } from "@/lib/query/query-client";
 import { queryKeys } from "@/lib/query/query-keys";
@@ -133,12 +134,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       throw new Error("Nenhum usuário autenticado para excluir.");
     }
     await authService.deleteAccount(usuario.id);
+    // O backend apaga os aparelhos junto com a conta; só esquece o token local.
+    await salvarToken(null);
     await clearSession();
   }, [usuario, clearSession]);
 
+  /** Sair: o aparelho deixa de receber notificações da conta antes da sessão acabar. */
+  const signOut = useCallback(async () => {
+    await desregistrarAparelho();
+    await clearSession();
+  }, [clearSession]);
+
   const value = useMemo<AuthContextValue>(
-    () => ({ status, usuario, signIn, signOut: clearSession, deleteAccount }),
-    [status, usuario, signIn, clearSession, deleteAccount]
+    () => ({ status, usuario, signIn, signOut, deleteAccount }),
+    [status, usuario, signIn, signOut, deleteAccount]
   );
 
   return <AuthContext value={value}>{children}</AuthContext>;

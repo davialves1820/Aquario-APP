@@ -53,7 +53,7 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
 | M07    | Guias dos cursos                                               | 🟢 pronto  |
 | M08    | Vagas                                                          | 🟢 pronto  |
 | M09    | Busca global                                                   | 🟢 pronto  |
-| M10    | Notificações push                                              | ⚪ a fazer |
+| M10    | Notificações push                                              | 🟡 pronto² |
 
 **Etapas concluídas (Incremento 1):**
 
@@ -89,9 +89,15 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
    disciplinas e páginas (`GET /search`, com debounce) e, no aparelho, guias e salas — que
    continuam aparecendo sem internet. Resultados por tipo levam à tela de cada módulo; buscas
    recentes ficam no aparelho e são apagadas ao sair da conta.
+10. **M10 — Notificações push:** tela no Perfil com prazos acadêmicos, novas vagas e novidades
+    das entidades, todas desligadas até o usuário ligar (a permissão só é pedida aí). Logout tira
+    o aparelho da conta; tocar na notificação abre a tela certa.
 
 ¹ A exclusão de conta automática depende do endpoint `DELETE /usuarios/me` no backend
 ([proposta](docs/api/excluir-conta.md)); até lá o app oferece a solicitação por e-mail.
+
+² O app está pronto; o envio depende do PR do backend e da configuração do projeto EAS e do
+Firebase (FCM). Ver [`docs/api/notificacoes-push.md`](docs/api/notificacoes-push.md).
 
 ## Equipe
 

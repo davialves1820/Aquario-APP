@@ -55,7 +55,13 @@ export function resolveLink(url: string): ResolvedLink {
         href: parts[1] ? { pathname: "/vagas/[id]", params: { id: parts[1] } } : "/vagas",
       };
     }
-    // Outras páginas do site abrem no navegador.
+    if (parts[0] === "projetos" && parts.length === 2 && parts[1] && parts[1] !== "novo") {
+      return {
+        kind: "internal",
+        href: { pathname: "/projetos/[slug]", params: { slug: parts[1] } },
+      };
+    }
+    // Outras páginas do site abrem no navegador (inclusive a lista de projetos, que o app não tem).
     return { kind: "external", url: `https://www.aquarioufpb.com${path}` };
   }
   if (/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(value)) {

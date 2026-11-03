@@ -8,6 +8,13 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **M10 — Notificações push opcionais** (#11): tela "Notificações" no Perfil com prazos
+  acadêmicos, novas vagas e novidades das entidades, todas desligadas por padrão; a permissão só
+  é pedida ao ligar a primeira. O aparelho é registrado com o token Expo na nova rota
+  `/usuarios/me/push-dispositivos` (PR no backend), removido ao desligar tudo e no logout; tocar
+  na notificação abre a tela da vaga, do projeto ou o calendário. Sem `projectId` do EAS a tela
+  avisa que o push ainda não está disponível. Ver `docs/api/notificacoes-push.md`.
+
 - **M09 — Busca global** (#10): busca única aberta pelo Início e pelo Explorar. Guias e salas são
   buscados no aparelho a cada tecla (e funcionam offline); entidades, projetos, vagas, disciplinas
   e páginas vêm de `GET /search` com debounce, cancelamento e sem piscar a lista. Resultados
@@ -77,6 +84,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Corrigido
 
+- Links do site para `/projetos/<slug>` abrem o detalhe do projeto no app (antes iam para o
+  navegador), o que também vale para as notificações de novos projetos.
 - A URL padrão da API passa a usar `www.aquarioufpb.com`, para não perder o token no redirect.
 
 - Ambiente base do app (M3 do TAP): Expo SDK 58 + TypeScript, Expo Router com abas e rota de
