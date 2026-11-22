@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Aquário",
-    "slug": "aquario-app",
+    "slug": "aquario-ufpb",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -57,9 +57,9 @@
         }
       },
       "eas": {
-        "projectId": "018f4416-b7ec-4184-b629-6a416b1479d7"
+        "projectId": "3c5d112a-b9ae-468f-9f20-79e15993c30a"
       }
     },
-    "owner": "jvsampaiocs-team"
+    "owner": "aquario-ufpb"
   }
 }
