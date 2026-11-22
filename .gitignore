@@ -49,3 +49,6 @@ coverage/
 
 # graphify
 graphify-out/
+
+# Firebase (push Android) - fornecido pelo EAS em builds de nuvem
+google-services.json
