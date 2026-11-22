@@ -124,11 +124,15 @@ política de privacidade precisam ser atualizadas antes da nova versão.
 
 ## Permissões e declarações
 
-- Permissões Android: `POST_NOTIFICATIONS` e `RECEIVE_BOOT_COMPLETED` (do `expo-notifications`,
-  para lembretes e push). Nenhuma exige declaração.
+- Permissões Android do build de produção (conferidas no `.aab` de 22/11):
+  - **Usadas:** `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE` (rede e modo offline),
+    `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `VIBRATE`, `WAKE_LOCK` (lembretes e push),
+    as permissões de badge de launchers e `BIND_GET_INSTALL_REFERRER_SERVICE`/`DUMP`, que vêm das
+    bibliotecas de notificação e do Android Jetpack. Nenhuma exige declaração no Play.
+  - **Bloqueadas** em `app.json` (`blockedPermissions`), porque vêm do template do Expo ou de
+    bibliotecas e o app não usa: `SYSTEM_ALERT_WINDOW`, `READ_EXTERNAL_STORAGE`,
+    `WRITE_EXTERNAL_STORAGE`, `USE_BIOMETRIC`, `USE_FINGERPRINT`.
 - Sem `USE_EXACT_ALARM`/`SCHEDULE_EXACT_ALARM`: sem formulário de alarme exato.
 - App governamental, financeiro, de saúde ou de notícias: **não**.
-- ID de publicidade: o app não usa. Antes de responder "não" no formulário, confira no manifesto do
-  primeiro build (`aapt dump permissions` no APK) que nenhuma dependência (ex.: Firebase) incluiu
-  `com.google.android.gms.permission.AD_ID`; se incluir, remova com
-  `"blockedPermissions": ["com.google.android.gms.permission.AD_ID"]` no `app.json`.
+- ID de publicidade: **não usa**. Conferido no `.aab` de produção de 22/11: nenhuma dependência
+  inclui `com.google.android.gms.permission.AD_ID`. Responda "não" no formulário.
