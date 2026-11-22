@@ -93,8 +93,10 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
     das entidades, todas desligadas até o usuário ligar (a permissão só é pedida aí). Logout tira
     o aparelho da conta; tocar na notificação abre a tela certa.
 
-¹ A exclusão de conta automática depende do endpoint `DELETE /usuarios/me` no backend
-([proposta](docs/api/excluir-conta.md)); até lá o app oferece a solicitação por e-mail.
+¹ A exclusão de conta automática usa `DELETE /usuarios/me`
+([aquario-ufpb/aquario#285](https://github.com/aquario-ufpb/aquario/pull/285), ver
+[`docs/api/excluir-conta.md`](docs/api/excluir-conta.md)); até a release do backend o app oferece a
+solicitação por e-mail.
 
 ² O app está pronto; o envio depende do PR do backend e da configuração do projeto EAS e do
 Firebase (FCM). Ver [`docs/api/notificacoes-push.md`](docs/api/notificacoes-push.md).

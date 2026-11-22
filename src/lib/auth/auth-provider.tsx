@@ -133,7 +133,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!usuario) {
       throw new Error("Nenhum usuário autenticado para excluir.");
     }
-    await authService.deleteAccount(usuario.id);
+    await authService.deleteAccount();
     // O backend apaga os aparelhos junto com a conta; só esquece o token local.
     await salvarToken(null);
     await clearSession();

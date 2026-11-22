@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
+import * as WebBrowser from "expo-web-browser";
 import { Alert, Linking } from "react-native";
 
 import ExcluirContaScreen from "@/app/excluir-conta";
@@ -10,6 +11,7 @@ import { mockRouter } from "@/test-utils/expo-router-mock";
 import type { Usuario } from "@/types/usuario";
 
 jest.mock("expo-router", () => require("@/test-utils/expo-router-mock").expoRouterMock);
+jest.mock("expo-web-browser", () => ({ openBrowserAsync: jest.fn() }));
 
 const mockDeleteAccount = jest.fn();
 const mockSignOut = jest.fn();
@@ -89,6 +91,18 @@ describe("ExcluirContaScreen", () => {
     expect(await screen.findByRole("button", { name: "Solicitar por e-mail" })).toBeTruthy();
   });
 
+  it("abre a página com o que é apagado e o que continua", async () => {
+    await render(<ExcluirContaScreen />);
+
+    await fireEvent.press(
+      screen.getByRole("link", { name: "Saiba o que é apagado e o que continua" })
+    );
+
+    expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(
+      "https://www.aquarioufpb.com/excluir-conta"
+    );
+  });
+
   it("mostra outros erros", async () => {
     confirmAlert();
     mockDeleteAccount.mockRejectedValueOnce(new ApiError(500, { message: "Erro interno" }));
@@ -110,6 +124,16 @@ describe("PerfilScreen", () => {
 
     expect(mockSignOut).toHaveBeenCalled();
     expect(mockRouter.push).toHaveBeenCalledWith("/excluir-conta");
+  });
+
+  it("abre a política de privacidade", async () => {
+    await render(<PerfilScreen />);
+
+    await fireEvent.press(screen.getByRole("button", { name: "Política de privacidade" }));
+
+    expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(
+      "https://www.aquarioufpb.com/privacidade"
+    );
   });
 });
 

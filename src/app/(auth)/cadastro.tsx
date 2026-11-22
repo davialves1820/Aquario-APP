@@ -1,4 +1,5 @@
 import { router } from "expo-router";
+import * as WebBrowser from "expo-web-browser";
 import { useMemo, useState } from "react";
 import { KeyboardAvoidingView, Platform, StyleSheet } from "react-native";
 
@@ -8,6 +9,7 @@ import { Screen } from "@/components/ui/screen";
 import { SelectField } from "@/components/ui/select-field";
 import { TextField } from "@/components/ui/text-field";
 import { ThemedText } from "@/components/ui/themed-text";
+import { PRIVACY_POLICY_URL } from "@/constants/app";
 import { useCentros, useCursos } from "@/hooks/use-academico";
 import { ErrorCode, getErrorMessage, isApiError } from "@/lib/api/api-error";
 import { authService } from "@/lib/api/services/auth";
@@ -172,6 +174,20 @@ export default function CadastroScreen() {
         <FormMessage type="error" message={error} />
 
         <Button title="Criar conta" onPress={handleSubmit} loading={submitting} />
+
+        <ThemedText type="small" themeColor="textSecondary">
+          Ao criar a conta, você concorda com a{" "}
+          <ThemedText
+            type="small"
+            themeColor="accent"
+            accessibilityRole="link"
+            style={styles.link}
+            onPress={() => void WebBrowser.openBrowserAsync(PRIVACY_POLICY_URL)}
+          >
+            Política de privacidade
+          </ThemedText>
+          .
+        </ThemedText>
       </Screen>
     </KeyboardAvoidingView>
   );
@@ -179,4 +195,5 @@ export default function CadastroScreen() {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  link: { textDecorationLine: "underline" },
 });

@@ -1,0 +1,37 @@
+O Aquário reúne no celular o que o estudante do Centro de Informática (CI) da UFPB precisa no dia a dia: aulas, prazos, salas, oportunidades e guias do curso, num só lugar.
+
+O app é a versão móvel do aquarioufpb.com, uma plataforma open source feita por estudantes do CI. Entre com a mesma conta do site.
+
+MINHAS DISCIPLINAS
+• Horário semanal com sala e professor
+• Card "Próxima aula" logo no início
+• Funciona sem internet, com aviso da última atualização
+
+CALENDÁRIO ACADÊMICO
+• Datas do semestre agrupadas por mês, com filtro por categoria
+• Lembretes no dia ou com 1 ou 3 dias de antecedência, mesmo com o app fechado
+
+GRADE CURRICULAR
+• Grade do seu curso por período, com busca e filtros
+• Pré-requisitos e o que cada disciplina desbloqueia
+• Marque disciplinas concluídas ou em curso, sincronizado com o site
+
+MAPAS DO CI
+• Plantas do CI e do LASER por prédio e andar, com zoom
+• Encontre salas, laboratórios e professores, mesmo offline
+
+ENTIDADES, PROJETOS E VAGAS
+• Laboratórios, ligas e grupos do CI, com projetos e membros
+• Vagas de estágio, trainee, pesquisa e emprego, com prazo e link de inscrição
+
+GUIAS DOS CURSOS
+• Os guias do Aquário para Ciência da Computação, Engenharia da Computação e Ciência de Dados e IA, com leitura offline
+
+BUSCA E NOTIFICAÇÕES
+• Busca única por entidades, projetos, vagas, disciplinas, guias e salas
+• Notificações opcionais de prazos, novas vagas e novidades das entidades, todas desligadas até você ativar
+
+PRIVACIDADE
+Notificações só com a sua permissão, nenhum anúncio e exclusão da conta direto no app. Política de privacidade: https://www.aquarioufpb.com/privacidade
+
+O Aquário não é um aplicativo oficial da UFPB e não substitui o SIGAA nem outros sistemas da universidade.

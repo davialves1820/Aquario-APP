@@ -164,7 +164,7 @@ describe("AuthProvider", () => {
 
     await act(() => result.current.deleteAccount());
 
-    expect(mockedAuth.deleteAccount).toHaveBeenCalledWith("u1");
+    expect(mockedAuth.deleteAccount).toHaveBeenCalledWith();
     expect(result.current.status).toBe("unauthenticated");
     await expect(tokenStorage.get()).resolves.toBeNull();
   });
