@@ -13,6 +13,9 @@ expo-env.d.ts
 .kotlin/
 *.orig.*
 *.jks
+# Credenciais baixadas do EAS (eas credentials › credentials.json)
+credentials.json
+credentials/
 *.p8
 *.p12
 *.key
