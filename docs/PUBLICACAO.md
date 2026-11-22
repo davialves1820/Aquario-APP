@@ -55,11 +55,11 @@ Sem isso o app funciona, mas não recebe push remoto (lembretes locais do calend
 3. Criar o app: nome "Aquário", pt-BR, App, Gratuito.
 4. Ficha da loja: ícone 512×512, gráfico de recursos 1024×500, no mínimo 2 capturas de tela de celular, descrição curta (80 caracteres) e completa.
 5. Formulários obrigatórios:
-   - **Política de privacidade** (URL pública);
+   - **Política de privacidade**: <https://www.aquarioufpb.com/privacidade>;
    - **Segurança dos dados** (e-mail, nome, token de push, etc.);
    - **Classificação de conteúdo** e **Público-alvo**;
-   - **Exclusão de conta**: a tela `excluir-conta` existe no app; o Play também pede uma URL web descrevendo como excluir;
-   - **Permissões sensíveis**: `USE_EXACT_ALARM` exige declaração e é restrita a apps de alarme/calendário. Se o Play recusar, troque por lembretes sem alarme exato (remova a permissão do `app.json`).
+   - **Exclusão de conta**: Perfil › Excluir conta no app (`DELETE /usuarios/me`); URL web: <https://www.aquarioufpb.com/excluir-conta>;
+   - **Permissões sensíveis**: nenhuma. O app não declara `USE_EXACT_ALARM` nem `SCHEDULE_EXACT_ALARM`: os lembretes do calendário usam alarme inexato (`setAndAllowWhileIdle`), que dispara com o aparelho ocioso, só sem precisão de minuto. Assim não há formulário de declaração de alarme exato.
 
 ## 4. Build de produção
 

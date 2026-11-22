@@ -1,9 +1,11 @@
 import { Link } from "expo-router";
+import * as WebBrowser from "expo-web-browser";
 import { StyleSheet, View } from "react-native";
 
 import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/ui/screen";
 import { ThemedText } from "@/components/ui/themed-text";
+import { PRIVACY_POLICY_URL } from "@/constants/app";
 import { Spacing } from "@/constants/theme";
 import { useAuth } from "@/lib/auth/auth-provider";
 
@@ -25,6 +27,11 @@ export default function PerfilScreen() {
       <Link href="/notificacoes" asChild>
         <Button title="Notificações" variant="secondary" />
       </Link>
+      <Button
+        title="Política de privacidade"
+        variant="ghost"
+        onPress={() => void WebBrowser.openBrowserAsync(PRIVACY_POLICY_URL)}
+      />
       <Button title="Sair" variant="secondary" onPress={() => void signOut()} />
       <View style={styles.danger}>
         <Link href="/excluir-conta" asChild>

@@ -12,8 +12,8 @@ export const ENDPOINTS = {
   RESEND_VERIFICATION: "/auth/solicitar-reenvio-verificacao",
   CENTROS: "/centros",
   CURSOS_DO_CENTRO: (centroId: string) => `/centros/${centroId}/cursos`,
-  // Exclusão de conta. Hoje o backend bloqueia a autoexclusão nesta rota (docs/api/excluir-conta.md).
-  USUARIO: (id: string) => `/usuarios/${id}`,
+  // Autoexclusão de conta (docs/api/excluir-conta.md).
+  USUARIO_ME: "/usuarios/me",
   CALENDARIO_ACADEMICO: "/calendario-academico",
   CALENDARIO_ACADEMICO_SEMESTRE: (id: string) => `/calendario-academico/${id}`,
   GRADE_CURRICULAR: (cursoId: string) => `/curriculos/grade?cursoId=${encodeURIComponent(cursoId)}`,

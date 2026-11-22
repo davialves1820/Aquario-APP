@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react-native";
+import * as WebBrowser from "expo-web-browser";
 
 import CadastroScreen from "@/app/(auth)/cadastro";
 import EsqueciSenhaScreen from "@/app/(auth)/esqueci-senha";
@@ -11,6 +12,7 @@ import { mockRouter, mockSearchParams } from "@/test-utils/expo-router-mock";
 import { renderWithQuery } from "@/test-utils/render";
 
 jest.mock("expo-router", () => require("@/test-utils/expo-router-mock").expoRouterMock);
+jest.mock("expo-web-browser", () => ({ openBrowserAsync: jest.fn() }));
 
 const mockSignIn = jest.fn();
 jest.mock("@/lib/auth/auth-provider", () => ({
@@ -195,6 +197,16 @@ describe("CadastroScreen", () => {
     );
     await fireEvent.press(screen.getByText("Ciência da Computação"));
   }
+
+  it("leva à política de privacidade", async () => {
+    await renderWithQuery(<CadastroScreen />);
+
+    await fireEvent.press(screen.getByRole("link", { name: "Política de privacidade" }));
+
+    expect(WebBrowser.openBrowserAsync).toHaveBeenCalledWith(
+      "https://www.aquarioufpb.com/privacidade"
+    );
+  });
 
   it("valida o formulário", async () => {
     await renderWithQuery(<CadastroScreen />);

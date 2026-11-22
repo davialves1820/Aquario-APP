@@ -1,3 +1,4 @@
+import * as WebBrowser from "expo-web-browser";
 import { useState } from "react";
 import { Alert, Linking, StyleSheet, View } from "react-native";
 
@@ -5,15 +6,15 @@ import { Button } from "@/components/ui/button";
 import { FormMessage } from "@/components/ui/form-message";
 import { Screen } from "@/components/ui/screen";
 import { ThemedText } from "@/components/ui/themed-text";
-import { SUPPORT_EMAIL } from "@/constants/app";
+import { ACCOUNT_DELETION_URL, SUPPORT_EMAIL } from "@/constants/app";
 import { Spacing } from "@/constants/theme";
 import { getErrorMessage, isApiError } from "@/lib/api/api-error";
 import { useAuth } from "@/lib/auth/auth-provider";
 
 /**
- * Exclusão de conta dentro do app (exigência da Google Play).
- * Usa `DELETE /usuarios/{id}`; enquanto o backend bloquear a autoexclusão (403) ou não
- * tiver a rota, oferece a solicitação por e-mail como alternativa.
+ * Exclusão de conta dentro do app (exigência da Google Play), via `DELETE /usuarios/me`.
+ * Se a API recusar (403: administrador da plataforma ou servidor sem a rota ainda;
+ * 404/405: rota inexistente), oferece a solicitação por e-mail como alternativa.
  */
 export default function ExcluirContaScreen() {
   const { usuario, deleteAccount } = useAuth();
@@ -27,7 +28,8 @@ export default function ExcluirContaScreen() {
     try {
       await deleteAccount();
     } catch (err) {
-      // 403: a rota `/usuarios/{id}` é de admin e bloqueia a autoexclusão. 404/405: rota inexistente.
+      // 403: administrador da plataforma (ou servidor antigo, em que `/usuarios/me` cai na rota de
+      // admin). 404/405: rota inexistente.
       if (isApiError(err) && [403, 404, 405].includes(err.status)) {
         setUnavailable(true);
       } else {
@@ -62,11 +64,23 @@ export default function ExcluirContaScreen() {
     <Screen>
       <ThemedText type="subtitle">Ao excluir sua conta:</ThemedText>
       <View style={styles.list}>
-        <ThemedText>• Seu perfil, disciplinas marcadas e preferências são apagados.</ThemedText>
+        <ThemedText>
+          • Seu perfil, disciplinas, planejamentos, dados do SIGAA e preferências são apagados.
+        </ThemedText>
         <ThemedText>• Você sai de todas as entidades das quais é membro.</ThemedText>
+        <ThemedText>
+          • Projetos só seus são apagados; os feitos com outras pessoas ou entidades continuam.
+        </ThemedText>
         <ThemedText>• A exclusão vale para o app e para o site aquarioufpb.com.</ThemedText>
         <ThemedText>• Essa ação não pode ser desfeita.</ThemedText>
       </View>
+      <ThemedText
+        type="link"
+        accessibilityRole="link"
+        onPress={() => void WebBrowser.openBrowserAsync(ACCOUNT_DELETION_URL)}
+      >
+        Saiba o que é apagado e o que continua
+      </ThemedText>
 
       {usuario ? <ThemedText themeColor="textSecondary">Conta: {usuario.email}</ThemedText> : null}
 
@@ -76,7 +90,7 @@ export default function ExcluirContaScreen() {
         <>
           <FormMessage
             type="error"
-            message={`A exclusão automática ainda não está disponível. Envie a solicitação para ${SUPPORT_EMAIL} e a equipe excluirá sua conta.`}
+            message={`Não foi possível excluir a conta automaticamente. Envie a solicitação para ${SUPPORT_EMAIL} e a equipe excluirá sua conta.`}
           />
           <Button title="Solicitar por e-mail" onPress={requestByEmail} />
         </>
