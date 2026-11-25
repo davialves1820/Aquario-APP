@@ -21,6 +21,8 @@ export const queryKeys = {
   gradeCurricular: (cursoId: string) => ["curriculos", "grade", cursoId] as const,
   disciplinasConcluidas: ["usuarios", "me", "disciplinas-concluidas"] as const,
   sigaaCurriculo: ["usuarios", "me", "academico"] as const,
+  /** Snapshot completo do SIGAA (notas, CRA). Raiz `sigaa` não é persistida no disco. */
+  sigaaDados: ["sigaa", "dados"] as const,
   pushPreferencias: ["usuarios", "me", "push"] as const,
   /** Último perfil conhecido, guardado no disco para a sala aparecer offline. */
   perfil: ["usuarios", "me", "perfil"] as const,

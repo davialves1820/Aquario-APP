@@ -103,6 +103,9 @@ solicitação por e-mail.
 ² O app está pronto; o envio depende do PR do backend e da configuração do projeto EAS e do
 Firebase (FCM). Ver [`docs/api/notificacoes-push.md`](docs/api/notificacoes-push.md).
 
+**Além dos módulos do TAP:** dados acadêmicos do SIGAA no Perfil (CRA, progresso, notas e prazos
+das turmas, somente leitura; a conexão com o SIGAA é feita no site) (#34).
+
 ## Equipe
 
 | Nome               | Papel                        |
