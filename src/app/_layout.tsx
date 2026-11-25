@@ -67,6 +67,7 @@ function RootNavigator() {
           name="turmas/manual"
           options={{ headerShown: true, title: "Horário manual" }}
         />
+        <Stack.Screen name="academico" options={{ headerShown: true, title: "Dados acadêmicos" }} />
         <Stack.Screen name="busca" options={{ headerShown: true, title: "Buscar" }} />
         <Stack.Screen name="notificacoes" options={{ headerShown: true, title: "Notificações" }} />
       </Stack.Protected>

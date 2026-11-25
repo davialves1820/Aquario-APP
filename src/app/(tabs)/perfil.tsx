@@ -24,6 +24,9 @@ export default function PerfilScreen() {
           </ThemedText>
         </View>
       ) : null}
+      <Link href="/academico" asChild>
+        <Button title="Dados acadêmicos (SIGAA)" variant="secondary" />
+      </Link>
       <Link href="/notificacoes" asChild>
         <Button title="Notificações" variant="secondary" />
       </Link>

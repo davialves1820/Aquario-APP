@@ -8,6 +8,12 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **Dados acadêmicos do SIGAA** (#34): tela "Dados acadêmicos (SIGAA)" no Perfil com CRA, prazo
+  máximo de conclusão, progresso em horas por tipo de componente, prazos das turmas e notas por
+  semestre, lidos de `GET /usuarios/me/academico`. Conectar, sincronizar e desconectar abrem o
+  fluxo do site no navegador (o app nunca recebe a senha do SIGAA) e a tela recarrega ao voltar.
+  Notas e CRA ficam só em memória: a raiz `sigaa` não vai para o cache em disco.
+
 - **Calendário de turmas** (#33): em Minhas Disciplinas, "Adicionar disciplina" abre a oferta do
   SACI (turmas com nome, docente, horário e sala), com busca, aviso de conflito de horário e troca
   de turma; "Horário manual" cadastra disciplinas fora da oferta (busca em `/disciplinas/search` e
