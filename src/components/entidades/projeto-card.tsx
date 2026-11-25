@@ -9,17 +9,19 @@ import type { Projeto } from "@/types/projeto";
 
 export type ProjetoCardProps = {
   projeto: Pick<Projeto, "titulo" | "subtitulo" | "urlImagem" | "tags">;
+  /** Quem assina o projeto (no catálogo; dentro da entidade fica implícito). */
+  autor?: string | null;
   onPress: () => void;
 };
 
-export function ProjetoCard({ projeto, onPress }: ProjetoCardProps) {
+export function ProjetoCard({ projeto, autor, onPress }: ProjetoCardProps) {
   const theme = useTheme();
   const capa = resolveMediaUrl(projeto.urlImagem);
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={projeto.titulo}
+      accessibilityLabel={autor ? `${projeto.titulo}, por ${autor}` : projeto.titulo}
       onPress={onPress}
       style={({ pressed }) => [
         styles.card,
@@ -39,6 +41,11 @@ export function ProjetoCard({ projeto, onPress }: ProjetoCardProps) {
       ) : null}
       <View style={styles.text}>
         <ThemedText type="smallBold">{projeto.titulo}</ThemedText>
+        {autor ? (
+          <ThemedText type="small" themeColor="textSecondary" numberOfLines={1}>
+            por {autor}
+          </ThemedText>
+        ) : null}
         {projeto.subtitulo ? (
           <ThemedText type="small" themeColor="textSecondary" numberOfLines={3}>
             {projeto.subtitulo}

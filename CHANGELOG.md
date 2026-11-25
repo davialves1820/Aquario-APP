@@ -8,6 +8,11 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **Catálogo de projetos** (#37): tela "Projetos" no Explorar com todos os projetos publicados,
+  busca no servidor (com debounce), filtro pelo tipo do autor (pessoais, laboratórios, grupos,
+  ligas), as seis ordenações do site e rolagem infinita (`GET /projetos`, 20 por página). Os
+  cartões mostram quem assina o projeto e abrem o detalhe existente.
+
 - **Dados acadêmicos do SIGAA** (#34): tela "Dados acadêmicos (SIGAA)" no Perfil com CRA, prazo
   máximo de conclusão, progresso em horas por tipo de componente, prazos das turmas e notas por
   semestre, lidos de `GET /usuarios/me/academico`. Conectar, sincronizar e desconectar abrem o
