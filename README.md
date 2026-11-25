@@ -60,7 +60,9 @@ Detalhes de ambiente, scripts, arquitetura e fluxo de trabalho:
 1. **M01 — Login e onboarding:** onboarding no primeiro acesso, cadastro, recuperação de senha,
    verificação de e-mail, sessão segura (Keystore), renovação do JWT e exclusão de conta.
 2. **M02 — Minhas Disciplinas:** horário semanal, card "Próxima aula" (também no Início), sala
-   pela oferta do SACI e cache offline com aviso da última atualização.
+   pela oferta do SACI e cache offline com aviso da última atualização. Montagem da grade pela
+   oferta do SACI ou por horário manual, com aviso de conflitos, remoção e exportação `.ics`
+   para a agenda (#33).
 3. **M03 — Calendário acadêmico:** eventos do semestre agrupados por mês, destaque das próximas
    datas, filtro por categoria, lembretes locais (no dia, 1 ou 3 dias antes, às 8h) que disparam
    com o app fechado e podem ser cancelados, e abertura offline pelo mesmo cache do M02.

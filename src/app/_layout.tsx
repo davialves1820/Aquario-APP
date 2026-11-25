@@ -59,6 +59,14 @@ function RootNavigator() {
         <Stack.Screen name="guias/[...partes]" options={{ headerShown: true, title: "Guia" }} />
         <Stack.Screen name="vagas/index" options={{ headerShown: true, title: "Vagas" }} />
         <Stack.Screen name="vagas/[id]" options={{ headerShown: true, title: "Vaga" }} />
+        <Stack.Screen
+          name="turmas/adicionar"
+          options={{ headerShown: true, title: "Adicionar disciplina" }}
+        />
+        <Stack.Screen
+          name="turmas/manual"
+          options={{ headerShown: true, title: "Horário manual" }}
+        />
         <Stack.Screen name="busca" options={{ headerShown: true, title: "Buscar" }} />
         <Stack.Screen name="notificacoes" options={{ headerShown: true, title: "Notificações" }} />
       </Stack.Protected>

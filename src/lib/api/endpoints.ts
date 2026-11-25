@@ -28,6 +28,7 @@ export const ENDPOINTS = {
   SEARCH_QUERY: (query: string, limit: number) =>
     `/search?q=${encodeURIComponent(query)}&limit=${limit}`,
   USUARIO_DISCIPLINAS_ME: "/usuarios/me/disciplinas",
+  DISCIPLINAS_SEARCH: (query: string) => `/disciplinas/search?q=${encodeURIComponent(query)}`,
   USUARIO_DISCIPLINAS_MARCAR: "/usuarios/me/disciplinas/marcar",
   /** `semestreId` pode ser um UUID ou `"ativo"`. */
   USUARIO_SEMESTRE_DISCIPLINAS: (semestreId: string) =>

@@ -2,7 +2,11 @@
 export type SaciTurma = {
   id: number;
   codigo: string;
+  /** Nome da disciplina; vazio se a oferta não informar. */
+  nome: string;
   turma: string;
+  /** Docente(s) da turma; vazio se a oferta não informar. */
+  docente: string;
   horario: string;
   /** Bloco e nome da sala, ex.: `CI` e `106`. */
   bloco: string;
@@ -24,7 +28,14 @@ export type SaciCenterResponse = {
     solution: {
       bloco: string;
       nome: string;
-      classes: { id: number; codigo: string; turma: string; horario: string }[];
+      classes: {
+        id: number;
+        codigo: string;
+        nome?: string;
+        turma: string;
+        docente?: string;
+        horario: string;
+      }[];
     }[];
   };
 };
