@@ -41,6 +41,14 @@
       "expo-web-browser",
       "expo-notifications",
       [
+        "expo-image-picker",
+        {
+          "photosPermission": "O Aquário usa a foto escolhida para o seu perfil.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "backgroundColor": "#F0F3FF",

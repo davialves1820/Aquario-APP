@@ -8,6 +8,13 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **Perfil completo e perfis públicos** (#36): foto de perfil trocada pelo seletor de fotos do
+  sistema (corte quadrado, até 5 MB, `POST /upload/photo`) ou removida; tela "Minhas entidades"
+  para adicionar vínculos (entidade e mês de início), encerrar e remover
+  (`/usuarios/me/membros`); perfil público de estudantes (`/usuarios/slug/[slug]` e
+  `/usuarios/[id]/membros`) aberto pelos membros das entidades e pelos autores dos projetos.
+  O `expo-image-picker` entra sem permissão de câmera nem de microfone.
+
 - **Dados acadêmicos do SIGAA** (#34): tela "Dados acadêmicos (SIGAA)" no Perfil com CRA, prazo
   máximo de conclusão, progresso em horas por tipo de componente, prazos das turmas e notas por
   semestre, lidos de `GET /usuarios/me/academico`. Conectar, sincronizar e desconectar abrem o

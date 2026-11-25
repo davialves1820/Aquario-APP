@@ -26,4 +26,7 @@ export const queryKeys = {
   pushPreferencias: ["usuarios", "me", "push"] as const,
   /** Último perfil conhecido, guardado no disco para a sala aparecer offline. */
   perfil: ["usuarios", "me", "perfil"] as const,
+  meusVinculos: ["usuarios", "me", "membros"] as const,
+  usuarioPublico: (slug: string) => ["perfis", slug] as const,
+  vinculosDoUsuario: (id: string) => ["perfis", id, "membros"] as const,
 };

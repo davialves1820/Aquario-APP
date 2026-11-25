@@ -68,6 +68,11 @@ function RootNavigator() {
           options={{ headerShown: true, title: "Horário manual" }}
         />
         <Stack.Screen name="academico" options={{ headerShown: true, title: "Dados acadêmicos" }} />
+        <Stack.Screen
+          name="vinculos/index"
+          options={{ headerShown: true, title: "Minhas entidades" }}
+        />
+        <Stack.Screen name="usuarios/[slug]" options={{ headerShown: true, title: "Perfil" }} />
         <Stack.Screen name="busca" options={{ headerShown: true, title: "Buscar" }} />
         <Stack.Screen name="notificacoes" options={{ headerShown: true, title: "Notificações" }} />
       </Stack.Protected>

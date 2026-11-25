@@ -37,6 +37,19 @@ describe("AuthProvider", () => {
     await tokenStorage.clear();
   });
 
+  it("atualiza o usuário em memória e no cache do perfil", async () => {
+    await tokenStorage.set("salvo");
+    mockedAuth.me.mockResolvedValueOnce(usuario);
+    const { result } = await renderAuth();
+    await waitFor(() => expect(result.current.status).toBe("authenticated"));
+
+    const comFoto = { ...usuario, urlFotoPerfil: "https://blob/f.jpg" };
+    await act(() => result.current.atualizarUsuario(comFoto));
+
+    expect(result.current.usuario).toEqual(comFoto);
+    expect(queryClient.getQueryData(["usuarios", "me", "perfil"])).toEqual(comFoto);
+  });
+
   it("inicia sem sessão quando não há token salvo", async () => {
     const { result } = await renderAuth();
 

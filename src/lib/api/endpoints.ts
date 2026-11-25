@@ -14,6 +14,12 @@ export const ENDPOINTS = {
   CURSOS_DO_CENTRO: (centroId: string) => `/centros/${centroId}/cursos`,
   // Autoexclusão de conta (docs/api/excluir-conta.md).
   USUARIO_ME: "/usuarios/me",
+  UPLOAD_FOTO: "/upload/photo",
+  USUARIO_FOTO_ME: "/usuarios/me/photo",
+  USUARIO_VINCULOS_ME: "/usuarios/me/membros",
+  USUARIO_VINCULO_ME: (id: string) => `/usuarios/me/membros/${encodeURIComponent(id)}`,
+  USUARIO_BY_SLUG: (slug: string) => `/usuarios/slug/${encodeURIComponent(slug)}`,
+  USUARIO_VINCULOS: (id: string) => `/usuarios/${encodeURIComponent(id)}/membros`,
   CALENDARIO_ACADEMICO: "/calendario-academico",
   CALENDARIO_ACADEMICO_SEMESTRE: (id: string) => `/calendario-academico/${id}`,
   GRADE_CURRICULAR: (cursoId: string) => `/curriculos/grade?cursoId=${encodeURIComponent(cursoId)}`,
