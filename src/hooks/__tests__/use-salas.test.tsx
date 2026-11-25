@@ -12,7 +12,18 @@ jest.mock("@/lib/auth/auth-provider", () => ({ useAuth: jest.fn() }));
 const disciplinas = [makeDisciplina()];
 const alocacao = {
   semestre: "2026.2",
-  turmas: [{ id: 1, codigo: "CI001", turma: "01", horario: "35T23", bloco: "CI", sala: "106" }],
+  turmas: [
+    {
+      id: 1,
+      codigo: "CI001",
+      nome: "Cálculo I",
+      turma: "01",
+      docente: "",
+      horario: "35T23",
+      bloco: "CI",
+      sala: "106",
+    },
+  ],
 };
 
 let client: QueryClient;

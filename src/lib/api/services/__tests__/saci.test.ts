@@ -20,7 +20,47 @@ describe("parseSaciAlocacao", () => {
   it("achata as salas em turmas e extrai o semestre", () => {
     expect(parseSaciAlocacao(payload, "CI")).toEqual({
       semestre: "2026.2",
-      turmas: [{ id: 1, codigo: "CI001", turma: "01", horario: "35T23", bloco: "CI", sala: "106" }],
+      turmas: [
+        {
+          id: 1,
+          codigo: "CI001",
+          nome: "",
+          turma: "01",
+          docente: "",
+          horario: "35T23",
+          bloco: "CI",
+          sala: "106",
+        },
+      ],
+    });
+  });
+
+  it("mantém o nome da disciplina e o docente, sem espaços sobrando", () => {
+    const comNomes: SaciCenterResponse = {
+      ...payload,
+      solution: {
+        solution: [
+          {
+            bloco: "CI",
+            nome: "106",
+            classes: [
+              {
+                id: 2,
+                codigo: "CI002",
+                nome: " Cálculo I ",
+                turma: "02",
+                docente: "Ana Souza ",
+                horario: "24M12",
+              },
+            ],
+          },
+        ],
+      },
+    };
+
+    expect(parseSaciAlocacao(comNomes, "CI").turmas[0]).toMatchObject({
+      nome: "Cálculo I",
+      docente: "Ana Souza",
     });
   });
 

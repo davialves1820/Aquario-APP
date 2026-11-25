@@ -5,7 +5,9 @@ import type { SaciTurma } from "@/types/saci";
 const turma = (overrides: Partial<SaciTurma> = {}): SaciTurma => ({
   id: 100,
   codigo: "CI001",
+  nome: "Cálculo I",
   turma: "01",
+  docente: "",
   horario: "35T23",
   bloco: "CI",
   sala: "106",

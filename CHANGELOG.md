@@ -8,6 +8,13 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **Calendário de turmas** (#33): em Minhas Disciplinas, "Adicionar disciplina" abre a oferta do
+  SACI (turmas com nome, docente, horário e sala), com busca, aviso de conflito de horário e troca
+  de turma; "Horário manual" cadastra disciplinas fora da oferta (busca em `/disciplinas/search` e
+  código de horário do SIGAA). A grade é salva com `PUT /usuarios/me/semestres/ativo/disciplinas`,
+  o mesmo contrato do site, e cada disciplina pode ser removida. "Exportar para agenda" gera um
+  `.ics` com um evento semanal por aula até o fim do semestre e abre o compartilhamento do sistema.
+
 - **M10 — Notificações push opcionais** (#11): tela "Notificações" no Perfil com prazos
   acadêmicos, novas vagas e novidades das entidades, todas desligadas por padrão; a permissão só
   é pedida ao ligar a primeira. O aparelho é registrado com o token Expo na nova rota

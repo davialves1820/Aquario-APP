@@ -19,7 +19,13 @@ export function parseSaciAlocacao(data: SaciCenterResponse, centroSigla: string)
   return {
     semestre: data.description?.match(/\b(20\d{2}\.[1-4])\b/)?.[1] ?? "",
     turmas: blocos.flatMap(sala =>
-      (sala.classes ?? []).map(turma => ({ ...turma, bloco: sala.bloco, sala: sala.nome }))
+      (sala.classes ?? []).map(turma => ({
+        ...turma,
+        nome: turma.nome?.trim() ?? "",
+        docente: turma.docente?.trim() ?? "",
+        bloco: sala.bloco,
+        sala: sala.nome,
+      }))
     ),
   };
 }
