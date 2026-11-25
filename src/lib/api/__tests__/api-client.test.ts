@@ -30,6 +30,19 @@ describe("api client", () => {
     });
   });
 
+  it("envia multipart sem forçar o Content-Type", async () => {
+    fetchMock.mockReturnValueOnce(respond(200, {}));
+    const formData = new FormData();
+    formData.append("file", "conteudo");
+
+    await api.post("/upload/photo", undefined, { formData });
+
+    const { init, headers } = lastRequest();
+    expect(init.body).toBe(formData);
+    expect(headers.get("Content-Type")).toBeNull();
+    expect(headers.get("Authorization")).toBe("Bearer jwt-123");
+  });
+
   it("envia JSON e o token de sessão", async () => {
     fetchMock.mockReturnValueOnce(respond(200, { ok: true }));
 

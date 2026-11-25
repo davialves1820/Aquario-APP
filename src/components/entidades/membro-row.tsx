@@ -1,19 +1,19 @@
-import { StyleSheet, View } from "react-native";
+import { router } from "expo-router";
+import { Pressable, StyleSheet, View } from "react-native";
 
 import { Avatar } from "@/components/entidades/avatar";
 import { ThemedText } from "@/components/ui/themed-text";
-import { Spacing } from "@/constants/theme";
+import { MinTouchTarget, Spacing } from "@/constants/theme";
 import type { Membro } from "@/types/entidade";
 
+/** Membro da entidade; com slug, abre o perfil público da pessoa. */
 export function MembroRow({ membro }: { membro: Membro }) {
   const detalhe = [membro.cargo?.nome, membro.usuario.curso?.nome].filter(Boolean).join(" · ");
+  const label = detalhe ? `${membro.usuario.nome}, ${detalhe}` : membro.usuario.nome;
+  const slug = membro.usuario.slug;
 
-  return (
-    <View
-      style={styles.row}
-      accessible
-      accessibilityLabel={detalhe ? `${membro.usuario.nome}, ${detalhe}` : membro.usuario.nome}
-    >
+  const conteudo = (
+    <>
       <Avatar
         uri={membro.usuario.urlFotoPerfil}
         nome={membro.usuario.nome}
@@ -28,11 +28,36 @@ export function MembroRow({ membro }: { membro: Membro }) {
           </ThemedText>
         ) : null}
       </View>
-    </View>
+    </>
+  );
+
+  if (!slug) {
+    return (
+      <View style={styles.row} accessible accessibilityLabel={label}>
+        {conteudo}
+      </View>
+    );
+  }
+  return (
+    <Pressable
+      accessibilityRole="link"
+      accessibilityLabel={label}
+      accessibilityHint="Abre o perfil"
+      onPress={() => router.push({ pathname: "/usuarios/[slug]", params: { slug } })}
+      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+    >
+      {conteudo}
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: "row", alignItems: "center", gap: Spacing.three },
+  row: {
+    minHeight: MinTouchTarget,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: Spacing.three,
+  },
   text: { flex: 1 },
+  pressed: { opacity: 0.7 },
 });

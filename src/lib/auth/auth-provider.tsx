@@ -22,6 +22,8 @@ export type AuthContextValue = {
   signOut: () => Promise<void>;
   /** Exclui a conta no servidor e encerra a sessão. */
   deleteAccount: () => Promise<void>;
+  /** Substitui os dados do usuário em memória e no cache (ex.: depois de trocar a foto). */
+  atualizarUsuario: (usuario: Usuario) => void;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -145,9 +147,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await clearSession();
   }, [clearSession]);
 
+  const atualizarUsuario = useCallback((novo: Usuario) => {
+    queryClient.setQueryData(queryKeys.perfil, novo);
+    setUsuario(novo);
+  }, []);
+
   const value = useMemo<AuthContextValue>(
-    () => ({ status, usuario, signIn, signOut, deleteAccount }),
-    [status, usuario, signIn, signOut, deleteAccount]
+    () => ({ status, usuario, signIn, signOut, deleteAccount, atualizarUsuario }),
+    [status, usuario, signIn, signOut, deleteAccount, atualizarUsuario]
   );
 
   return <AuthContext value={value}>{children}</AuthContext>;

@@ -8,6 +8,13 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **Perfil completo e perfis públicos** (#36): foto de perfil trocada pelo seletor de fotos do
+  sistema (corte quadrado, até 5 MB, `POST /upload/photo`) ou removida; tela "Minhas entidades"
+  para adicionar vínculos (entidade e mês de início), encerrar e remover
+  (`/usuarios/me/membros`); perfil público de estudantes (`/usuarios/slug/[slug]` e
+  `/usuarios/[id]/membros`) aberto pelos membros das entidades e pelos autores dos projetos.
+  O `expo-image-picker` entra sem permissão de câmera nem de microfone.
+
 - **Catálogo de projetos** (#37): tela "Projetos" no Explorar com todos os projetos publicados,
   busca no servidor (com debounce), filtro pelo tipo do autor (pessoais, laboratórios, grupos,
   ligas), as seis ordenações do site e rolagem infinita (`GET /projetos`, 20 por página). Os

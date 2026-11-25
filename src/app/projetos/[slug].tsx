@@ -50,6 +50,19 @@ function AutorRow({ autor }: { autor: AutorProjeto }) {
     </>
   );
   const entidade = autor.entidade;
+  const pessoaSlug = autor.usuario?.slug;
+  if (!entidade && pessoaSlug) {
+    return (
+      <Pressable
+        accessibilityRole="link"
+        accessibilityLabel={`Abrir perfil de ${nome}`}
+        onPress={() => router.push({ pathname: "/usuarios/[slug]", params: { slug: pessoaSlug } })}
+        style={({ pressed }) => [styles.autor, pressed && styles.pressed]}
+      >
+        {conteudo}
+      </Pressable>
+    );
+  }
   if (!entidade) {
     return <View style={styles.autor}>{conteudo}</View>;
   }

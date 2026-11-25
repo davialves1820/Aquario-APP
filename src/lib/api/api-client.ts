@@ -4,6 +4,8 @@ import { env } from "@/lib/config/env";
 export type RequestOptions = Omit<RequestInit, "body"> & {
   /** Corpo serializado como JSON. */
   json?: unknown;
+  /** Corpo multipart (upload de arquivos); o `Content-Type` com boundary fica por conta do fetch. */
+  formData?: FormData;
   /** Envia o token de sessão no cabeçalho Authorization (padrão: true). */
   auth?: boolean;
 };
@@ -39,7 +41,7 @@ async function parseBody(response: Response): Promise<unknown> {
 
 /** Requisição JSON à API do Aquário. Lança `ApiError` em respostas não-2xx. */
 export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const { json, auth = true, headers, ...init } = options;
+  const { json, formData, auth = true, headers, ...init } = options;
   const finalHeaders = new Headers(headers);
   finalHeaders.set("Accept", "application/json");
 
@@ -57,7 +59,7 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     response = await fetch(`${config.baseUrl}${path}`, {
       ...init,
       headers: finalHeaders,
-      body: json === undefined ? undefined : JSON.stringify(json),
+      body: formData ?? (json === undefined ? undefined : JSON.stringify(json)),
     });
   } catch (_error) {
     throw new ApiError(0, {

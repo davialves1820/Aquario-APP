@@ -8,6 +8,7 @@ import PerfilScreen from "@/app/(tabs)/perfil";
 import { ApiError } from "@/lib/api/api-error";
 import { requestNotificationPermission } from "@/lib/notifications/permissions";
 import { mockRouter } from "@/test-utils/expo-router-mock";
+import { renderWithQuery } from "@/test-utils/render";
 import type { Usuario } from "@/types/usuario";
 
 jest.mock("expo-router", () => require("@/test-utils/expo-router-mock").expoRouterMock);
@@ -116,7 +117,7 @@ describe("ExcluirContaScreen", () => {
 
 describe("PerfilScreen", () => {
   it("mostra os dados e leva à exclusão de conta", async () => {
-    await render(<PerfilScreen />);
+    await renderWithQuery(<PerfilScreen />);
 
     expect(screen.getByText("Maria Silva")).toBeTruthy();
     await fireEvent.press(screen.getByRole("button", { name: "Sair" }));
@@ -127,7 +128,7 @@ describe("PerfilScreen", () => {
   });
 
   it("abre a política de privacidade", async () => {
-    await render(<PerfilScreen />);
+    await renderWithQuery(<PerfilScreen />);
 
     await fireEvent.press(screen.getByRole("button", { name: "Política de privacidade" }));
 
