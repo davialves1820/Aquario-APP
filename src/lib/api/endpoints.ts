@@ -27,6 +27,29 @@ export const ENDPOINTS = {
   ENTIDADE_BY_SLUG: (slug: string) => `/entidades/slug/${encodeURIComponent(slug)}`,
   PROJETOS: (params: { entidadeId: string; limit: number }) =>
     `/projetos?entidadeId=${encodeURIComponent(params.entidadeId)}&limit=${params.limit}`,
+  /** Catálogo de projetos publicados, paginado (`limit` ≤ 100). */
+  PROJETOS_CATALOGO: (params: {
+    page: number;
+    limit: number;
+    orderBy: string;
+    order: "asc" | "desc";
+    search?: string;
+    tipoEntidade?: string;
+  }) => {
+    const query = new URLSearchParams({
+      page: String(params.page),
+      limit: String(params.limit),
+      orderBy: params.orderBy,
+      order: params.order,
+    });
+    if (params.search) {
+      query.set("search", params.search);
+    }
+    if (params.tipoEntidade) {
+      query.set("tipoEntidade", params.tipoEntidade);
+    }
+    return `/projetos?${query.toString()}`;
+  },
   PROJETO: (slug: string) => `/projetos/${encodeURIComponent(slug)}`,
   GUIAS: "/guias",
   VAGAS: "/vagas",

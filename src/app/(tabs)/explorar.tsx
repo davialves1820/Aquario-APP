@@ -31,6 +31,12 @@ const ITEMS: Item[] = [
     href: "/entidades",
   },
   {
+    title: "Projetos",
+    description: "Todos os projetos publicados no CI, com busca, filtros e ordenação.",
+    icon: "lightbulb",
+    href: "/projetos",
+  },
+  {
     title: "Mapas do CI",
     description: "Encontre salas, laboratórios e professores. Funciona sem internet.",
     icon: "map",
