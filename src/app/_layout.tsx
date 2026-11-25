@@ -53,6 +53,7 @@ function RootNavigator() {
         <Stack.Screen name="grade/[codigo]" options={{ headerShown: true, title: "Disciplina" }} />
         <Stack.Screen name="entidades/index" options={{ headerShown: true, title: "Entidades" }} />
         <Stack.Screen name="entidades/[slug]" options={{ headerShown: true, title: "Entidade" }} />
+        <Stack.Screen name="projetos/index" options={{ headerShown: true, title: "Projetos" }} />
         <Stack.Screen name="projetos/[slug]" options={{ headerShown: true, title: "Projeto" }} />
         <Stack.Screen name="mapas/index" options={{ headerShown: true, title: "Mapas do CI" }} />
         <Stack.Screen name="guias/index" options={{ headerShown: true, title: "Guias" }} />
