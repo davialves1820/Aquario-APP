@@ -8,6 +8,11 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **Divulgar e excluir vagas** (#39, parte 1): administradores de uma entidade (vínculo atual
+  como ADMIN) e da plataforma veem "Divulgar vaga" no mural e "Excluir vaga" no detalhe das
+  vagas das suas entidades. O formulário tem os campos e as validações do site e do schema da
+  API (`POST /vagas`); a exclusão usa `DELETE /vagas/[id]`. A API não tem rota de edição de
+  vagas, então editar continua fora do app e do site.
 - **Grade curricular de outros cursos** (#38): seletor de curso na tela da grade (padrão: o curso
   do usuário), com a lista de `GET /cursos`. Em outro curso, os status cruzam as disciplinas que
   o usuário já cursou ou está cursando (mesma disciplina ou mesmo código no SIGAA) e a marcação

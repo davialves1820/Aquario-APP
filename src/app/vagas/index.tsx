@@ -9,7 +9,7 @@ import { FormMessage } from "@/components/ui/form-message";
 import { ThemedText } from "@/components/ui/themed-text";
 import { Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
-import { useVagas } from "@/hooks/use-vagas";
+import { useEntidadesGerenciaveis, useVagas } from "@/hooks/use-vagas";
 import { getErrorMessage } from "@/lib/api/api-error";
 import {
   CATEGORIAS,
@@ -23,6 +23,15 @@ import type { TipoVaga, Vaga } from "@/types/vaga";
 export default function VagasScreen() {
   const theme = useTheme();
   const { data, isPending, isError, error, refetch, isRefetching } = useVagas();
+  const { entidades: gerenciaveis } = useEntidadesGerenciaveis();
+  const divulgar =
+    gerenciaveis.length > 0 ? (
+      <Button
+        title="Divulgar vaga"
+        variant="secondary"
+        onPress={() => router.push("/vagas/nova")}
+      />
+    ) : null;
   const [tipo, setTipo] = useState<TipoVaga | null>(null);
   const [categoria, setCategoria] = useState<CategoriaEntidade | null>(null);
 
@@ -55,6 +64,7 @@ export default function VagasScreen() {
   const filtrando = tipo !== null || categoria !== null;
   const header = abertas.length ? (
     <View style={styles.header}>
+      {divulgar}
       <View style={styles.filtro}>
         <ThemedText type="smallBold" accessibilityRole="header">
           Tipo de vaga
@@ -71,7 +81,9 @@ export default function VagasScreen() {
         {vagas.length === 1 ? "1 vaga aberta" : `${vagas.length} vagas abertas`}
       </ThemedText>
     </View>
-  ) : undefined;
+  ) : (
+    (divulgar ?? undefined)
+  );
 
   let empty: React.ReactElement;
   if (isPending) {
