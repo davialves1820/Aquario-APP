@@ -40,6 +40,16 @@ export function useEditarDisciplinas() {
           .map(toSalvarInput),
         nova,
       ]),
+    /** Adiciona várias de uma vez (ex.: uma opção do planejador), trocando a turma das repetidas. */
+    adicionarVarias: (novas: SalvarDisciplinaInput[]): Promise<SalvarDisciplinasResponse> => {
+      const codigos = new Set(novas.map(nova => nova.codigoDisciplina));
+      return mutation.mutateAsync([
+        ...atuais()
+          .filter(disciplina => !codigos.has(disciplina.disciplinaCodigo))
+          .map(toSalvarInput),
+        ...novas,
+      ]);
+    },
     remover: (id: string): Promise<SalvarDisciplinasResponse> =>
       mutation.mutateAsync(
         atuais()

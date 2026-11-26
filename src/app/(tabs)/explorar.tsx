@@ -25,6 +25,12 @@ const ITEMS: Item[] = [
     href: "/grade",
   },
   {
+    title: "Planejador de matrícula",
+    description: "Monte combinações de turmas sem conflito para o próximo semestre.",
+    icon: "event-note",
+    href: "/planejador",
+  },
+  {
     title: "Entidades e projetos",
     description: "Laboratórios, grupos, ligas, empresas juniores e seus projetos.",
     icon: "groups",
