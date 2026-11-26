@@ -1,4 +1,4 @@
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useMemo, useState } from "react";
 import { StyleSheet, View } from "react-native";
 
@@ -9,11 +9,14 @@ import { OfflineNotice } from "@/components/schedule/offline-notice";
 import { Button } from "@/components/ui/button";
 import { FormMessage } from "@/components/ui/form-message";
 import { Screen } from "@/components/ui/screen";
+import { SelectField } from "@/components/ui/select-field";
 import { TextField } from "@/components/ui/text-field";
 import { ThemedText } from "@/components/ui/themed-text";
 import { Spacing } from "@/constants/theme";
+import { useCursosComGrade } from "@/hooks/use-academico";
 import { useGradeCurricular } from "@/hooks/use-grade-curricular";
 import { getErrorMessage } from "@/lib/api/api-error";
+import { useAuth } from "@/lib/auth/auth-provider";
 import {
   filterDisciplinas,
   getEstado,
@@ -23,8 +26,14 @@ import {
 } from "@/lib/curriculo/status";
 
 export default function GradeCurricularScreen() {
+  const { curso } = useLocalSearchParams<{ curso?: string }>();
+  const { usuario } = useAuth();
+  const [cursoSelecionado, setCursoSelecionado] = useState<string | undefined>(curso);
+  const cursos = useCursosComGrade();
   const {
     grade,
+    cursoId,
+    isProprioCurso,
     statusMap,
     byCodigo,
     curriculoSigaaDivergente,
@@ -34,7 +43,7 @@ export default function GradeCurricularScreen() {
     refetch,
     isOffline,
     lastUpdated,
-  } = useGradeCurricular();
+  } = useGradeCurricular(cursoSelecionado);
   const [busca, setBusca] = useState("");
   const [filtro, setFiltro] = useState<FiltroStatus>("todas");
 
@@ -58,9 +67,33 @@ export default function GradeCurricularScreen() {
     [grade, statusMap]
   );
 
+  const opcoesCurso = useMemo(() => {
+    const lista = (cursos.data ?? []).map(item => ({ value: item.id, label: item.nome }));
+    // O curso do usuário fica sempre disponível, mesmo que a lista falhe ou não o inclua.
+    if (usuario && !lista.some(item => item.value === usuario.curso.id)) {
+      lista.unshift({ value: usuario.curso.id, label: usuario.curso.nome });
+    }
+    return lista.map(item =>
+      item.value === usuario?.curso.id ? { ...item, label: `${item.label} (seu curso)` } : item
+    );
+  }, [cursos.data, usuario]);
+
   return (
     <Screen edges={[]}>
       <OfflineNotice isOffline={isOffline} lastUpdated={lastUpdated} />
+
+      {opcoesCurso.length > 1 ? (
+        <SelectField
+          label="Curso"
+          value={cursoId}
+          options={opcoesCurso}
+          onChange={value => {
+            setCursoSelecionado(value);
+            setBusca("");
+            setFiltro("todas");
+          }}
+        />
+      ) : null}
 
       {isPending ? <ThemedText themeColor="textSecondary">Carregando grade...</ThemedText> : null}
 
@@ -68,7 +101,12 @@ export default function GradeCurricularScreen() {
         <>
           <FormMessage
             type="error"
-            message={getErrorMessage(error, "Não foi possível carregar a grade do seu curso.")}
+            message={getErrorMessage(
+              error,
+              isProprioCurso
+                ? "Não foi possível carregar a grade do seu curso."
+                : "Não foi possível carregar a grade deste curso."
+            )}
           />
           <Button title="Tentar novamente" onPress={() => void refetch()} />
         </>
@@ -83,6 +121,13 @@ export default function GradeCurricularScreen() {
             </ThemedText>
           </View>
           <ProgressoCurso {...progresso} />
+
+          {!isProprioCurso ? (
+            <ThemedText type="small" themeColor="textSecondary">
+              Grade de outro curso. Os status cruzam as disciplinas que você já cursou ou está
+              cursando; para marcar disciplinas, volte para a grade do seu curso.
+            </ThemedText>
+          ) : null}
 
           {curriculoSigaaDivergente ? (
             <ThemedText type="small" themeColor="textSecondary">
@@ -118,7 +163,9 @@ export default function GradeCurricularScreen() {
                   onPress={() =>
                     router.push({
                       pathname: "/grade/[codigo]",
-                      params: { codigo: disciplina.codigo },
+                      params: isProprioCurso
+                        ? { codigo: disciplina.codigo }
+                        : { codigo: disciplina.codigo, curso: cursoId },
                     })
                   }
                 />
