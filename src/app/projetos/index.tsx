@@ -58,6 +58,11 @@ export default function ProjetosScreen() {
 
   const header = (
     <View style={styles.header}>
+      <Button
+        title="Publicar projeto"
+        variant="secondary"
+        onPress={() => router.push("/projetos/novo")}
+      />
       <TextField
         label="Buscar projeto"
         placeholder="Título, descrição ou tag"

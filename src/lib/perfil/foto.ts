@@ -12,11 +12,14 @@ export class FotoInvalidaError extends Error {}
  * Abre o seletor de fotos do sistema (sem pedir permissão de armazenamento) com corte quadrado.
  * Devolve `null` se a pessoa cancelar; lança `FotoInvalidaError` se o arquivo não for aceito.
  */
-export async function escolherFoto(): Promise<FotoSelecionada | null> {
+export async function escolherFoto(
+  opcoes: { aspecto?: [number, number]; nomePadrao?: string } = {}
+): Promise<FotoSelecionada | null> {
+  const { aspecto = [1, 1], nomePadrao = "foto-perfil" } = opcoes;
   const resultado = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: ["images"],
     allowsEditing: true,
-    aspect: [1, 1],
+    aspect: aspecto,
     quality: 0.8,
   });
   if (resultado.canceled) {
@@ -34,5 +37,5 @@ export async function escolherFoto(): Promise<FotoSelecionada | null> {
     throw new FotoInvalidaError("A foto precisa ter no máximo 5 MB.");
   }
   const extensao = mimeType.split("/")[1] ?? "jpg";
-  return { uri: asset.uri, mimeType, nome: asset.fileName ?? `foto-perfil.${extensao}` };
+  return { uri: asset.uri, mimeType, nome: asset.fileName ?? `${nomePadrao}.${extensao}` };
 }

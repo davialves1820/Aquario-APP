@@ -30,11 +30,11 @@ describe("entidadesService", () => {
     expect(api.get).toHaveBeenCalledWith("/projetos?entidadeId=e1&limit=100", { auth: false });
   });
 
-  it("busca o projeto pelo slug", async () => {
+  it("busca o projeto pelo slug com o token (autores veem rascunhos)", async () => {
     jest.mocked(api.get).mockResolvedValueOnce({});
 
     await entidadesService.projeto("classificador");
 
-    expect(api.get).toHaveBeenCalledWith("/projetos/classificador", { auth: false });
+    expect(api.get).toHaveBeenCalledWith("/projetos/classificador");
   });
 });

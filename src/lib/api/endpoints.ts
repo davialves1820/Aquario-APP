@@ -53,6 +53,13 @@ export const ENDPOINTS = {
     return `/projetos?${query.toString()}`;
   },
   PROJETO: (slug: string) => `/projetos/${encodeURIComponent(slug)}`,
+  PROJETOS_CRIAR: "/projetos",
+  PROJETO_AUTORES: (slug: string) => `/projetos/${encodeURIComponent(slug)}/autores`,
+  UPLOAD_CAPA_PROJETO: "/upload/projeto-image",
+  REMOVER_CAPA_PROJETO: (url: string) => `/upload/projeto-image?url=${encodeURIComponent(url)}`,
+  /** Busca de pessoas (exige login), usada para escolher coautores. */
+  USUARIOS_BUSCA: (query: string, limit: number) =>
+    `/usuarios?search=${encodeURIComponent(query)}&limit=${limit}`,
   GUIAS: "/guias",
   VAGAS: "/vagas",
   VAGA: (id: string) => `/vagas/${encodeURIComponent(id)}`,

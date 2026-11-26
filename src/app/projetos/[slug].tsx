@@ -11,6 +11,7 @@ import { Screen } from "@/components/ui/screen";
 import { ThemedText } from "@/components/ui/themed-text";
 import { MinTouchTarget, Radius, Spacing } from "@/constants/theme";
 import { useProjeto } from "@/hooks/use-entidades";
+import { usePodeEditarProjeto } from "@/hooks/use-gestao-projetos";
 import { getErrorMessage, isApiError } from "@/lib/api/api-error";
 import { safeUrl } from "@/lib/entidades/entidades";
 import { resolveMediaUrl } from "@/lib/media";
@@ -83,6 +84,7 @@ function AutorRow({ autor }: { autor: AutorProjeto }) {
 export default function ProjetoScreen() {
   const { slug = "" } = useLocalSearchParams<{ slug: string }>();
   const { data: projeto, isPending, error, refetch } = useProjeto(slug);
+  const podeEditar = usePodeEditarProjeto(projeto);
 
   if (!projeto) {
     const notFound = isApiError(error) && error.status === 404;
@@ -137,6 +139,23 @@ export default function ProjetoScreen() {
           </ThemedText>
         ) : null}
       </View>
+
+      {projeto.status && projeto.status !== "PUBLICADO" ? (
+        <ThemedText type="smallBold" themeColor="accent">
+          {projeto.status === "RASCUNHO"
+            ? "Rascunho: só autores e administradores veem este projeto."
+            : "Arquivado: o projeto saiu do catálogo."}
+        </ThemedText>
+      ) : null}
+      {podeEditar ? (
+        <Button
+          title="Editar projeto"
+          variant="secondary"
+          onPress={() =>
+            router.push({ pathname: "/projetos/editar/[slug]", params: { slug: projeto.slug } })
+          }
+        />
+      ) : null}
 
       <LinkList links={linksDoProjeto(projeto)} />
 
