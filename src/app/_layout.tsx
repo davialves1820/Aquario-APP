@@ -60,6 +60,7 @@ function RootNavigator() {
         <Stack.Screen name="guias/[...partes]" options={{ headerShown: true, title: "Guia" }} />
         <Stack.Screen name="vagas/index" options={{ headerShown: true, title: "Vagas" }} />
         <Stack.Screen name="vagas/[id]" options={{ headerShown: true, title: "Vaga" }} />
+        <Stack.Screen name="vagas/nova" options={{ headerShown: true, title: "Divulgar vaga" }} />
         <Stack.Screen
           name="turmas/adicionar"
           options={{ headerShown: true, title: "Adicionar disciplina" }}

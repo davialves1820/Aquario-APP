@@ -8,6 +8,11 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **Divulgar e excluir vagas** (#39, parte 1): administradores de uma entidade (vínculo atual
+  como ADMIN) e da plataforma veem "Divulgar vaga" no mural e "Excluir vaga" no detalhe das
+  vagas das suas entidades. O formulário tem os campos e as validações do site e do schema da
+  API (`POST /vagas`); a exclusão usa `DELETE /vagas/[id]`. A API não tem rota de edição de
+  vagas, então editar continua fora do app e do site.
 - **Sobre o Aquário e recursos** (#40): tela "Sobre o Aquário" no Perfil (o que é a plataforma,
   quem mantém, licença MIT, links para o site, os repositórios e a política de privacidade,
   e-mail de contato e versão do app) e atalho "SIGAA Caiu?" no Explorar, que abre o monitor do

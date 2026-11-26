@@ -1,5 +1,5 @@
 import { router, Stack, useLocalSearchParams } from "expo-router";
-import { Share, StyleSheet, View } from "react-native";
+import { Alert, Share, StyleSheet, View } from "react-native";
 
 import { Avatar } from "@/components/entidades/avatar";
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,7 @@ import { Screen } from "@/components/ui/screen";
 import { ThemedText } from "@/components/ui/themed-text";
 import { Radius, Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
-import { useVaga } from "@/hooks/use-vagas";
+import { useEntidadesGerenciaveis, useExcluirVaga, useVaga } from "@/hooks/use-vagas";
 import { getErrorMessage, isApiError } from "@/lib/api/api-error";
 import { safeUrl } from "@/lib/entidades/entidades";
 import { openLink } from "@/lib/open-link";
@@ -35,6 +35,8 @@ export default function VagaScreen() {
   const theme = useTheme();
   const { id = "" } = useLocalSearchParams<{ id: string }>();
   const { data: vaga, isPending, error, refetch } = useVaga(id);
+  const { podeGerenciar } = useEntidadesGerenciaveis();
+  const excluir = useExcluirVaga();
 
   if (!vaga) {
     const notFound = isApiError(error) && error.status === 404;
@@ -63,6 +65,15 @@ export default function VagaScreen() {
   }
 
   const encerrada = isEncerrada(vaga);
+  const confirmarExclusao = () =>
+    Alert.alert("Excluir vaga?", "Ela sai do mural para todos. Não dá para desfazer pelo app.", [
+      { text: "Cancelar", style: "cancel" },
+      {
+        text: "Excluir",
+        style: "destructive",
+        onPress: () => excluir.mutate(vaga.id, { onSuccess: () => router.replace("/vagas") }),
+      },
+    ]);
   const inscricao = safeUrl(vaga.linkInscricao);
   const slug = vaga.entidade.slug;
 
@@ -125,6 +136,26 @@ export default function VagaScreen() {
           variant="ghost"
           onPress={() => router.push({ pathname: "/entidades/[slug]", params: { slug } })}
         />
+      ) : null}
+
+      {podeGerenciar(vaga.entidade.id) ? (
+        <View style={styles.block}>
+          <FormMessage
+            type="error"
+            message={
+              excluir.isError
+                ? getErrorMessage(excluir.error, "Não foi possível excluir a vaga.")
+                : undefined
+            }
+          />
+          <Button
+            title="Excluir vaga"
+            variant="danger"
+            accessibilityHint={`Você administra ${vaga.entidade.nome}`}
+            loading={excluir.isPending}
+            onPress={confirmarExclusao}
+          />
+        </View>
       ) : null}
 
       <MarkdownText text={vaga.descricao} />

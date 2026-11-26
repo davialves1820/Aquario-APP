@@ -16,7 +16,17 @@ jest.mock("expo-router", () => ({
 }));
 jest.mock("expo-web-browser", () => ({ openBrowserAsync: jest.fn() }));
 jest.mock("@/lib/api/services/vagas", () => ({
-  vagasService: { list: jest.fn(), byId: jest.fn() },
+  vagasService: { list: jest.fn(), byId: jest.fn(), criar: jest.fn(), excluir: jest.fn() },
+}));
+// Usuário comum, sem vínculos de administrador: nenhum botão de gestão aparece.
+jest.mock("@/lib/auth/auth-provider", () => ({
+  useAuth: () => ({ usuario: { papelPlataforma: "USER" } }),
+}));
+jest.mock("@/lib/api/services/perfil", () => ({
+  perfilService: { meusVinculos: jest.fn().mockResolvedValue([]) },
+}));
+jest.mock("@/lib/api/services/entidades", () => ({
+  entidadesService: { list: jest.fn().mockResolvedValue([]) },
 }));
 
 const service = jest.mocked(vagasService);
