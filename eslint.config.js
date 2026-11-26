@@ -35,6 +35,11 @@ module.exports = defineConfig([
     rules: { "@typescript-eslint/no-require-imports": "off" },
   },
   {
+    // Núcleo copiado do site do Aquário: mantém o estilo de origem para facilitar a sincronização.
+    files: ["src/lib/planejador/**"],
+    rules: { "@typescript-eslint/array-type": "off" },
+  },
+  {
     plugins: { unicorn },
     rules: {
       "prefer-const": "error",
