@@ -37,8 +37,8 @@ function cargaHoraria(disciplina: GradeDisciplina): string | null {
 }
 
 export default function DisciplinaScreen() {
-  const { codigo = "" } = useLocalSearchParams<{ codigo: string }>();
-  const { grade, statusMap, byCodigo, isPending } = useGradeCurricular();
+  const { codigo = "", curso } = useLocalSearchParams<{ codigo: string; curso?: string }>();
+  const { grade, statusMap, byCodigo, isPending, isProprioCurso } = useGradeCurricular(curso);
   const marcar = useMarcarDisciplina();
   const disciplina = byCodigo.get(normalizeCodigo(codigo));
 
@@ -46,7 +46,11 @@ export default function DisciplinaScreen() {
     return (
       <Screen edges={[]}>
         <ThemedText themeColor="textSecondary">
-          {isPending ? "Carregando..." : "Disciplina não encontrada na grade do seu curso."}
+          {isPending
+            ? "Carregando..."
+            : isProprioCurso
+              ? "Disciplina não encontrada na grade do seu curso."
+              : "Disciplina não encontrada na grade deste curso."}
         </ThemedText>
       </Screen>
     );
@@ -59,7 +63,12 @@ export default function DisciplinaScreen() {
   const dependentes = getDependentes(disciplina, grade.disciplinas);
   const carga = cargaHoraria(disciplina);
   const abrir = (item: GradeDisciplina) =>
-    router.push({ pathname: "/grade/[codigo]", params: { codigo: item.codigo } });
+    router.push({
+      pathname: "/grade/[codigo]",
+      params: isProprioCurso
+        ? { codigo: item.codigo }
+        : { codigo: item.codigo, curso: grade.cursoId },
+    });
   const marcarComo = (marcacao: MarcacaoDisciplina) =>
     marcar.mutate({
       disciplinaIds: [disciplina.disciplinaId],
@@ -157,45 +166,52 @@ export default function DisciplinaScreen() {
         </View>
       ) : null}
 
-      <View style={styles.block}>
-        <ThemedText type="smallBold" accessibilityRole="header">
-          Minha marcação
+      {!isProprioCurso ? (
+        <ThemedText type="small" themeColor="textSecondary">
+          Esta disciplina é da grade de outro curso ({grade.cursoNome}). Para marcá-la como
+          concluída ou cursando, abra a grade do seu curso.
         </ThemedText>
-        <FormMessage
-          type="error"
-          message={
-            marcar.isError
-              ? getErrorMessage(marcar.error, "Não foi possível salvar a marcação.")
-              : undefined
-          }
-        />
-        {status !== "concluida" ? (
-          <Button
-            title="Marcar como concluída"
-            loading={marcar.isPending && marcar.variables?.status === "concluida"}
-            disabled={marcar.isPending}
-            onPress={() => marcarComo("concluida")}
+      ) : (
+        <View style={styles.block}>
+          <ThemedText type="smallBold" accessibilityRole="header">
+            Minha marcação
+          </ThemedText>
+          <FormMessage
+            type="error"
+            message={
+              marcar.isError
+                ? getErrorMessage(marcar.error, "Não foi possível salvar a marcação.")
+                : undefined
+            }
           />
-        ) : null}
-        {status !== "cursando" ? (
-          <Button
-            title="Marcar como cursando"
-            variant="secondary"
-            loading={marcar.isPending && marcar.variables?.status === "cursando"}
-            disabled={marcar.isPending}
-            onPress={() => marcarComo("cursando")}
-          />
-        ) : null}
-        {info?.origem === "manual" ? (
-          <Button
-            title="Remover marcação"
-            variant="ghost"
-            loading={marcar.isPending && marcar.variables?.status === "none"}
-            disabled={marcar.isPending}
-            onPress={() => marcarComo("none")}
-          />
-        ) : null}
-      </View>
+          {status !== "concluida" ? (
+            <Button
+              title="Marcar como concluída"
+              loading={marcar.isPending && marcar.variables?.status === "concluida"}
+              disabled={marcar.isPending}
+              onPress={() => marcarComo("concluida")}
+            />
+          ) : null}
+          {status !== "cursando" ? (
+            <Button
+              title="Marcar como cursando"
+              variant="secondary"
+              loading={marcar.isPending && marcar.variables?.status === "cursando"}
+              disabled={marcar.isPending}
+              onPress={() => marcarComo("cursando")}
+            />
+          ) : null}
+          {info?.origem === "manual" ? (
+            <Button
+              title="Remover marcação"
+              variant="ghost"
+              loading={marcar.isPending && marcar.variables?.status === "none"}
+              disabled={marcar.isPending}
+              onPress={() => marcarComo("none")}
+            />
+          ) : null}
+        </View>
+      )}
     </Screen>
   );
 }

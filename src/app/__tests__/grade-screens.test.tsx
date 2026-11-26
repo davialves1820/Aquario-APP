@@ -14,14 +14,31 @@ jest.mock("expo-router", () => ({
 
 const mockGrade = makeGrade();
 const mockMutate = jest.fn();
+const mockUseGrade = jest.fn();
 const mockState = {
   statusMap: buildStatusMap(mockGrade.disciplinas, ["d-CI001"], [], null),
   byCodigo: indexByCodigo(mockGrade.disciplinas),
+  cursos: [
+    { id: "k1", nome: "Ciência da Computação", centroId: "c1" },
+    { id: "k2", nome: "Engenharia da Computação", centroId: "c1" },
+  ],
 };
 
+jest.mock("@/lib/auth/auth-provider", () => ({
+  useAuth: () => ({ usuario: { curso: { id: "k1", nome: "Ciência da Computação" } } }),
+}));
+jest.mock("@/hooks/use-academico", () => ({
+  useCursosComGrade: () => ({ data: mockState.cursos }),
+}));
 jest.mock("@/hooks/use-grade-curricular", () => ({
-  useGradeCurricular: () => ({
-    grade: mockGrade,
+  useGradeCurricular: (curso?: string) => ({
+    ...mockUseGrade(curso),
+    grade:
+      curso && curso !== "k1"
+        ? { ...mockGrade, cursoId: curso, cursoNome: "Engenharia da Computação" }
+        : mockGrade,
+    cursoId: curso || "k1",
+    isProprioCurso: !curso || curso === "k1",
     statusMap: mockState.statusMap,
     byCodigo: mockState.byCodigo,
     curriculoSigaaDivergente: null,
@@ -37,6 +54,7 @@ jest.mock("@/hooks/use-grade-curricular", () => ({
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockSearchParams.current = {};
   mockState.statusMap = buildStatusMap(mockGrade.disciplinas, ["d-CI001"], [], null);
 });
 
@@ -78,7 +96,70 @@ describe("GradeCurricularScreen", () => {
   });
 });
 
+describe("GradeCurricularScreen: outros cursos", () => {
+  it("começa no curso do usuário e troca para outro curso", async () => {
+    await renderWithQuery(<GradeCurricularScreen />);
+
+    expect(mockUseGrade).toHaveBeenLastCalledWith(undefined);
+    await fireEvent.press(
+      screen.getByRole("button", { name: "Curso: Ciência da Computação (seu curso)" })
+    );
+    await fireEvent.press(screen.getByText("Engenharia da Computação"));
+
+    expect(mockUseGrade).toHaveBeenLastCalledWith("k2");
+    expect(screen.getByText(/Grade de outro curso/)).toBeTruthy();
+  });
+
+  it("abre o detalhe levando o curso escolhido", async () => {
+    mockSearchParams.current = { curso: "k2" };
+    await renderWithQuery(<GradeCurricularScreen />);
+
+    await fireEvent.press(screen.getByRole("button", { name: /Cálculo III/ }));
+
+    expect(mockRouter.push).toHaveBeenCalledWith({
+      pathname: "/grade/[codigo]",
+      params: { codigo: "CI003", curso: "k2" },
+    });
+  });
+
+  it("mantém o curso do usuário no seletor mesmo sem a lista de cursos", async () => {
+    const cursos = mockState.cursos;
+    mockState.cursos = [{ id: "k2", nome: "Engenharia da Computação", centroId: "c1" }];
+    try {
+      await renderWithQuery(<GradeCurricularScreen />);
+      await fireEvent.press(
+        screen.getByRole("button", { name: "Curso: Ciência da Computação (seu curso)" })
+      );
+      expect(screen.getByText("Engenharia da Computação")).toBeTruthy();
+    } finally {
+      mockState.cursos = cursos;
+    }
+  });
+});
+
 describe("DisciplinaScreen", () => {
+  it("em outro curso, mostra a disciplina sem os botões de marcação", async () => {
+    mockSearchParams.current = { codigo: "CI002", curso: "k2" };
+    await renderWithQuery(<DisciplinaScreen />);
+
+    expect(mockUseGrade).toHaveBeenLastCalledWith("k2");
+    expect(screen.queryByRole("button", { name: "Marcar como cursando" })).toBeNull();
+    expect(screen.getByText(/grade de outro curso \(Engenharia da Computação\)/)).toBeTruthy();
+
+    await fireEvent.press(screen.getByRole("button", { name: /Cálculo III/ }));
+    expect(mockRouter.push).toHaveBeenCalledWith({
+      pathname: "/grade/[codigo]",
+      params: { codigo: "CI003", curso: "k2" },
+    });
+  });
+
+  it("avisa quando a disciplina não está na grade de outro curso", async () => {
+    mockSearchParams.current = { codigo: "XX000", curso: "k2" };
+    await renderWithQuery(<DisciplinaScreen />);
+
+    expect(screen.getByText("Disciplina não encontrada na grade deste curso.")).toBeTruthy();
+  });
+
   it("mostra pré-requisitos e dependentes", async () => {
     mockSearchParams.current = { codigo: "CI002" };
     await renderWithQuery(<DisciplinaScreen />);
