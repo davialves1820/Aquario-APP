@@ -76,6 +76,7 @@ function RootNavigator() {
         <Stack.Screen name="usuarios/[slug]" options={{ headerShown: true, title: "Perfil" }} />
         <Stack.Screen name="busca" options={{ headerShown: true, title: "Buscar" }} />
         <Stack.Screen name="notificacoes" options={{ headerShown: true, title: "Notificações" }} />
+        <Stack.Screen name="sobre" options={{ headerShown: true, title: "Sobre o Aquário" }} />
       </Stack.Protected>
       <Stack.Protected guard={!showOnboarding && !isAuthenticated}>
         <Stack.Screen name="(auth)" />

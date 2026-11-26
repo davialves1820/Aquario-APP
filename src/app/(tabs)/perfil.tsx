@@ -105,6 +105,9 @@ export default function PerfilScreen() {
       <Link href="/notificacoes" asChild>
         <Button title="Notificações" variant="secondary" />
       </Link>
+      <Link href="/sobre" asChild>
+        <Button title="Sobre o Aquário" variant="ghost" />
+      </Link>
       <Button
         title="Política de privacidade"
         variant="ghost"
