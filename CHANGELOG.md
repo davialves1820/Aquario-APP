@@ -8,6 +8,15 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **Publicar e editar projetos** (#39, parte 2): "Publicar projeto" no catálogo, para qualquer
+  pessoa logada, em nome próprio ou de uma entidade que administra, e "Editar projeto" no
+  detalhe para quem a API deixa editar (autores, administradores da entidade principal e da
+  plataforma). O formulário tem título, subtítulo, texto em Markdown, capa (corte 16:9, enviada
+  em `/upload/projeto-image`), período (MM/AAAA), links, tags e coautores (pessoas pela busca
+  `GET /usuarios?search=` e entidades). A edição também muda a situação (publicado, rascunho ou
+  arquivado) e só chama `PUT /projetos/[slug]/autores` quando os autores mudam. Capas enviadas e
+  não salvas são apagadas, como no site. O detalhe passa a buscar o projeto com o token, para
+  que autores vejam os próprios rascunhos.
 - **Divulgar e excluir vagas** (#39, parte 1): administradores de uma entidade (vínculo atual
   como ADMIN) e da plataforma veem "Divulgar vaga" no mural e "Excluir vaga" no detalhe das
   vagas das suas entidades. O formulário tem os campos e as validações do site e do schema da

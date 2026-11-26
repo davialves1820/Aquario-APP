@@ -55,6 +55,11 @@ function RootNavigator() {
         <Stack.Screen name="entidades/[slug]" options={{ headerShown: true, title: "Entidade" }} />
         <Stack.Screen name="projetos/index" options={{ headerShown: true, title: "Projetos" }} />
         <Stack.Screen name="projetos/[slug]" options={{ headerShown: true, title: "Projeto" }} />
+        <Stack.Screen name="projetos/novo" options={{ headerShown: true, title: "Novo projeto" }} />
+        <Stack.Screen
+          name="projetos/editar/[slug]"
+          options={{ headerShown: true, title: "Editar projeto" }}
+        />
         <Stack.Screen name="mapas/index" options={{ headerShown: true, title: "Mapas do CI" }} />
         <Stack.Screen name="guias/index" options={{ headerShown: true, title: "Guias" }} />
         <Stack.Screen name="guias/[...partes]" options={{ headerShown: true, title: "Guia" }} />

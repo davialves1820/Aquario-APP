@@ -107,8 +107,8 @@ Firebase (FCM). Ver [`docs/api/notificacoes-push.md`](docs/api/notificacoes-push
 das turmas, somente leitura; a conexão com o SIGAA é feita no site) (#34), catálogo de projetos
 com busca, filtros e ordenação (#37) e perfil completo, com foto, vínculos com entidades e perfis
 públicos (#36), planejador de matrícula com o mesmo solver do site (#35), tela "Sobre o Aquário"
-e atalho para o monitor "SIGAA Caiu?" (#40), consulta da grade curricular de outros cursos (#38)
-e divulgação de vagas por administradores de entidades (#39).
+e atalho para o monitor "SIGAA Caiu?" (#40), consulta da grade curricular de outros cursos (#38),
+divulgação de vagas por administradores de entidades e publicação e edição de projetos (#39).
 
 ## Equipe
 

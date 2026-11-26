@@ -11,6 +11,7 @@ export const queryKeys = {
   entidade: (slug: string) => ["entidades", slug] as const,
   entidadeProjetos: (entidadeId: string) => ["entidades", entidadeId, "projetos"] as const,
   projeto: (slug: string) => ["projetos", slug] as const,
+  buscaUsuarios: (termo: string) => ["usuarios-busca", termo] as const,
   projetosCatalogo: (filtros: { busca: string; filtro: string | null; ordem: string }) =>
     ["projetos", "catalogo", filtros] as const,
   guias: ["guias"] as const,

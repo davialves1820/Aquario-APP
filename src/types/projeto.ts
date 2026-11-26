@@ -14,6 +14,8 @@ export type AutorProjeto = {
   } | null;
 };
 
+export type StatusProjeto = "RASCUNHO" | "PUBLICADO" | "ARQUIVADO";
+
 /** Projeto de `GET /projetos` e `GET /projetos/[slug]` (mesmo formato). */
 export type Projeto = {
   id: string;
@@ -30,6 +32,8 @@ export type Projeto = {
   urlDemo: string | null;
   urlOutro: string | null;
   publicadoEm: string | null;
+  /** Rascunhos e arquivados só aparecem para quem pode editar. */
+  status?: StatusProjeto;
   autores: AutorProjeto[];
 };
 

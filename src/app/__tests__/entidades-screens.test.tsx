@@ -17,6 +17,13 @@ jest.mock("expo-router", () => ({
 jest.mock("@/lib/api/services/entidades", () => ({
   entidadesService: { list: jest.fn(), bySlug: jest.fn(), projetos: jest.fn(), projeto: jest.fn() },
 }));
+// Usuário sem vínculos: o detalhe do projeto não oferece edição.
+jest.mock("@/lib/auth/auth-provider", () => ({
+  useAuth: () => ({ usuario: { id: "u-visitante", papelPlataforma: "USER" } }),
+}));
+jest.mock("@/lib/api/services/perfil", () => ({
+  perfilService: { meusVinculos: jest.fn().mockResolvedValue([]) },
+}));
 
 const service = jest.mocked(entidadesService);
 

@@ -21,6 +21,6 @@ export const entidadesService = {
     return page.projetos;
   },
 
-  projeto: (slug: string): Promise<Projeto> =>
-    api.get<Projeto>(ENDPOINTS.PROJETO(slug), { auth: false }),
+  /** Com o token, para que autores também vejam rascunhos e arquivados (a API devolve 404 aos demais). */
+  projeto: (slug: string): Promise<Projeto> => api.get<Projeto>(ENDPOINTS.PROJETO(slug)),
 };
