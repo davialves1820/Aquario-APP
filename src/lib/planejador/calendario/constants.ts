@@ -28,7 +28,10 @@ export const PERIOD_NAMES: Record<string, string> = {
  * T (Afternoon): 13:00-19:00 (6 slots, 1 hour each)
  * N (Night): 19:00-22:20 (4 slots, 50 minutes each)
  */
-export const TIME_SLOTS_BY_PERIOD: Record<"M" | "T" | "N", { start: string; end: string }[]> = {
+export const TIME_SLOTS_BY_PERIOD: Record<
+  "M" | "T" | "N",
+  Array<{ start: string; end: string }>
+> = {
   M: [
     { start: "07:00", end: "08:00" },
     { start: "08:00", end: "09:00" },

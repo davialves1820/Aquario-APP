@@ -101,11 +101,11 @@ export const formatHorario = (horario: string): string => {
  */
 export const groupConsecutiveSlots = (
   slots: CalendarSlot[]
-): {
+): Array<{
   startSlot: CalendarSlot;
   endSlot: CalendarSlot;
   day: number;
-}[] => {
+}> => {
   // Group slots by day
   const slotsByDay = new Map<number, CalendarSlot[]>();
   slots.forEach(slot => {
@@ -118,11 +118,11 @@ export const groupConsecutiveSlots = (
     }
   });
 
-  const mergedGroups: {
+  const mergedGroups: Array<{
     startSlot: CalendarSlot;
     endSlot: CalendarSlot;
     day: number;
-  }[] = [];
+  }> = [];
 
   slotsByDay.forEach((daySlots, day) => {
     // Sort slots by timeSlot index
