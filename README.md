@@ -106,7 +106,7 @@ Firebase (FCM). Ver [`docs/api/notificacoes-push.md`](docs/api/notificacoes-push
 **Além dos módulos do TAP:** dados acadêmicos do SIGAA no Perfil (CRA, progresso, notas e prazos
 das turmas, somente leitura; a conexão com o SIGAA é feita no site) (#34), catálogo de projetos
 com busca, filtros e ordenação (#37) e perfil completo, com foto, vínculos com entidades e perfis
-públicos (#36).
+públicos (#36) e planejador de matrícula com o mesmo solver do site (#35).
 
 ## Equipe
 

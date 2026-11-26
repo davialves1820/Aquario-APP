@@ -22,7 +22,10 @@ function wrapper({ children }: { children: React.ReactNode }) {
 }
 
 beforeEach(() => {
-  client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  // `gcTime: 0` nas mutações: o timer padrão (5 min) mantém o Jest vivo depois dos testes.
+  client = new QueryClient({
+    defaultOptions: { queries: { retry: false }, mutations: { gcTime: 0 } },
+  });
   client.setQueryData(queryKeys.minhasDisciplinas, {
     semestreLetivoId: "s1",
     disciplinas: [calculo, fisica],
@@ -66,6 +69,24 @@ describe("useEditarDisciplinas", () => {
       { codigoDisciplina: "CI001", turma: "02" },
     ]);
     expect(enviado).toHaveLength(2);
+  });
+
+  it("adiciona várias trocando a turma das repetidas", async () => {
+    mocked.salvarSemestreAtivo.mockResolvedValueOnce({ semestreLetivoId: "s1", disciplinas: [] });
+    const { result } = await renderHook(() => useEditarDisciplinas(), { wrapper });
+
+    await act(() =>
+      result.current.adicionarVarias([
+        { codigoDisciplina: "CI001", turma: "05" },
+        { codigoDisciplina: "CI009", turma: "01" },
+      ])
+    );
+
+    expect(mocked.salvarSemestreAtivo).toHaveBeenCalledWith([
+      expect.objectContaining({ codigoDisciplina: "CI002" }),
+      { codigoDisciplina: "CI001", turma: "05" },
+      { codigoDisciplina: "CI009", turma: "01" },
+    ]);
   });
 
   it("remove pelo id", async () => {
