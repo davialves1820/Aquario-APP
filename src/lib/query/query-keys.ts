@@ -19,6 +19,12 @@ export const queryKeys = {
   search: (query: string) => ["search", query] as const,
   saciAlocacao: (centroSigla: string) => ["saci", "alocacao", centroSigla] as const,
   minhasDisciplinas: ["usuarios", "me", "disciplinas"] as const,
+  planejadorCursos: ["planejador", "cursos"] as const,
+  planejadorOfertas: (cursoId: string, semestre: string) =>
+    ["planejador", "ofertas", cursoId, semestre] as const,
+  planejadorGrade: (cursoId: string, codigo: string | null) =>
+    ["planejador", "grade", cursoId, codigo] as const,
+  planejadorConcluidas: ["planejador", "concluidas"] as const,
   buscaDisciplinas: (query: string) => ["disciplinas", "busca", query] as const,
   gradeCurricular: (cursoId: string) => ["curriculos", "grade", cursoId] as const,
   disciplinasConcluidas: ["usuarios", "me", "disciplinas-concluidas"] as const,

@@ -57,6 +57,16 @@ export const ENDPOINTS = {
   SEARCH_QUERY: (query: string, limit: number) =>
     `/search?q=${encodeURIComponent(query)}&limit=${limit}`,
   USUARIO_DISCIPLINAS_ME: "/usuarios/me/disciplinas",
+  PLANEJADOR_CURSOS: "/planejador/ofertas",
+  PLANEJADOR_OFERTAS: (cursoId: string, semestre: string) =>
+    `/planejador/ofertas?curso=${encodeURIComponent(cursoId)}&semestre=${encodeURIComponent(semestre)}`,
+  GRADE_DO_CURRICULO: (cursoId: string, codigo: string | null) => {
+    const query = new URLSearchParams({ cursoId });
+    if (codigo) {
+      query.set("codigo", codigo);
+    }
+    return `/curriculos/grade?${query.toString()}`;
+  },
   DISCIPLINAS_SEARCH: (query: string) => `/disciplinas/search?q=${encodeURIComponent(query)}`,
   USUARIO_DISCIPLINAS_MARCAR: "/usuarios/me/disciplinas/marcar",
   /** `semestreId` pode ser um UUID ou `"ativo"`. */
