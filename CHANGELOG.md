@@ -8,6 +8,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **Sobre o Aquário e recursos** (#40): tela "Sobre o Aquário" no Perfil (o que é a plataforma,
+  quem mantém, licença MIT, links para o site, os repositórios e a política de privacidade,
+  e-mail de contato e versão do app) e atalho "SIGAA Caiu?" no Explorar, que abre o monitor do
+  SIGAA (sigaacaiu.com) no navegador.
 - **Planejador de matrícula** (#35, parte 2): tela no Explorar que usa o núcleo copiado do site.
   Curso da consulta pública do SIGAA (identificado pelo perfil/SIGAA), semestre atual ou próximo,
   oferta via `GET /planejador/ofertas`, prioridades por disciplina (só as cursáveis), turnos

@@ -97,6 +97,14 @@ describe("PerfilScreen", () => {
     expect(servico.enviarFoto).not.toHaveBeenCalled();
   });
 
+  it("abre a tela Sobre o Aquário", async () => {
+    await renderWithQuery(<PerfilScreen />);
+
+    await fireEvent.press(screen.getByRole("button", { name: "Sobre o Aquário" }));
+
+    expect(mockRouter.push).toHaveBeenCalledWith("/sobre");
+  });
+
   it("mostra o motivo quando a foto é recusada", async () => {
     jest
       .mocked(escolherFoto)

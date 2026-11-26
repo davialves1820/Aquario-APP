@@ -1,11 +1,13 @@
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { router, type Href } from "expo-router";
+import * as WebBrowser from "expo-web-browser";
 import type { ComponentProps } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 
 import { SearchEntry } from "@/components/busca/search-entry";
 import { Screen } from "@/components/ui/screen";
 import { ThemedText } from "@/components/ui/themed-text";
+import { SIGAA_CAIU_URL } from "@/constants/app";
 import { MinTouchTarget, Radius, Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
 
@@ -15,6 +17,8 @@ type Item = {
   icon: ComponentProps<typeof MaterialIcons>["name"];
   /** `null` enquanto o módulo não foi implementado. */
   href: Href | null;
+  /** Página externa, aberta no navegador (no lugar de `href`). */
+  url?: string;
 };
 
 const ITEMS: Item[] = [
@@ -60,6 +64,13 @@ const ITEMS: Item[] = [
     icon: "work",
     href: "/vagas",
   },
+  {
+    title: "SIGAA Caiu?",
+    description: "Veja se o SIGAA está online, lento ou fora do ar. Abre no navegador.",
+    icon: "monitor-heart",
+    href: null,
+    url: SIGAA_CAIU_URL,
+  },
 ];
 
 export default function ExplorarScreen() {
@@ -70,7 +81,7 @@ export default function ExplorarScreen() {
       <ThemedText type="title">Explorar</ThemedText>
       <SearchEntry />
       {ITEMS.map(item => {
-        const disabled = item.href === null;
+        const disabled = item.href === null && !item.url;
         return (
           <Pressable
             key={item.title}
@@ -78,7 +89,14 @@ export default function ExplorarScreen() {
             accessibilityLabel={disabled ? `${item.title}, em breve` : item.title}
             accessibilityState={{ disabled }}
             disabled={disabled}
-            onPress={() => item.href && router.push(item.href)}
+            accessibilityHint={item.url ? "Abre no navegador" : undefined}
+            onPress={() => {
+              if (item.url) {
+                void WebBrowser.openBrowserAsync(item.url);
+              } else if (item.href) {
+                router.push(item.href);
+              }
+            }}
             style={({ pressed }) => [
               styles.card,
               { borderColor: theme.border, backgroundColor: theme.backgroundElement },
