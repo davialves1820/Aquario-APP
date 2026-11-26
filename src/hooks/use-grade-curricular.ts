@@ -21,13 +21,17 @@ import { queryKeys } from "@/lib/query/query-keys";
 const MARCAR_MUTATION_KEY = ["marcar-disciplina"] as const;
 
 /**
- * Grade ativa do curso do usuário com o status de cada disciplina (manual + SIGAA).
+ * Grade ativa de um curso (padrão: o do usuário) com o status de cada disciplina (manual + SIGAA).
+ * Em outro curso, o status é o cruzamento com o que o usuário já cursou: a mesma disciplina
+ * (pelo id) ou o mesmo código no SIGAA. Cada curso tem a própria entrada no cache.
  * Falhas em concluídas/SIGAA não bloqueiam a grade: as disciplinas aparecem como pendentes.
  * Marcações em andamento já aparecem no status (atualização otimista) e somem se a API recusar.
  */
-export function useGradeCurricular() {
+export function useGradeCurricular(cursoSelecionado?: string) {
   const { usuario } = useAuth();
-  const cursoId = usuario?.curso.id ?? "";
+  const cursoDoUsuario = usuario?.curso.id ?? "";
+  const cursoId = cursoSelecionado || cursoDoUsuario;
+  const isProprioCurso = !!cursoId && cursoId === cursoDoUsuario;
 
   const grade = useQuery({
     queryKey: queryKeys.gradeCurricular(cursoId),
@@ -66,7 +70,7 @@ export function useGradeCurricular() {
 
   const hasData = grade.data !== undefined;
   const curriculoSigaa =
-    sigaa.data && grade.data
+    isProprioCurso && sigaa.data && grade.data
       ? normalizeCurriculoCodigo(sigaa.data.codigo) !==
         normalizeCurriculoCodigo(grade.data.curriculoCodigo)
         ? sigaa.data.codigo
@@ -75,6 +79,9 @@ export function useGradeCurricular() {
 
   return {
     grade: grade.data,
+    cursoId,
+    /** `false` quando a grade é de outro curso: o backend só aceita marcações no curso do usuário. */
+    isProprioCurso,
     statusMap,
     byCodigo,
     /** Código do currículo do SIGAA quando ele difere do currículo desta grade. */

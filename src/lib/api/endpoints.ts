@@ -12,6 +12,8 @@ export const ENDPOINTS = {
   RESEND_VERIFICATION: "/auth/solicitar-reenvio-verificacao",
   CENTROS: "/centros",
   CURSOS_DO_CENTRO: (centroId: string) => `/centros/${centroId}/cursos`,
+  /** Todos os cursos com grade no Aquário (público; usado no seletor da grade). */
+  CURSOS: "/cursos",
   // Autoexclusão de conta (docs/api/excluir-conta.md).
   USUARIO_ME: "/usuarios/me",
   UPLOAD_FOTO: "/upload/photo",

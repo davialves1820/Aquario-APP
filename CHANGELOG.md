@@ -13,6 +13,11 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
   vagas das suas entidades. O formulário tem os campos e as validações do site e do schema da
   API (`POST /vagas`); a exclusão usa `DELETE /vagas/[id]`. A API não tem rota de edição de
   vagas, então editar continua fora do app e do site.
+- **Grade curricular de outros cursos** (#38): seletor de curso na tela da grade (padrão: o curso
+  do usuário), com a lista de `GET /cursos`. Em outro curso, os status cruzam as disciplinas que
+  o usuário já cursou ou está cursando (mesma disciplina ou mesmo código no SIGAA) e a marcação
+  fica desativada, porque o backend só aceita marcações no curso do próprio usuário. Cada curso
+  tem a sua entrada no cache persistido, assim como a lista de cursos.
 - **Sobre o Aquário e recursos** (#40): tela "Sobre o Aquário" no Perfil (o que é a plataforma,
   quem mantém, licença MIT, links para o site, os repositórios e a política de privacidade,
   e-mail de contato e versão do app) e atalho "SIGAA Caiu?" no Explorar, que abre o monitor do

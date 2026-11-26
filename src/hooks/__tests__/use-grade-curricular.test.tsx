@@ -35,7 +35,9 @@ function wrapperFor(client: QueryClient) {
 }
 
 function newClient() {
-  return new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return new QueryClient({
+    defaultOptions: { queries: { retry: false }, mutations: { gcTime: 0 } },
+  });
 }
 
 beforeEach(() => {
@@ -67,6 +69,42 @@ describe("useGradeCurricular", () => {
     expect(result.current.byCodigo.get("CI003")?.nome).toBe("Cálculo III");
     expect(result.current.curriculoSigaaDivergente).toBeNull();
     expect(result.current.isOffline).toBe(false);
+  });
+
+  it("busca a grade de outro curso e cruza com o que o usuário já cursou", async () => {
+    service.grade.mockResolvedValue({
+      ...makeGrade(),
+      cursoId: "k2",
+      cursoNome: "Eng. da Computação",
+    });
+    service.sigaa.mockResolvedValue({ codigo: "999999 - 2020.1", componentes: [] });
+
+    const { result } = await renderHook(() => useGradeCurricular("k2"), {
+      wrapper: wrapperFor(newClient()),
+    });
+
+    await waitFor(() => expect(result.current.statusMap.get("d-CI002")?.status).toBe("cursando"));
+    expect(service.grade).toHaveBeenCalledWith("k2");
+    expect(result.current.cursoId).toBe("k2");
+    expect(result.current.isProprioCurso).toBe(false);
+    expect(result.current.statusMap.get("d-CI001")?.status).toBe("concluida");
+    // A divergência de currículo do SIGAA só faz sentido no curso do usuário.
+    expect(result.current.curriculoSigaaDivergente).toBeNull();
+  });
+
+  it("guarda a grade de cada curso numa entrada própria do cache", async () => {
+    const client = newClient();
+    const { result, rerender } = await renderHook(
+      ({ curso }: { curso?: string }) => useGradeCurricular(curso),
+      { wrapper: wrapperFor(client), initialProps: { curso: undefined } }
+    );
+    await waitFor(() => expect(result.current.grade).toBeDefined());
+    expect(result.current.isProprioCurso).toBe(true);
+
+    await rerender({ curso: "k2" });
+    await waitFor(() => expect(client.getQueryData(queryKeys.gradeCurricular("k2"))).toBeDefined());
+    expect(client.getQueryData(queryKeys.gradeCurricular("k1"))).toBeDefined();
+    expect(service.grade).toHaveBeenCalledTimes(2);
   });
 
   it("avisa quando o currículo do SIGAA é outro", async () => {

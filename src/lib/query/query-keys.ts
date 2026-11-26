@@ -27,6 +27,8 @@ export const queryKeys = {
   planejadorConcluidas: ["planejador", "concluidas"] as const,
   buscaDisciplinas: (query: string) => ["disciplinas", "busca", query] as const,
   gradeCurricular: (cursoId: string) => ["curriculos", "grade", cursoId] as const,
+  /** Fica sob a raiz `curriculos` para ser persistido junto com as grades (seletor offline). */
+  cursosComGrade: ["curriculos", "cursos"] as const,
   disciplinasConcluidas: ["usuarios", "me", "disciplinas-concluidas"] as const,
   sigaaCurriculo: ["usuarios", "me", "academico"] as const,
   /** Snapshot completo do SIGAA (notas, CRA). Raiz `sigaa` não é persistida no disco. */
