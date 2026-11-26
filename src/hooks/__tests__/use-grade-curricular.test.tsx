@@ -35,7 +35,9 @@ function wrapperFor(client: QueryClient) {
 }
 
 function newClient() {
-  return new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  return new QueryClient({
+    defaultOptions: { queries: { retry: false }, mutations: { gcTime: 0 } },
+  });
 }
 
 beforeEach(() => {
