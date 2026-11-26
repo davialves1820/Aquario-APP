@@ -8,6 +8,12 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **Núcleo do planejador de matrícula** (#35, parte 1): lógica do planejador do site (solver de
+  combinações de turmas, pré-requisitos, bloqueios, progresso e ofertas) copiada para
+  `src/lib/planejador/` a partir do commit `1926611` do repositório do Aquário, com os 145 testes
+  de origem. Só mudanças de tipo para `noUncheckedIndexedAccess` e o `z.record` do zod v4; as
+  telas vêm na parte 2. Ver `src/lib/planejador/README.md`.
+
 - **Perfil completo e perfis públicos** (#36): foto de perfil trocada pelo seletor de fotos do
   sistema (corte quadrado, até 5 MB, `POST /upload/photo`) ou removida; tela "Minhas entidades"
   para adicionar vínculos (entidade e mês de início), encerrar e remover
