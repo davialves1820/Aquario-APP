@@ -6,6 +6,10 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## [Não lançado]
 
+## [1.0.0] - 2026-12-08
+
+Primeira versão do Aquário App, enviada para revisão na Google Play.
+
 ### Adicionado
 
 - **Publicar e editar projetos** (#39, parte 2): "Publicar projeto" no catálogo, para qualquer
@@ -156,3 +160,6 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 - Qualidade: ESLint, Prettier, Jest com cobertura mínima de 70%, Husky + lint-staged.
 - CI no GitHub Actions e workflow manual de builds com EAS.
 - Documentação de desenvolvimento, arquitetura e contribuição.
+
+[Não lançado]: https://github.com/davialves1820/Aquario-APP/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/davialves1820/Aquario-APP/releases/tag/v1.0.0
