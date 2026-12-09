@@ -6,6 +6,16 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## [Não lançado]
 
+### Adicionado
+
+- **Capturas da Google Play** (`docs/loja/capturas/`): telas da 1.0.0 para celular, tablets de 7"
+  e 10", Chromebook e dobrável, nos tamanhos que o Play Console aceita.
+
+### Alterado
+
+- **Ficha da loja** (`docs/loja/FICHA.md`): segurança dos dados e classificação etária refletem a
+  1.0.0 (fotos de perfil e capas, projetos e vagas publicados pelo app, histórico de busca).
+
 ## [1.0.0] - 2026-12-08
 
 Primeira versão do Aquário App, enviada para revisão na Google Play.
