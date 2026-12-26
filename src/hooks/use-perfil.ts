@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import {
   perfilService,
+  type EditarPerfilInput,
   type FotoSelecionada,
   type NovoVinculoInput,
 } from "@/lib/api/services/perfil";
@@ -21,6 +22,21 @@ export function useFotoPerfil() {
     onSuccess: (usuario: Usuario) => atualizarUsuario(usuario),
   });
   return { trocar, remover, isSaving: trocar.isPending || remover.isPending };
+}
+
+/** Edição de nome e curso; a resposta atualiza a sessão, e com ela a grade e o planejador. */
+export function useEditarPerfil() {
+  const { atualizarUsuario } = useAuth();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: EditarPerfilInput) => perfilService.editar(input),
+    onSuccess: (usuario: Usuario) => {
+      atualizarUsuario(usuario);
+      if (usuario.slug) {
+        void queryClient.invalidateQueries({ queryKey: queryKeys.usuarioPublico(usuario.slug) });
+      }
+    },
+  });
 }
 
 export function useMeusVinculos() {

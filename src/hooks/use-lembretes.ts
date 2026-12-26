@@ -12,14 +12,20 @@ import type { EventoCalendario } from "@/types/calendario-academico";
 
 /**
  * Lembretes locais do calendário. `porEvento` indexa os pendentes por id do evento;
- * `agendar` retorna `false` quando não há permissão ou o horário já passou.
+ * `agendar` retorna `false` quando não há permissão ou o horário já passou. Tudo é local, então
+ * `networkMode: "always"` faz funcionar também sem internet.
  */
 export function useLembretes() {
   const client = useQueryClient();
-  const query = useQuery({ queryKey: queryKeys.lembretes, queryFn: listReminders });
+  const query = useQuery({
+    queryKey: queryKeys.lembretes,
+    queryFn: listReminders,
+    networkMode: "always",
+  });
   const refresh = () => client.invalidateQueries({ queryKey: queryKeys.lembretes });
 
   const agendar = useMutation({
+    networkMode: "always",
     mutationFn: async ({
       evento,
       leadDays,
@@ -30,6 +36,7 @@ export function useLembretes() {
     onSettled: refresh,
   });
   const cancelar = useMutation({
+    networkMode: "always",
     mutationFn: (eventoId: string) => cancelReminder(eventoId),
     onSettled: refresh,
   });

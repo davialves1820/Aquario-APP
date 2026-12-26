@@ -1,5 +1,6 @@
 import { StyleSheet, View } from "react-native";
 
+import { OfflineBanner } from "@/components/ui/offline-banner";
 import { ThemedText } from "@/components/ui/themed-text";
 import { Radius, Spacing } from "@/constants/theme";
 import { useTheme } from "@/hooks/use-theme";
@@ -18,11 +19,14 @@ function formatUpdatedAt(date: Date): string {
   return `${day}/${month} às ${hours}:${minutes}`;
 }
 
-/** Aviso de dados em cache e hora da última atualização. */
+/**
+ * Aviso de dados em cache e hora da última atualização. Sem dados salvos, avisa apenas se o
+ * aparelho estiver sem internet.
+ */
 export function OfflineNotice({ isOffline, lastUpdated }: OfflineNoticeProps) {
   const theme = useTheme();
   if (!isOffline && !lastUpdated) {
-    return null;
+    return <OfflineBanner />;
   }
   const updated = lastUpdated ? `Atualizado em ${formatUpdatedAt(lastUpdated)}.` : "";
 
