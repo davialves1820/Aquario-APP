@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, onlineManager } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react-native";
 
 import { useLembretes } from "@/hooks/use-lembretes";
@@ -40,6 +40,23 @@ describe("useLembretes", () => {
     const { result } = await setup();
 
     await waitFor(() => expect(result.current.porEvento).toEqual({ e1: reminder }));
+  });
+
+  it("lista e agenda sem internet, porque o lembrete é local", async () => {
+    onlineManager.setOnline(false);
+    list.mockResolvedValue([]);
+    schedule.mockResolvedValueOnce(new Date());
+    const { result } = await setup();
+    await waitFor(() => expect(list).toHaveBeenCalledTimes(1));
+
+    let ok: boolean | undefined;
+    await act(async () => {
+      ok = await result.current.agendar({ evento: makeEvento(), leadDays: 1 });
+    });
+
+    expect(ok).toBe(true);
+    expect(schedule).toHaveBeenCalledTimes(1);
+    onlineManager.setOnline(true);
   });
 
   it("agenda e atualiza a lista", async () => {

@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { OfflineScreenLayout } from "@/components/ui/offline-screen-layout";
 import { useNotificationLinks } from "@/hooks/use-notification-links";
 import { useColorSchemeName } from "@/hooks/use-theme";
 import { AuthProvider, useAuth } from "@/lib/auth/auth-provider";
@@ -36,7 +37,14 @@ function RootNavigator() {
   const isAuthenticated = status === "authenticated";
 
   return (
-    <Stack screenOptions={{ headerShown: false }}>
+    <Stack
+      screenOptions={{ headerShown: false }}
+      screenLayout={({ children, options, route }) => (
+        <OfflineScreenLayout routeName={route.name} headerShown={options.headerShown === true}>
+          {children}
+        </OfflineScreenLayout>
+      )}
+    >
       <Stack.Protected guard={showOnboarding}>
         <Stack.Screen name="onboarding" />
       </Stack.Protected>
@@ -73,6 +81,10 @@ function RootNavigator() {
         <Stack.Screen
           name="turmas/manual"
           options={{ headerShown: true, title: "Horário manual" }}
+        />
+        <Stack.Screen
+          name="editar-perfil"
+          options={{ headerShown: true, title: "Editar perfil" }}
         />
         <Stack.Screen name="academico" options={{ headerShown: true, title: "Dados acadêmicos" }} />
         <Stack.Screen

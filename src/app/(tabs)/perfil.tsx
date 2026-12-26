@@ -87,6 +87,9 @@ export default function PerfilScreen() {
           <FormMessage type="error" message={erroFoto} />
         </View>
       ) : null}
+      <Link href="/editar-perfil" asChild>
+        <Button title="Editar perfil" variant="secondary" />
+      </Link>
       <Link href="/vinculos" asChild>
         <Button title="Minhas entidades" variant="secondary" />
       </Link>

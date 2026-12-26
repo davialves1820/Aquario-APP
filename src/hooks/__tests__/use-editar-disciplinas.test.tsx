@@ -8,7 +8,11 @@ import { makeDisciplina } from "@/test-utils/disciplinas";
 
 jest.mock("@/lib/api/services/minhas-disciplinas", () => ({
   ...jest.requireActual("@/lib/api/services/minhas-disciplinas"),
-  minhasDisciplinasService: { salvarSemestreAtivo: jest.fn(), buscarDisciplinas: jest.fn() },
+  minhasDisciplinasService: {
+    doSemestreAtivo: jest.fn(),
+    salvarSemestreAtivo: jest.fn(),
+    buscarDisciplinas: jest.fn(),
+  },
 }));
 
 const mocked = jest.mocked(minhasDisciplinasService);
@@ -56,6 +60,38 @@ describe("useEditarDisciplinas", () => {
     expect(
       client.getQueryData<{ disciplinas: unknown[] }>(queryKeys.minhasDisciplinas)?.disciplinas
     ).toHaveLength(3);
+  });
+
+  it("busca a lista antes de gravar quando ela ainda não carregou", async () => {
+    client.clear();
+    mocked.doSemestreAtivo.mockResolvedValueOnce({
+      semestreLetivoId: "s1",
+      disciplinas: [calculo, fisica],
+    });
+    mocked.salvarSemestreAtivo.mockResolvedValueOnce({ semestreLetivoId: "s1", disciplinas: [] });
+    const { result } = await renderHook(() => useEditarDisciplinas(), { wrapper });
+
+    await act(() => result.current.adicionar({ codigoDisciplina: "CI003", turma: "01" }));
+
+    expect(mocked.salvarSemestreAtivo.mock.calls[0]?.[0].map(d => d.codigoDisciplina)).toEqual([
+      "CI001",
+      "CI002",
+      "CI003",
+    ]);
+  });
+
+  it("não grava nada quando a lista atual não pôde ser carregada", async () => {
+    client.clear();
+    mocked.doSemestreAtivo.mockRejectedValueOnce(new Error("sem rede"));
+    const { result } = await renderHook(() => useEditarDisciplinas(), { wrapper });
+
+    await act(async () => {
+      await expect(
+        result.current.adicionar({ codigoDisciplina: "CI003", turma: "01" })
+      ).rejects.toThrow("sem rede");
+    });
+
+    expect(mocked.salvarSemestreAtivo).not.toHaveBeenCalled();
   });
 
   it("troca a turma quando a disciplina já está na grade", async () => {

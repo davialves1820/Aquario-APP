@@ -20,6 +20,11 @@ export const queryClient = new QueryClient({
         return failureCount < 2;
       },
     },
+    mutations: {
+      // Sem rede, o padrão ("online") pausa a mutação e a tela fica travada em "salvando" sem
+      // explicar. Com "always" ela falha na hora e a tela mostra o erro de conexão.
+      networkMode: "always",
+    },
   },
 });
 

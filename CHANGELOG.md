@@ -6,6 +6,28 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ## [Não lançado]
 
+### Adicionado
+
+- **Editar perfil**: nova tela no Perfil para corrigir o nome ou trocar de centro e curso. As
+  disciplinas já marcadas são mantidas. Usa `PATCH /usuarios/me`; enquanto o site não publica essa
+  rota, a tela orienta a pedir a troca por e-mail. Com o SIGAA conectado, a troca de curso continua
+  sendo feita pelo SIGAA.
+- **Aviso de falta de internet**: as telas com cabeçalho (Projetos, Vagas, Entidades, Planejador,
+  Adicionar disciplina e outras) mostram "Você está sem internet" enquanto o aparelho está offline,
+  e o conteúdo carrega sozinho quando a conexão volta. Início, Disciplinas, Calendário e Grade
+  mostram o mesmo aviso quando não há dados salvos.
+
+### Corrigido
+
+- **Dados acadêmicos**: enquanto o site não publica a integração com o SIGAA, a tela explica isso em
+  vez de mostrar "Erro inesperado".
+- **Botões travados sem internet**: salvar algo offline (adicionar disciplina, publicar vaga etc.)
+  deixava a tela presa em "salvando" sem explicação. Agora o erro de conexão aparece na hora.
+- **Lembretes do calendário offline**: agendar e cancelar lembretes volta a funcionar sem internet,
+  já que eles ficam no próprio aparelho.
+- **Perda de disciplinas ao adicionar**: se a lista do semestre ainda não tinha carregado, adicionar
+  uma turma gravava só ela e apagava as outras. A lista atual agora é buscada antes de gravar.
+
 ## [1.0.0] - 2026-12-08
 
 Primeira versão do Aquário App, enviada para revisão na Google Play.
