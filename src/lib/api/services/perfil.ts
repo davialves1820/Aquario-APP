@@ -6,7 +6,13 @@ export type FotoSelecionada = { uri: string; mimeType: string; nome: string };
 
 export type NovoVinculoInput = { entidadeId: string; startedAt: string; endedAt?: string | null };
 
+export type EditarPerfilInput = { nome?: string; cursoId?: string };
+
 export const perfilService = {
+  /** Corrige o nome ou troca de curso (o centro acompanha o curso); devolve o usuário. */
+  editar: (input: EditarPerfilInput): Promise<Usuario> =>
+    api.patch<Usuario>(ENDPOINTS.USUARIO_ME, input),
+
   /** Envia a nova foto (multipart, campo `file`); o backend troca a foto e devolve o usuário. */
   enviarFoto: (foto: FotoSelecionada): Promise<Usuario> => {
     const formData = new FormData();

@@ -41,6 +41,16 @@ export const registerSchema = z
     path: ["confirmarSenha"],
   });
 
+export const editarPerfilSchema = z.object({
+  nome: z
+    .string()
+    .trim()
+    .min(2, "Nome deve ter pelo menos 2 caracteres.")
+    .max(120, "Nome deve ter no máximo 120 caracteres."),
+  centroId: z.string().min(1, "Selecione seu centro."),
+  cursoId: z.string().min(1, "Selecione seu curso."),
+});
+
 export type FieldErrors<T> = Partial<Record<keyof T, string>>;
 
 /** Valida e devolve os dados ou o primeiro erro de cada campo. */

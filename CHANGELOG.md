@@ -10,11 +10,33 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 - **Capturas da Google Play** (`docs/loja/capturas/`): telas da 1.0.0 para celular, tablets de 7"
   e 10", Chromebook e dobrável, nos tamanhos que o Play Console aceita.
+- **Editar perfil**: nova tela no Perfil para corrigir o nome ou trocar de centro e curso. As
+  disciplinas já marcadas são mantidas. Usa `PATCH /usuarios/me`; enquanto o site não publica essa
+  rota, a tela orienta a pedir a troca por e-mail. Com o SIGAA conectado, a troca de curso continua
+  sendo feita pelo SIGAA.
+- **Aviso de falta de internet**: as telas com cabeçalho (Projetos, Vagas, Entidades, Planejador,
+  Adicionar disciplina e outras) mostram "Você está sem internet" enquanto o aparelho está offline,
+  e o conteúdo carrega sozinho quando a conexão volta. Início, Disciplinas, Calendário e Grade
+  mostram o mesmo aviso quando não há dados salvos.
 
 ### Alterado
 
 - **Ficha da loja** (`docs/loja/FICHA.md`): segurança dos dados e classificação etária refletem a
   1.0.0 (fotos de perfil e capas, projetos e vagas publicados pelo app, histórico de busca).
+- **Pacotes do Expo atualizados** para as versões recomendadas do SDK 58 (`expo-router` 58.1,
+  `react-native-screens` 4.31, `react-native` 0.88.2 e outros 11), o que volta a deixar o Expo
+  Doctor e o CI verdes.
+
+### Corrigido
+
+- **Dados acadêmicos**: enquanto o site não publica a integração com o SIGAA, a tela explica isso em
+  vez de mostrar "Erro inesperado".
+- **Botões travados sem internet**: salvar algo offline (adicionar disciplina, publicar vaga etc.)
+  deixava a tela presa em "salvando" sem explicação. Agora o erro de conexão aparece na hora.
+- **Lembretes do calendário offline**: agendar e cancelar lembretes volta a funcionar sem internet,
+  já que eles ficam no próprio aparelho.
+- **Perda de disciplinas ao adicionar**: se a lista do semestre ainda não tinha carregado, adicionar
+  uma turma gravava só ela e apagava as outras. A lista atual agora é buscada antes de gravar.
 
 ## [1.0.0] - 2026-12-08
 

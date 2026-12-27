@@ -57,6 +57,14 @@ describe("DadosAcademicosScreen", () => {
     await waitFor(() => expect(mocked).toHaveBeenCalledTimes(2));
   });
 
+  it("explica quando o servidor ainda não tem a rota", async () => {
+    mocked.mockRejectedValue(new ApiError(404, {}));
+    await renderWithQuery(<DadosAcademicosScreen />);
+
+    expect(await screen.findByText("Dados acadêmicos ainda não disponíveis")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Tentar novamente" })).toBeNull();
+  });
+
   it("mostra o erro e permite tentar de novo", async () => {
     mocked.mockRejectedValueOnce(new ApiError(500, { message: "Falha no servidor" }));
     await renderWithQuery(<DadosAcademicosScreen />);

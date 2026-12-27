@@ -10,7 +10,7 @@ import { SIGAA_SITE_URL } from "@/constants/app";
 import { Radius, Spacing } from "@/constants/theme";
 import { useDadosAcademicos } from "@/hooks/use-dados-academicos";
 import { useTheme } from "@/hooks/use-theme";
-import { getErrorMessage } from "@/lib/api/api-error";
+import { getErrorMessage, isApiError } from "@/lib/api/api-error";
 import {
   agruparNotas,
   formatarCra,
@@ -101,6 +101,19 @@ export default function DadosAcademicosScreen() {
     return (
       <Screen edges={[]}>
         <ThemedText themeColor="textSecondary">Carregando dados acadêmicos...</ThemedText>
+      </Screen>
+    );
+  }
+
+  // Site ainda sem a rota: o 404 do servidor não traz mensagem, e tentar de novo não resolve.
+  if (!data && isApiError(error) && error.status === 404) {
+    return (
+      <Screen edges={[]}>
+        <ThemedText type="subtitle">Dados acadêmicos ainda não disponíveis</ThemedText>
+        <ThemedText themeColor="textSecondary">
+          O servidor do Aquário ainda não publicou a integração com o SIGAA. Seu CRA, suas notas e
+          os prazos aparecem aqui assim que ela estiver no ar.
+        </ThemedText>
       </Screen>
     );
   }

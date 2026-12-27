@@ -1,3 +1,5 @@
+import { onlineManager } from "@tanstack/react-query";
+
 import { ApiError } from "@/lib/api/api-error";
 import { queryClient, setupQueryManagers } from "@/lib/query/query-client";
 import { queryKeys } from "@/lib/query/query-keys";
@@ -20,6 +22,17 @@ describe("queryClient", () => {
     expect(retry(0, new ApiError(500, {}))).toBe(true);
     expect(retry(1, new Error("rede"))).toBe(true);
     expect(retry(2, new Error("rede"))).toBe(false);
+  });
+
+  it("sem rede, a mutação falha na hora em vez de ficar pausada", async () => {
+    onlineManager.setOnline(false);
+    const mutationFn = jest.fn().mockRejectedValue(new ApiError(0, {}));
+    const mutation = queryClient.getMutationCache().build(queryClient, { mutationFn, gcTime: 0 });
+
+    await expect(mutation.execute(undefined)).rejects.toBeInstanceOf(ApiError);
+
+    expect(mutationFn).toHaveBeenCalledTimes(1);
+    onlineManager.setOnline(true);
   });
 
   it("registra e remove os listeners de rede e ciclo de vida", () => {
