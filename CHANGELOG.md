@@ -17,6 +17,12 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
   e o conteúdo carrega sozinho quando a conexão volta. Início, Disciplinas, Calendário e Grade
   mostram o mesmo aviso quando não há dados salvos.
 
+### Alterado
+
+- **Pacotes do Expo atualizados** para as versões recomendadas do SDK 58 (`expo-router` 58.1,
+  `react-native-screens` 4.31, `react-native` 0.88.2 e outros 11), o que volta a deixar o Expo
+  Doctor e o CI verdes.
+
 ### Corrigido
 
 - **Dados acadêmicos**: enquanto o site não publica a integração com o SIGAA, a tela explica isso em
