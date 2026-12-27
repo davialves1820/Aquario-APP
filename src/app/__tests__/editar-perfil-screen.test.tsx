@@ -35,6 +35,8 @@ const editar = jest.mocked(perfilService.editar);
 
 beforeEach(() => {
   jest.clearAllMocks();
+  // Descarta respostas `Once` que um teste não consumiu, para não vazarem para o seguinte.
+  editar.mockReset();
   jest
     .mocked(academicoService.centros)
     .mockResolvedValue([
@@ -53,7 +55,9 @@ beforeEach(() => {
 });
 
 async function escolher(campo: RegExp, opcao: string) {
-  await fireEvent.press(await screen.findByRole("button", { name: campo }));
+  // Enquanto a lista carrega o campo fica desativado e ignora o toque.
+  await waitFor(() => expect(screen.getByRole("button", { name: campo })).toBeEnabled());
+  await fireEvent.press(screen.getByRole("button", { name: campo }));
   await fireEvent.press(await screen.findByText(opcao));
 }
 
