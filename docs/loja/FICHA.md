@@ -29,7 +29,11 @@ sem autorização. **Decidir:** se houver autorização formal do CI, dá para c
 | --------------------------- | -------------------------------------------- | ------------------------------------------------------- |
 | Ícone                       | 512×512 PNG, 32 bits                         | `icone-512.png`                                         |
 | Gráfico de recursos         | 1024×500 PNG ou JPG, sem transparência       | `grafico-recursos.png` (fonte: `grafico-recursos.html`) |
-| Capturas de tela de celular | 2 a 8, proporção 9:16, lado de 320 a 3840 px | Roteiro em [Capturas de tela](#capturas-de-tela)        |
+| Capturas de tela de celular | 2 a 8, proporção 9:16, lado de 320 a 3840 px | `capturas/1-celular/` (8, 1080×1920)                    |
+| Tablet de 7" (opcional)     | até 8, 9:16 ou 16:9, lado de 320 a 3840 px   | `capturas/2-tablet-7/` (6, 1224×2176)                   |
+| Tablet de 10" (opcional)    | até 8, 9:16 ou 16:9, lado de 1080 a 7680 px  | `capturas/3-tablet-10/` (6, 1620×2880)                  |
+| Chromebook (opcional)       | 4 a 8, 16:9 ou 9:16, lado de 1080 a 7680 px  | `capturas/4-chromebook/` (6, 1920×1080)                 |
+| Dobrável (opcional)         | 3 a 8: aberto 1:1 e 4:3, fechado 10:16       | `capturas/5-dobravel/` (6)                              |
 
 Para refazer o gráfico depois de editar o HTML (abre a fonte Outfit pela internet):
 
@@ -39,6 +43,13 @@ Para refazer o gráfico depois de editar o HTML (abre a fonte Outfit pela intern
 ```
 
 ## Capturas de tela
+
+As capturas em `capturas/` foram geradas com a versão 1.0.0 do app rodando na web
+(`expo start --web`) contra o backend local, com dados do seed e um usuário de demonstração
+fictício ("Ana", 4º período de Ciência da Computação). Vagas ficaram de fora porque não havia vagas
+abertas. O app não tem layout próprio para telas largas: nas pastas de tablet, Chromebook e
+dobrável as telas aparecem esticadas, e essas seções do Console são opcionais. Para capturas de um
+aparelho Android de verdade, siga o roteiro abaixo.
 
 Use um build de release (`npx expo run:android --variant release` no emulador, ou o APK do perfil
 `preview`), aparelho em português, tema claro, relógio às 9:41 e bateria cheia
@@ -79,9 +90,12 @@ O app **não contém anúncios**.
 Categoria: **Referência, notícias ou educação**. Respostas sugeridas:
 
 - Violência, medo, sexualidade, linguagem imprópria, drogas, jogos de azar: **não**.
-- Interação entre usuários (chat, mensagens): **não**. O app não tem troca de mensagens.
-- Conteúdo gerado por usuários: **sim, exibe**. Mostra projetos e vagas publicados por
-  entidades e usuários no site (moderados pelos administradores da plataforma).
+- Interação ou troca de conteúdo entre usuários (_User Content Sharing_): **sim**, a partir da
+  1.0.0. Usuários publicam projetos (texto e capa) e entidades publicam vagas, visíveis para
+  todos; os perfis são públicos. Não há chat nem mensagens diretas.
+- Conteúdo online (_Online Content_): **sim** (guias, vagas, projetos e calendário vêm da API),
+  sem violência, sexo, linguagem imprópria, drogas ou apostas.
+- É principalmente um produto educacional: **sim**.
 - Compartilha localização do usuário: **não**.
 - Compras digitais: **não**.
 
@@ -105,16 +119,18 @@ Base: o que o app envia do aparelho (código em `src/lib/api`) e a
 
 Tipos de dados **coletados**:
 
-| Tipo no Console                                       | O que é                                             | Obrigatório? | Finalidade                                    |
-| ----------------------------------------------------- | --------------------------------------------------- | ------------ | --------------------------------------------- |
-| Informações pessoais › Nome                           | Nome no cadastro                                    | Obrigatório  | Funcionalidade do app, gerenciamento da conta |
-| Informações pessoais › Endereço de e-mail             | E-mail institucional (login, cadastro, recuperação) | Obrigatório  | Funcionalidade do app, gerenciamento da conta |
-| Informações pessoais › IDs de usuário                 | ID da conta no Aquário                              | Obrigatório  | Funcionalidade do app, gerenciamento da conta |
-| Informações pessoais › Outras informações             | Centro e curso                                      | Obrigatório  | Funcionalidade do app                         |
-| Atividade no app › Outro conteúdo gerado pelo usuário | Disciplinas marcadas como concluídas ou em curso    | Opcional     | Funcionalidade do app                         |
-| IDs do dispositivo ou outros IDs                      | Token de notificação (Expo push token)              | Opcional     | Funcionalidade do app (notificações)          |
+| Tipo no Console                                       | O que é                                                                            | Obrigatório? | Finalidade                                    |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------ | --------------------------------------------- |
+| Informações pessoais › Nome                           | Nome no cadastro                                                                   | Obrigatório  | Funcionalidade do app, gerenciamento da conta |
+| Informações pessoais › Endereço de e-mail             | E-mail institucional (login, cadastro, recuperação)                                | Obrigatório  | Funcionalidade do app, gerenciamento da conta |
+| Informações pessoais › IDs de usuário                 | ID da conta no Aquário                                                             | Obrigatório  | Funcionalidade do app, gerenciamento da conta |
+| Informações pessoais › Outras informações             | Centro e curso                                                                     | Obrigatório  | Funcionalidade do app                         |
+| Atividade no app › Histórico de pesquisa no app       | Texto da busca, enviado a `/search` (processado de forma efêmera, não é guardado)  | Opcional     | Funcionalidade do app                         |
+| Atividade no app › Outro conteúdo gerado pelo usuário | Disciplinas marcadas, turmas do semestre, projetos, vagas e vínculos com entidades | Opcional     | Funcionalidade do app                         |
+| Fotos e vídeos › Fotos                                | Foto de perfil e capa de projeto escolhidas no seletor de fotos                    | Opcional     | Funcionalidade do app                         |
+| IDs do dispositivo ou outros IDs                      | Token de notificação (Expo push token)                                             | Opcional     | Funcionalidade do app (notificações)          |
 
-**Não coletados pelo app:** localização, fotos e vídeos, contatos, dados financeiros, saúde,
+**Não coletados pelo app:** localização, vídeos, contatos, dados financeiros, saúde,
 mensagens, histórico de navegação, analytics, registros de falhas. A senha é enviada só para
 autenticar e é guardada no servidor como hash. Os dados do SIGAA são importados no site, não pelo
 app (o app apenas os exibe).

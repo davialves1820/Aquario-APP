@@ -8,6 +8,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Adicionado
 
+- **Capturas da Google Play** (`docs/loja/capturas/`): telas da 1.0.0 para celular, tablets de 7"
+  e 10", Chromebook e dobrável, nos tamanhos que o Play Console aceita.
 - **Editar perfil**: nova tela no Perfil para corrigir o nome ou trocar de centro e curso. As
   disciplinas já marcadas são mantidas. Usa `PATCH /usuarios/me`; enquanto o site não publica essa
   rota, a tela orienta a pedir a troca por e-mail. Com o SIGAA conectado, a troca de curso continua
@@ -19,6 +21,8 @@ O formato segue [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o 
 
 ### Alterado
 
+- **Ficha da loja** (`docs/loja/FICHA.md`): segurança dos dados e classificação etária refletem a
+  1.0.0 (fotos de perfil e capas, projetos e vagas publicados pelo app, histórico de busca).
 - **Pacotes do Expo atualizados** para as versões recomendadas do SDK 58 (`expo-router` 58.1,
   `react-native-screens` 4.31, `react-native` 0.88.2 e outros 11), o que volta a deixar o Expo
   Doctor e o CI verdes.
